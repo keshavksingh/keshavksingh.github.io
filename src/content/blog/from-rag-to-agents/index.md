@@ -19,8 +19,6 @@ This post covers what I built, why I built it that way, what broke, what I'd do 
 
 > _If you're an engineer who has shipped RAG and is asking "what's next?" — this is the post I wish I had when I started._
 
-**Video walkthroughs:** [Piper on YouTube](https://youtu.be/eAgGoFeqIPU) | [Nova on YouTube](https://youtu.be/6ggdhxMrtkg)
-
 ---
 
 ## The Gap Between RAG and Agents
@@ -95,6 +93,12 @@ The services are separated by **concern**, not by pipeline stage. The LLM Servic
 
 But the **pipeline itself** — all 15 stages — runs inside a single `ProcessQuery()` method on the Agent Service.
 
+**Piper in action:**
+
+<div class="video-embed">
+<iframe src="https://www.youtube.com/embed/eAgGoFeqIPU?rel=0" title="Piper: Monolith AI Agent Walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+</div>
+
 ### The 15-Stage Pipeline
 
 ![Piper 15-Stage Pipeline](./images/03-fifteen-stage-pipeline.svg)
@@ -145,6 +149,12 @@ I switched to goal-oriented prompting: _"Use tools to get factual information. D
 ## Nova: The LangGraph Evolution
 
 Nova takes every lesson from Piper and re-expresses the same cognitive architecture as a **LangGraph StateGraph** — a declarative directed graph where nodes are processing functions and edges are routing decisions.
+
+**Nova in action:**
+
+<div class="video-embed">
+<iframe src="https://www.youtube.com/embed/6ggdhxMrtkg?rel=0" title="Nova: LangGraph AI Agent Walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+</div>
 
 ### The State Contract
 
@@ -849,6 +859,8 @@ The gap between a RAG pipeline and a production agent system is large, but it is
 Piper proved this architecture works as a monolith. Nova proved it scales as a graph. But both systems share a limitation: they are **request-scoped**. The agent wakes up when the customer sends a message, processes it through the harness, and goes back to sleep. The conversation is stateful, but the agent is reactive.
 
 The next frontier is **durable, event-driven agents** — systems that persist state across days, initiate actions without being prompted, and resume with full context after arbitrary delays. Imagine the customer asks about a product that is out of stock. Today's agent says "currently unavailable" and the conversation ends. A durable agent would register a webhook, sleep for days, and proactively notify the customer when stock is replenished — resuming the conversation with full context of what was discussed, what was recommended, and what the customer's preferences were.
+
+_**Update:** I built this. [Building Aegis](/blog/aegis-durable-agent/) is the sequel — a durable email triage agent on Temporal workflows with signal-based human-in-the-loop approval and episodic memory._
 
 Google ADK's architecture [points in this direction](https://developers.googleblog.com/build-long-running-ai-agents-that-pause-resume-and-never-lose-context-with-adk/): agents as durable state machines with event-driven dormancy, where the container scales to zero during idle periods and a webhook rehydrates the full agent state. Nova's three-tier memory architecture (Redis for session, PostgreSQL for history, TimescaleDB for learning) is already the foundation for this — but the orchestration layer needs to evolve from "respond to messages" to "manage long-running customer relationships."
 

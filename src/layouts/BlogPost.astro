@@ -460,7 +460,10 @@ const linkedInShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${
 					var imgs = document.querySelectorAll('.prose img');
 					for (var i = 0; i < imgs.length; i++) {
 						imgs[i].addEventListener('click', function() {
-							lbImg.src = this.src;
+							if (window.getComputedStyle(this).display === 'none') return;
+							var wrapper = this.closest('.themed-svg');
+							var src = wrapper ? wrapper.querySelector('.svg-light').src : this.src;
+							lbImg.src = src;
 							lbImg.alt = this.alt || '';
 							lbCaption.textContent = this.alt || '';
 							overlay.classList.add('active');
