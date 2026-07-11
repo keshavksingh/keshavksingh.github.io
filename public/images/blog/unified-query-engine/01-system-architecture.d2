@@ -1,0 +1,305 @@
+direction: down
+
+title: {
+  label: "How a Query Flows Through the System"
+  near: top-center
+  shape: text
+  style.font-size: 24
+  style.bold: true
+  style.font-color: "#3B4251"
+}
+
+users: {
+  label: ""
+  style.fill: "#F0F0ED"
+  style.stroke: "#B0B0AD"
+  style.border-radius: 12
+
+  jane: {
+    label: "Jane"
+    shape: person
+    style.fill: "#6E8CA0"
+    style.font-color: "#ffffff"
+    style.stroke: "#5A7A8E"
+    style.font-size: 12
+    style.bold: true
+  }
+  alex: {
+    label: "Alex"
+    shape: person
+    style.fill: "#A89070"
+    style.font-color: "#ffffff"
+    style.stroke: "#96805E"
+    style.font-size: 12
+    style.bold: true
+  }
+  sam: {
+    label: "Sam"
+    shape: person
+    style.fill: "#8A7EA0"
+    style.font-color: "#ffffff"
+    style.stroke: "#7A6E90"
+    style.font-size: 12
+    style.bold: true
+  }
+}
+
+frontend: {
+  label: "React Frontend"
+  shape: page
+  style.fill: "#D0D8E2"
+  style.stroke: "#7B90A8"
+  style.font-color: "#3E5168"
+  style.font-size: 13
+  style.bold: true
+  style.shadow: true
+}
+
+platform: {
+  label: "Platform Layer"
+  style.fill: "#E6ECE8"
+  style.stroke: "#7A9B84"
+  style.stroke-width: 2
+  style.font-color: "#3D5E48"
+  style.font-size: 13
+  style.bold: true
+  style.border-radius: 12
+
+  api: {
+    label: "FastAPI"
+    shape: rectangle
+    style.fill: "#D0DED4"
+    style.stroke: "#7A9B84"
+    style.font-color: "#3D5E48"
+    style.font-size: 13
+    style.bold: true
+    style.border-radius: 6
+  }
+
+  workers: {
+    label: "Celery Workers (x3)"
+    shape: rectangle
+    style.fill: "#D0DED4"
+    style.stroke: "#7A9B84"
+    style.font-color: "#3D5E48"
+    style.font-size: 13
+    style.bold: true
+    style.border-radius: 6
+  }
+
+  api -> workers: "Dispatch queries" {
+    style.stroke: "#7A9B84"
+    style.font-color: "#4E7A58"
+    style.font-size: 11
+  }
+}
+
+data: {
+  label: "Coordination Layer"
+  style.fill: "#EDE9E0"
+  style.stroke: "#A89570"
+  style.stroke-width: 2
+  style.font-color: "#5E5338"
+  style.font-size: 13
+  style.bold: true
+  style.border-radius: 12
+
+  postgres: {
+    label: "PostgreSQL 16\n(Fernet-encrypted credentials)"
+    shape: cylinder
+    style.fill: "#E0D8CA"
+    style.stroke: "#A89570"
+    style.font-color: "#5E5338"
+    style.font-size: 12
+    style.bold: true
+  }
+
+  redis: {
+    label: "Redis 7\n(Token bus + semaphores)"
+    shape: cylinder
+    style.fill: "#E0D5C5"
+    style.stroke: "#A08868"
+    style.font-color: "#5E5338"
+    style.font-size: 12
+    style.bold: true
+  }
+}
+
+spark: {
+  label: "Spark Pools — Shared Compute, Isolated Identity"
+  style.fill: "#E8E4EE"
+  style.stroke: "#8A7EA8"
+  style.stroke-width: 2
+  style.font-color: "#4C3E64"
+  style.font-size: 13
+  style.bold: true
+  style.border-radius: 12
+
+  pool_a: {
+    label: "Pool A\nMaster + Worker + Connect"
+    shape: hexagon
+    style.fill: "#D8D2E2"
+    style.stroke: "#8A7EA8"
+    style.font-color: "#4C3E64"
+    style.font-size: 12
+    style.bold: true
+    style.shadow: true
+  }
+
+  pool_b: {
+    label: "Pool B\nMaster + Worker + Connect"
+    shape: hexagon
+    style.fill: "#D8D2E2"
+    style.stroke: "#8A7EA8"
+    style.font-color: "#4C3E64"
+    style.font-size: 12
+    style.bold: true
+    style.shadow: true
+  }
+
+  pool_c: {
+    label: "Pool C\nMaster + Worker + Connect"
+    shape: hexagon
+    style.fill: "#D8D2E2"
+    style.stroke: "#8A7EA8"
+    style.font-color: "#4C3E64"
+    style.font-size: 12
+    style.bold: true
+    style.shadow: true
+  }
+}
+
+clouds: {
+  label: "Data Sources — User's Own Credentials"
+  style.fill: "#EDE9E0"
+  style.stroke: "#A08868"
+  style.stroke-width: 2
+  style.font-color: "#5E5338"
+  style.font-size: 13
+  style.bold: true
+  style.border-radius: 12
+
+  azure: {
+    label: "Azure\nADLS / OneLake / SQL"
+    shape: cloud
+    style.fill: "#D0D8E2"
+    style.stroke: "#7B90A8"
+    style.font-color: "#3E5168"
+    style.font-size: 12
+    style.bold: true
+  }
+
+  aws: {
+    label: "AWS\nS3"
+    shape: cloud
+    style.fill: "#E0D8CA"
+    style.stroke: "#A89570"
+    style.font-color: "#5E5338"
+    style.font-size: 12
+    style.bold: true
+  }
+
+  gcp: {
+    label: "GCP\nGCS / BigQuery"
+    shape: cloud
+    style.fill: "#D0DED4"
+    style.stroke: "#7A9B84"
+    style.font-color: "#3D5E48"
+    style.font-size: 12
+    style.bold: true
+  }
+
+  saas: {
+    label: "SaaS\nSnowflake / Databricks"
+    shape: cloud
+    style.fill: "#D8D2E2"
+    style.stroke: "#8A7EA8"
+    style.font-color: "#4C3E64"
+    style.font-size: 12
+    style.bold: true
+  }
+}
+
+users -> frontend: "Browse & query" {
+  style.stroke: "#8A8A87"
+  style.font-color: "#5A5A57"
+  style.font-size: 11
+}
+
+frontend -> platform.api: "REST API" {
+  style.stroke: "#7B90A8"
+  style.font-color: "#5A7090"
+  style.font-size: 11
+}
+
+platform.api -> data.postgres: "Read encrypted credentials" {
+  style.stroke: "#A89570"
+  style.font-color: "#7A6D48"
+  style.font-size: 11
+}
+
+platform.workers -> data.redis: "Store Fernet-encrypted tokens" {
+  style.stroke: "#A08868"
+  style.font-color: "#7A6D48"
+  style.font-size: 11
+}
+
+platform.workers -> spark.pool_a: "gRPC (user_id tagged)" {
+  style.stroke: "#8A7EA8"
+  style.font-color: "#6A5E88"
+  style.font-size: 11
+  style.animated: true
+}
+
+platform.workers -> spark.pool_b: "gRPC (user_id tagged)" {
+  style.stroke: "#8A7EA8"
+  style.font-color: "#6A5E88"
+  style.font-size: 11
+  style.animated: true
+}
+
+platform.workers -> spark.pool_c: "gRPC (user_id tagged)" {
+  style.stroke: "#8A7EA8"
+  style.font-color: "#6A5E88"
+  style.font-size: 11
+  style.animated: true
+}
+
+spark.pool_a -> data.redis: "Read user's token" {
+  style.stroke: "#A08868"
+  style.font-color: "#7A6D48"
+  style.font-size: 11
+  style.stroke-dash: 5
+}
+
+spark.pool_a -> clouds.azure: "jane@co" {
+  style.stroke: "#6E8CA0"
+  style.font-color: "#5A7A8E"
+  style.font-size: 11
+  style.stroke-width: 2
+  style.animated: true
+}
+
+spark.pool_b -> clouds.aws: "alex@co" {
+  style.stroke: "#A89070"
+  style.font-color: "#96805E"
+  style.font-size: 11
+  style.stroke-width: 2
+  style.animated: true
+}
+
+spark.pool_c -> clouds.gcp: "sam@co" {
+  style.stroke: "#8A7EA0"
+  style.font-color: "#7A6E90"
+  style.font-size: 11
+  style.stroke-width: 2
+  style.animated: true
+}
+
+spark.pool_b -> clouds.saas: "jane@co" {
+  style.stroke: "#6E8CA0"
+  style.font-color: "#5A7A8E"
+  style.font-size: 11
+  style.stroke-width: 2
+  style.animated: true
+}

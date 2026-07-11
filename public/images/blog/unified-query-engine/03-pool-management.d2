@@ -1,0 +1,210 @@
+direction: down
+
+title: {
+  label: "Pool Management: Shared Compute, Isolated Identity"
+  near: top-center
+  shape: text
+  style.font-size: 24
+  style.bold: true
+  style.font-color: "#3B4251"
+}
+
+users: {
+  label: ""
+  style.fill: "#F0F0ED"
+  style.stroke: "#B0B0AD"
+  style.border-radius: 12
+
+  jane: {
+    label: "Jane"
+    shape: person
+    style.fill: "#6E8CA0"
+    style.font-color: "#ffffff"
+    style.stroke: "#5A7A8E"
+    style.font-size: 11
+    style.bold: true
+  }
+  alex: {
+    label: "Alex"
+    shape: person
+    style.fill: "#A89070"
+    style.font-color: "#ffffff"
+    style.stroke: "#96805E"
+    style.font-size: 11
+    style.bold: true
+  }
+  sam: {
+    label: "Sam"
+    shape: person
+    style.fill: "#8A7EA0"
+    style.font-color: "#ffffff"
+    style.stroke: "#7A6E90"
+    style.font-size: 11
+    style.bold: true
+  }
+}
+
+routing: {
+  label: "Routing Logic (Redis)"
+  style.fill: "#EDE9E0"
+  style.stroke: "#A89570"
+  style.stroke-width: 2
+  style.font-color: "#5E5338"
+  style.font-size: 13
+  style.bold: true
+  style.border-radius: 12
+
+  rr: {
+    label: "Round-Robin\nCounter"
+    shape: diamond
+    style.fill: "#E0D8CA"
+    style.stroke: "#A89570"
+    style.font-color: "#5E5338"
+    style.font-size: 12
+    style.bold: true
+  }
+
+  cb: {
+    label: "Circuit Breaker\nCheck"
+    shape: diamond
+    style.fill: "#E0D4D2"
+    style.stroke: "#A88580"
+    style.font-color: "#5E4542"
+    style.font-size: 12
+    style.bold: true
+  }
+
+  lua: {
+    label: "Lua Semaphore\n(Atomic Acquire)"
+    shape: hexagon
+    style.fill: "#A89570"
+    style.font-color: "#ffffff"
+    style.stroke: "#988562"
+    style.font-size: 12
+    style.bold: true
+    style.shadow: true
+  }
+
+  rr -> cb: "Select next" {
+    style.stroke: "#A89570"
+    style.font-color: "#7A6D48"
+    style.font-size: 10
+  }
+  cb -> lua: "Circuit closed" {
+    style.stroke: "#7A9B84"
+    style.font-color: "#4E7A58"
+    style.font-size: 10
+  }
+  cb -> rr: "Circuit open → skip" {
+    style.stroke: "#A88580"
+    style.font-color: "#7A5854"
+    style.font-size: 10
+    style.stroke-dash: 5
+  }
+}
+
+pools: {
+  label: "Spark Pools (Shared Infrastructure)"
+  style.fill: "#E8E4EE"
+  style.stroke: "#8A7EA8"
+  style.stroke-width: 2
+  style.font-color: "#4C3E64"
+  style.font-size: 13
+  style.bold: true
+  style.border-radius: 12
+
+  pool_a: {
+    label: "Pool A\n2/5 slots"
+    shape: hexagon
+    style.fill: "#D8D2E2"
+    style.stroke: "#8A7EA8"
+    style.font-color: "#4C3E64"
+    style.font-size: 12
+    style.bold: true
+    style.shadow: true
+  }
+
+  pool_b: {
+    label: "Pool B\n0/5 slots"
+    shape: hexagon
+    style.fill: "#D0DED4"
+    style.stroke: "#7A9B84"
+    style.font-color: "#3D5E48"
+    style.font-size: 12
+    style.bold: true
+    style.shadow: true
+  }
+
+  pool_c: {
+    label: "Pool C\n5/5 slots"
+    shape: hexagon
+    style.fill: "#E0D4D2"
+    style.stroke: "#A88580"
+    style.font-color: "#5E4542"
+    style.font-size: 12
+    style.bold: true
+    style.shadow: true
+  }
+}
+
+release: {
+  label: "Lua Semaphore\n(Atomic Release)"
+  shape: hexagon
+  style.fill: "#7A9B84"
+  style.font-color: "#ffffff"
+  style.stroke: "#6A8B74"
+  style.font-size: 12
+  style.bold: true
+  style.shadow: true
+}
+
+busy: {
+  label: "PoolBusyError\n(All at capacity)"
+  shape: rectangle
+  style.fill: "#E0D4D2"
+  style.stroke: "#A88580"
+  style.font-color: "#5E4542"
+  style.font-size: 12
+  style.bold: true
+  style.stroke-width: 3
+  style.border-radius: 6
+}
+
+users -> routing.rr: "Query request" {
+  style.stroke: "#8A8A87"
+  style.font-color: "#5A5A57"
+  style.font-size: 11
+}
+
+routing.lua -> pools.pool_a: "Acquired" {
+  style.stroke: "#8A7EA8"
+  style.font-color: "#6A5E88"
+  style.font-size: 10
+  style.animated: true
+}
+
+routing.lua -> pools.pool_b: "Acquired" {
+  style.stroke: "#7A9B84"
+  style.font-color: "#4E7A58"
+  style.font-size: 10
+  style.animated: true
+}
+
+routing.lua -> busy: "All pools full" {
+  style.stroke: "#A88580"
+  style.font-color: "#7A5854"
+  style.font-size: 10
+  style.stroke-dash: 5
+}
+
+pools.pool_a -> release: "Query done" {
+  style.stroke: "#7A9B84"
+  style.font-color: "#4E7A58"
+  style.font-size: 10
+}
+
+pools.pool_b -> release: "Query done" {
+  style.stroke: "#7A9B84"
+  style.font-color: "#4E7A58"
+  style.font-size: 10
+}
