@@ -1,0 +1,301 @@
+direction: down
+
+title: {
+  label: "Large Results: Instant Preview, Background Spill"
+  near: top-center
+  shape: text
+  style.font-size: 24
+  style.bold: true
+  style.font-color: "#3B4251"
+}
+
+user: {
+  label: "User"
+  shape: person
+  style.fill: "#6E8CA0"
+  style.font-color: "#ffffff"
+  style.stroke: "#5A7A8E"
+  style.font-size: 12
+  style.bold: true
+}
+
+query: {
+  label: "Spark Connect\nExecute Query"
+  shape: rectangle
+  style.fill: "#D0D8E2"
+  style.stroke: "#7B90A8"
+  style.font-color: "#3E5168"
+  style.font-size: 13
+  style.bold: true
+  style.border-radius: 8
+  style.shadow: true
+}
+
+collect: {
+  label: "collect(100,001)"
+  shape: rectangle
+  style.fill: "#D8D2E2"
+  style.stroke: "#8A7EA8"
+  style.font-color: "#4C3E64"
+  style.font-size: 13
+  style.bold: true
+  style.border-radius: 8
+}
+
+check: {
+  label: "rows >\n100K?"
+  shape: diamond
+  style.fill: "#E0D8CA"
+  style.stroke: "#A89570"
+  style.font-color: "#5E5338"
+  style.font-size: 14
+  style.bold: true
+}
+
+fast_path: {
+  label: "Fast Path"
+  style.fill: "#E6ECE8"
+  style.stroke: "#7A9B84"
+  style.stroke-width: 2
+  style.font-color: "#3D5E48"
+  style.font-size: 13
+  style.bold: true
+  style.border-radius: 12
+
+  inline: {
+    label: "Return All Rows\nDirect to Browser"
+    shape: rectangle
+    style.fill: "#D0DED4"
+    style.stroke: "#7A9B84"
+    style.font-color: "#3D5E48"
+    style.font-size: 12
+    style.bold: true
+    style.stroke-width: 3
+    style.border-radius: 8
+    style.shadow: true
+  }
+}
+
+spill_path: {
+  label: "Spill Path (Background)"
+  style.fill: "#EDE9E0"
+  style.stroke: "#A89570"
+  style.stroke-width: 2
+  style.font-color: "#5E5338"
+  style.font-size: 13
+  style.bold: true
+  style.border-radius: 12
+
+  preview: {
+    label: "Return 100K Preview\n+ notify: full export available"
+    shape: rectangle
+    style.fill: "#E0D8CA"
+    style.stroke: "#A89570"
+    style.font-color: "#5E5338"
+    style.font-size: 11
+    style.bold: true
+    style.border-radius: 6
+  }
+
+  ref_count: {
+    label: "ref_count++\nKeep creds alive"
+    shape: hexagon
+    style.fill: "#A89570"
+    style.font-color: "#ffffff"
+    style.stroke: "#988562"
+    style.font-size: 11
+    style.bold: true
+    style.shadow: true
+  }
+
+  preflight: {
+    label: "Preflight\n.write_test"
+    shape: diamond
+    style.fill: "#E0D4D2"
+    style.stroke: "#A88580"
+    style.font-color: "#5E4542"
+    style.font-size: 11
+    style.bold: true
+  }
+
+  celery: {
+    label: "Celery Worker\nDelta Overwrite"
+    shape: rectangle
+    style.fill: "#D8D2E2"
+    style.stroke: "#8A7EA8"
+    style.font-color: "#4C3E64"
+    style.font-size: 11
+    style.bold: true
+    style.border-radius: 8
+    style.shadow: true
+  }
+
+  preview -> ref_count: "Creds needed for spill" {
+    style.stroke: "#A89570"
+    style.font-color: "#7A6D48"
+    style.font-size: 9
+  }
+
+  ref_count -> preflight: "Can user write?" {
+    style.stroke: "#A88580"
+    style.font-color: "#7A5854"
+    style.font-size: 9
+  }
+
+  preflight -> celery: "Write test passed" {
+    style.stroke: "#7A9B84"
+    style.font-color: "#4E7A58"
+    style.font-size: 9
+  }
+}
+
+governance: {
+  label: "User's Own Storage (Governance Boundary)"
+  style.fill: "#E8ECF1"
+  style.stroke: "#7B90A8"
+  style.stroke-width: 3
+  style.font-color: "#3E5168"
+  style.font-size: 13
+  style.bold: true
+  style.border-radius: 12
+
+  delta: {
+    label: "Delta Table\n(User's ADLS/S3/GCS Path)"
+    shape: cylinder
+    style.fill: "#D0D8E2"
+    style.stroke: "#7B90A8"
+    style.font-color: "#3E5168"
+    style.font-size: 11
+    style.bold: true
+    style.shadow: true
+  }
+
+  note: {
+    label: "Data never leaves\nuser's storage boundary"
+    shape: text
+    style.font-color: "#4E7A58"
+    style.font-size: 11
+    style.bold: true
+    style.italic: true
+  }
+}
+
+pagination: {
+  label: "PyArrow Streaming Read"
+  style.fill: "#E6ECE8"
+  style.stroke: "#7A9B84"
+  style.stroke-width: 2
+  style.font-color: "#3D5E48"
+  style.font-size: 13
+  style.bold: true
+  style.border-radius: 12
+
+  page1: {
+    label: "Page 1"
+    shape: page
+    style.fill: "#D0DED4"
+    style.stroke: "#7A9B84"
+    style.font-color: "#3D5E48"
+    style.font-size: 10
+    style.bold: true
+  }
+
+  page2: {
+    label: "Page 2"
+    shape: page
+    style.fill: "#D0DED4"
+    style.stroke: "#7A9B84"
+    style.font-color: "#3D5E48"
+    style.font-size: 10
+    style.bold: true
+  }
+
+  pageN: {
+    label: "Page N"
+    shape: page
+    style.fill: "#D0DED4"
+    style.stroke: "#7A9B84"
+    style.font-color: "#3D5E48"
+    style.font-size: 10
+    style.bold: true
+  }
+}
+
+cleanup: {
+  label: "ref_count--\nDelete creds if 0"
+  shape: hexagon
+  style.fill: "#7A9B84"
+  style.font-color: "#ffffff"
+  style.stroke: "#6A8B74"
+  style.font-size: 11
+  style.bold: true
+  style.shadow: true
+}
+
+# Connections
+
+user -> query: "Submit SQL" {
+  style.stroke: "#7B90A8"
+  style.font-color: "#5A7090"
+  style.font-size: 10
+}
+
+query -> collect: "gRPC" {
+  style.stroke: "#8A7EA8"
+  style.font-color: "#6A5E88"
+  style.font-size: 10
+}
+
+collect -> check {
+  style.stroke: "#8A8A87"
+  style.stroke-width: 2
+}
+
+check -> fast_path.inline: "No (< 100K)" {
+  style.stroke: "#7A9B84"
+  style.font-color: "#4E7A58"
+  style.font-size: 11
+  style.stroke-width: 2
+}
+
+check -> spill_path.preview: "Yes (> 100K)" {
+  style.stroke: "#A89570"
+  style.font-color: "#7A6D48"
+  style.font-size: 11
+  style.stroke-width: 2
+}
+
+spill_path.celery -> governance.delta: "Delta overwrite\n(user's credentials)" {
+  style.stroke: "#7B90A8"
+  style.font-color: "#5A7090"
+  style.font-size: 10
+  style.stroke-width: 2
+  style.animated: true
+}
+
+governance.delta -> pagination.page1: "Streaming read\n(no Spark needed)" {
+  style.stroke: "#7A9B84"
+  style.font-color: "#4E7A58"
+  style.font-size: 10
+  style.animated: true
+}
+
+pagination.pageN -> cleanup: "All pages served" {
+  style.stroke: "#7A9B84"
+  style.font-color: "#4E7A58"
+  style.font-size: 10
+}
+
+fast_path.inline -> user: "Immediate response" {
+  style.stroke: "#7A9B84"
+  style.font-color: "#4E7A58"
+  style.font-size: 10
+  style.stroke-dash: 5
+}
+
+pagination.page1 -> user: "Paginated results" {
+  style.stroke: "#7A9B84"
+  style.font-color: "#4E7A58"
+  style.font-size: 10
+  style.stroke-dash: 5
+}
