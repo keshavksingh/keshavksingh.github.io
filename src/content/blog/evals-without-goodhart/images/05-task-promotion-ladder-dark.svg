@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" width="800" height="620">
+  <style>
+    text { font-family: Inter, system-ui, -apple-system, sans-serif; }
+  </style>
+  <defs>
+    <marker id="ld-ad" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0,0 8,3 0,6" fill="#6b7280"/>
+    </marker>
+    <marker id="ld-fbd" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0,0 8,3 0,6" fill="#a78bfa"/>
+    </marker>
+  </defs>
+  <rect width="800" height="620" fill="#1a1a1a" rx="8"/>
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#f0f0f0">Task Promotion Ladder</text>
+  <!-- Stage 1: Production Failure -->
+  <rect x="220" y="50" width="360" height="56" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+  <text x="400" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#fca5a5">Production Failure</text>
+  <text x="400" y="94" text-anchor="middle" font-size="11" fill="#999999">Support ticket / reflexion insight / user edit</text>
+  <line x1="400" y1="106" x2="400" y2="124" stroke="#6b7280" stroke-width="1.5" marker-end="url(#ld-ad)"/>
+  <!-- Stage 2: Trace Reading -->
+  <rect x="220" y="128" width="360" height="56" rx="8" fill="#422006" stroke="#f59e0b" stroke-width="2"/>
+  <text x="400" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#fbbf24">Trace Reading</text>
+  <text x="400" y="172" text-anchor="middle" font-size="11" fill="#999999">A human reads the transcript</text>
+  <text x="600" y="158" font-size="10" font-weight="700" fill="#ef4444">NOT OPTIONAL</text>
+  <line x1="400" y1="184" x2="400" y2="202" stroke="#6b7280" stroke-width="1.5" marker-end="url(#ld-ad)"/>
+  <!-- Stage 3: Golden Task -->
+  <rect x="220" y="206" width="360" height="56" rx="8" fill="#1e3a5f" stroke="#3b82f6" stroke-width="2"/>
+  <text x="400" y="230" text-anchor="middle" font-size="14" font-weight="700" fill="#60a5fa">Golden Task Created</text>
+  <text x="400" y="250" text-anchor="middle" font-size="11" fill="#999999">Unambiguous task + reference solution</text>
+  <line x1="400" y1="262" x2="400" y2="280" stroke="#6b7280" stroke-width="1.5" marker-end="url(#ld-ad)"/>
+  <!-- Stage 4: CAPABILITY Suite -->
+  <rect x="220" y="284" width="360" height="56" rx="8" fill="#2e1065" stroke="#a78bfa" stroke-width="2"/>
+  <text x="400" y="308" text-anchor="middle" font-size="14" font-weight="700" fill="#c4b5fd">CAPABILITY Suite</text>
+  <text x="400" y="328" text-anchor="middle" font-size="11" fill="#999999">Low pass rate &#x2014; this is the hill to climb</text>
+  <text x="400" y="354" text-anchor="middle" font-size="10" font-weight="600" fill="#4ade80">&#x2713; passes reliably</text>
+  <line x1="400" y1="360" x2="400" y2="378" stroke="#6b7280" stroke-width="1.5" marker-end="url(#ld-ad)"/>
+  <!-- Stage 5: REGRESSION Suite -->
+  <rect x="220" y="382" width="360" height="56" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+  <text x="400" y="406" text-anchor="middle" font-size="14" font-weight="700" fill="#4ade80">REGRESSION Suite</text>
+  <text x="400" y="426" text-anchor="middle" font-size="11" fill="#999999">Near-100% pass rate &#x2014; this is the floor</text>
+  <text x="400" y="454" text-anchor="middle" font-size="10" font-weight="600" fill="#6b7280">saturated / obsolete / spec ambiguous</text>
+  <line x1="400" y1="460" x2="400" y2="478" stroke="#6b7280" stroke-width="1.5" marker-end="url(#ld-ad)"/>
+  <!-- Stage 6: RETIRED -->
+  <rect x="220" y="482" width="360" height="48" rx="8" fill="#2e2e2e" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="400" y="510" text-anchor="middle" font-size="14" font-weight="600" fill="#6b7280">RETIRED</text>
+  <!-- Feedback arrow -->
+  <path d="M 600 410 Q 680 410, 680 310 Q 680 230, 600 230" stroke="#a78bfa" stroke-width="1.5" fill="none" stroke-dasharray="6,4" marker-end="url(#ld-fbd)"/>
+  <text x="700" y="310" font-size="10" font-weight="600" fill="#a78bfa" transform="rotate(90,700,310)">Write harder tasks</text>
+  <!-- Bottom notes -->
+  <text x="400" y="556" text-anchor="middle" font-size="11" fill="#d0d0d0" font-weight="600">The suite evolves with the business, not against it</text>
+  <text x="400" y="574" text-anchor="middle" font-size="10" fill="#6b7280">A 0% pass rate across many trials is almost always a broken spec, not an incapable agent</text>
+  <text x="400" y="590" text-anchor="middle" font-size="10" fill="#6b7280">A suite at 100% provides zero improvement signal &#x2014; write the tasks that represent tomorrow</text>
+</svg>

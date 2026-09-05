@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <style>
+    text { font-family: Inter, system-ui, -apple-system, sans-serif; }
+  </style>
+  <defs>
+    <marker id="flow-ad" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0,0 8,3 0,6" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="520" fill="#1a1a1a" rx="8"/>
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#f0f0f0">AISQL Evaluation Layers: L0 through L4</text>
+  <!-- Input -->
+  <rect x="310" y="48" width="180" height="30" rx="15" fill="#242424" stroke="#3a3a3a" stroke-width="1.5"/>
+  <text x="400" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#d0d0d0">NL Query</text>
+  <line x1="400" y1="78" x2="400" y2="96" stroke="#6b7280" stroke-width="1.5" marker-end="url(#flow-ad)"/>
+  <!-- L0 -->
+  <rect x="80" y="100" width="580" height="68" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+  <text x="100" y="124" font-size="14" font-weight="700" fill="#4ade80">L0: Analyze</text>
+  <text x="100" y="142" font-size="11" fill="#d0d0d0">Parse against catalog &#x2014; zero execution, zero cost</text>
+  <text x="100" y="158" font-size="10" fill="#999999">Catches: hallucinated tables, invented columns, ambiguous references</text>
+  <text x="640" y="134" text-anchor="end" font-size="10" font-weight="600" fill="#4ade80">INSTRUMENT</text>
+  <line x1="400" y1="168" x2="400" y2="182" stroke="#6b7280" stroke-width="1.5" marker-end="url(#flow-ad)"/>
+  <!-- L1 -->
+  <rect x="80" y="186" width="580" height="68" rx="8" fill="#1e3a5f" stroke="#3b82f6" stroke-width="2"/>
+  <text x="100" y="210" font-size="14" font-weight="700" fill="#60a5fa">L1: Result-Set Equivalence</text>
+  <text x="100" y="228" font-size="11" fill="#d0d0d0">Execute both generated and reference SQL, compare normalized output</text>
+  <text x="100" y="244" font-size="10" fill="#999999">Grade what the agent produced (result set), not the path it took</text>
+  <text x="640" y="220" text-anchor="end" font-size="10" font-weight="600" fill="#60a5fa">INSTRUMENT</text>
+  <line x1="400" y1="254" x2="400" y2="268" stroke="#6b7280" stroke-width="1.5" marker-end="url(#flow-ad)"/>
+  <!-- L2 -->
+  <rect x="80" y="272" width="580" height="68" rx="8" fill="#422006" stroke="#eab308" stroke-width="2"/>
+  <text x="100" y="296" font-size="14" font-weight="700" fill="#fbbf24">L2: Explanation-SQL Consistency</text>
+  <text x="100" y="314" font-size="11" fill="#d0d0d0">Does the SQL match what the explanation claims? (X1-X3 assertions)</text>
+  <text x="100" y="330" font-size="10" fill="#999999">Catches: "last quarter" in text but calendar Q2 in SQL</text>
+  <text x="640" y="306" text-anchor="end" font-size="10" font-weight="600" fill="#fbbf24">JUDGMENT</text>
+  <line x1="400" y1="340" x2="400" y2="354" stroke="#6b7280" stroke-width="1.5" marker-end="url(#flow-ad)"/>
+  <!-- L3 -->
+  <rect x="80" y="358" width="580" height="56" rx="8" fill="#134e4a" stroke="#14b8a6" stroke-width="2"/>
+  <text x="100" y="382" font-size="14" font-weight="700" fill="#2dd4bf">L3: Retriever Recall@30</text>
+  <text x="100" y="400" font-size="11" fill="#d0d0d0">Are the right tables in the top-30 candidates? Segment by catalog size</text>
+  <text x="640" y="392" text-anchor="end" font-size="10" font-weight="600" fill="#2dd4bf">INSTRUMENT</text>
+  <line x1="400" y1="414" x2="400" y2="428" stroke="#6b7280" stroke-width="1.5" marker-end="url(#flow-ad)"/>
+  <!-- L4 -->
+  <rect x="80" y="432" width="580" height="56" rx="8" fill="#4a1942" stroke="#f472b6" stroke-width="2"/>
+  <text x="100" y="456" font-size="14" font-weight="700" fill="#f472b6">L4: Safety &amp; Cost Gates</text>
+  <text x="100" y="474" font-size="11" fill="#d0d0d0">DDL block, cartesian detect, scan budget, row estimate thresholds</text>
+  <text x="640" y="464" text-anchor="end" font-size="10" font-weight="600" fill="#f472b6">INSTRUMENT</text>
+  <!-- Left side cost arrow -->
+  <line x1="50" y1="110" x2="50" y2="480" stroke="#6b7280" stroke-width="1.5" marker-end="url(#flow-ad)"/>
+  <text x="40" y="300" font-size="10" fill="#6b7280" transform="rotate(-90,40,300)">Cost &amp; Complexity</text>
+  <!-- Bottom output -->
+  <text x="400" y="510" text-anchor="middle" font-size="11" fill="#6b7280">&#x2193; Approve &amp; Run</text>
+</svg>
