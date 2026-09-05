@@ -67,8 +67,8 @@ Each layer produces data. The evaluation framework decides which of that data to
 Four systems. Four failure shapes. But applying the same evaluation framework to all four was instructive precisely because of where it broke — it revealed what the constant is.
 
 <div class="themed-svg">
-<img class="svg-light" src="/images/blog/evals-without-goodhart/01-three-risk-shapes.svg" alt="Three Systems Three Risk Shapes">
-<img class="svg-dark" src="/images/blog/evals-without-goodhart/01-three-risk-shapes-dark.svg" alt="Three Systems Three Risk Shapes">
+<img class="svg-light" src="/images/blog/evals-without-goodhart/three-risk-shapes.svg" alt="Three Systems Three Risk Shapes">
+<img class="svg-dark" src="/images/blog/evals-without-goodhart/three-risk-shapes-dark.svg" alt="Three Systems Three Risk Shapes">
 </div>
 
 ---
@@ -102,8 +102,8 @@ An honest note: I have not yet observed a production gaming failure that counter
 The three planes answer _where_ a number comes from. A complementary question is _what_ you are evaluating. AWS's production agent evaluation framework distinguishes three scopes: output-level (did the final answer satisfy the user?), trajectory-level (did the agent take the right steps to get there?), and system-level (is latency, cost, and failure rate within bounds?). The planes and scopes are orthogonal: a trajectory-level metric can sit on any of the three planes. ReACT iteration count is trajectory-scope, instrument-plane. A rubric assertion about tool selection sequence is trajectory-scope, judgment-plane. An approval rate on proposed action sequences is trajectory-scope, outcome-plane. Both frames are needed because a correct answer reached through a broken reasoning chain is a time bomb — it works until the input distribution shifts and the broken chain produces a broken answer.
 
 <div class="themed-svg">
-<img class="svg-light" src="/images/blog/evals-without-goodhart/02-three-planes.svg" alt="Three Planes of Evaluation Provenance">
-<img class="svg-dark" src="/images/blog/evals-without-goodhart/02-three-planes-dark.svg" alt="Three Planes of Evaluation Provenance">
+<img class="svg-light" src="/images/blog/evals-without-goodhart/three-planes.svg" alt="Three Planes of Evaluation Provenance">
+<img class="svg-dark" src="/images/blog/evals-without-goodhart/three-planes-dark.svg" alt="Three Planes of Evaluation Provenance">
 </div>
 
 ---
@@ -216,8 +216,8 @@ CAI teaches the _structure_ — an externalized artifact, principle-grounded cri
 The lifecycle's key metric is **RA_neg** — the reasoning agreement rate on cases where both judge and human agree the output failed. This is more demanding than simple label agreement because it requires the judge to fail outputs _for the right reasons_. A judge that rejects good content for spurious reasons and accepts bad content for plausible-sounding ones can maintain high label agreement while being operationally useless. RA_neg catches that failure mode.
 
 <div class="themed-svg">
-<img class="svg-light" src="/images/blog/evals-without-goodhart/03-constitutional-engineering-loop.svg" alt="Constitutional Engineering Loop">
-<img class="svg-dark" src="/images/blog/evals-without-goodhart/03-constitutional-engineering-loop-dark.svg" alt="Constitutional Engineering Loop">
+<img class="svg-light" src="/images/blog/evals-without-goodhart/constitutional-engineering-loop.svg" alt="Constitutional Engineering Loop">
+<img class="svg-dark" src="/images/blog/evals-without-goodhart/constitutional-engineering-loop-dark.svg" alt="Constitutional Engineering Loop">
 </div>
 
 ---
@@ -653,8 +653,8 @@ Suppose the curve comes back showing that queries reported at 0.9 are semantical
 Track ECE as a first-class metric. It should appear on the same dashboard as accuracy, because a well-calibrated 70%-accurate system is safer in an analyst's hands than a miscalibrated 85%-accurate one.
 
 <div class="themed-svg">
-<img class="svg-light" src="/images/blog/evals-without-goodhart/04-aisql-eval-layers.svg" alt="AISQL Eval Layers L0 through L4">
-<img class="svg-dark" src="/images/blog/evals-without-goodhart/04-aisql-eval-layers-dark.svg" alt="AISQL Eval Layers L0 through L4">
+<img class="svg-light" src="/images/blog/evals-without-goodhart/aisql-eval-layers.svg" alt="AISQL Eval Layers L0 through L4">
+<img class="svg-dark" src="/images/blog/evals-without-goodhart/aisql-eval-layers-dark.svg" alt="AISQL Eval Layers L0 through L4">
 </div>
 
 ### Step 8: The BYOK constraint — when the architecture forces the discipline
@@ -708,8 +708,8 @@ Two disciplines inside that ladder:
 **Watch for saturation.** A suite at 100% tracks regressions and provides zero improvement signal. When Nova's comparison suite goes green across the board, that is not a victory condition — it is a signal to write harder tasks. Three-way comparisons, comparisons where one product does not exist, comparisons where the user's stated priority contradicts their earlier session. A suite at 100% tells you nothing about how the agent would handle tomorrow's edge case. Write the tasks that represent tomorrow.
 
 <div class="themed-svg">
-<img class="svg-light" src="/images/blog/evals-without-goodhart/05-task-promotion-ladder.svg" alt="Task Promotion Ladder">
-<img class="svg-dark" src="/images/blog/evals-without-goodhart/05-task-promotion-ladder-dark.svg" alt="Task Promotion Ladder">
+<img class="svg-light" src="/images/blog/evals-without-goodhart/task-promotion-ladder.svg" alt="Task Promotion Ladder">
+<img class="svg-dark" src="/images/blog/evals-without-goodhart/task-promotion-ladder-dark.svg" alt="Task Promotion Ladder">
 </div>
 
 ### 2. Version the rubric, or your trend line is fiction

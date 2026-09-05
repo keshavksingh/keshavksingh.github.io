@@ -1,0 +1,98 @@
+direction: right
+title: {
+  label: Task Promotion Ladder
+  near: top-center
+  shape: text
+  style.font-size: 24
+  style.bold: true
+  style.font-color: "#CDD2DA"
+}
+failure: {
+  label: "Prod Failure"
+  shape: queue
+  style.fill: "#243828"
+  style.stroke: "#7AAA83"
+  style.font-color: "#D0D0D0"
+  style.font-size: 20
+  style.bold: true
+}
+human: {
+  label: "Human\nTrace Read"
+  shape: person
+  style.fill: "#282E38"
+  style.stroke: "#6888B0"
+  style.font-color: "#D0D0D0"
+  style.font-size: 20
+  style.bold: true
+}
+golden: {
+  label: "Golden Task"
+  shape: document
+  style.fill: "#2A3848"
+  style.stroke: "#6888B0"
+  style.font-color: "#D0D0D0"
+  style.font-size: 20
+  style.bold: true
+}
+capability: {
+  label: "CAPABILITY\nSuite"
+  shape: rectangle
+  style.fill: "#3A3020"
+  style.stroke: "#AA8A50"
+  style.font-color: "#D0D0D0"
+  style.font-size: 20
+  style.bold: true
+}
+regression: {
+  label: "REGRESSION\nSuite"
+  shape: rectangle
+  style.fill: "#243830"
+  style.stroke: "#5A9A60"
+  style.font-color: "#D0D0D0"
+  style.font-size: 20
+  style.bold: true
+}
+retired: {
+  label: RETIRED
+  shape: rectangle
+  style.fill: "#3A2828"
+  style.stroke: "#AA6A6A"
+  style.stroke-width: 3
+  style.font-color: "#D0D0D0"
+  style.font-size: 20
+  style.bold: true
+}
+failure -> human: review {
+  style.stroke: "#7A8A9A"
+  style.font-color: "#B0A088"
+  style.font-size: 16
+}
+human -> golden: writes {
+  style.stroke: "#7A8A9A"
+  style.font-color: "#B0A088"
+  style.font-size: 16
+}
+golden -> capability: lands {
+  style.stroke: "#7A8A9A"
+  style.font-color: "#B0A088"
+  style.font-size: 16
+}
+capability -> regression: "passes reliably" {
+  style.stroke: "#60A870"
+  style.font-color: "#B0A088"
+  style.font-size: 16
+}
+regression -> retired: "saturated" {
+  style.stroke: "#AA6A6A"
+  style.stroke-dash: 3
+  style.font-color: "#B0A088"
+  style.font-size: 16
+}
+feedback: {
+  label: "When suite reaches 100%, write harder tasks"
+  near: bottom-center
+  shape: text
+  style.font-size: 16
+  style.font-color: "#B0A088"
+  style.italic: true
+}

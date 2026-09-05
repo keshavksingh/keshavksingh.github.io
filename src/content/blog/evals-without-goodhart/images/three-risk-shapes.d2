@@ -1,0 +1,197 @@
+direction: right
+
+title: {
+  label: Three Systems, Three Risk Shapes
+  near: top-center
+  shape: text
+  style.font-size: 20
+  style.bold: true
+  style.font-color: "#2d2d2d"
+}
+
+nova: {
+  label: "Nova — Conversational Agent"
+  style.fill: "#f5f3ef"
+  style.stroke: "#8a8878"
+  style.stroke-width: 2
+  style.font-color: "#6a6a5a"
+  style.font-size: 16
+  style.border-radius: 12
+
+  customer: {
+    label: "Customer Query"
+    shape: person
+    style.fill: "#d6e6d9"
+    style.stroke: "#5a8a63"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  react: {
+    label: "ReACT Loop\n+ Reflection"
+    shape: hexagon
+    style.fill: "#d8cce0"
+    style.stroke: "#6a4888"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  failure: {
+    label: "Confidently\nWrong Answer"
+    shape: document
+    style.fill: "#e8d0d0"
+    style.stroke: "#8a4a4a"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  risk: {
+    label: "Fluent but ungrounded"
+    shape: text
+    style.font-size: 14
+    style.font-color: "#8a4a4a"
+    style.bold: true
+  }
+
+  blast: {
+    label: "Blast radius: one conversation"
+    shape: text
+    style.font-size: 14
+    style.font-color: "#6a6a5a"
+    style.italic: true
+  }
+}
+
+aegis: {
+  label: "Aegis — Durable Action Agent"
+  style.fill: "#f5f3ef"
+  style.stroke: "#8a8878"
+  style.stroke-width: 2
+  style.font-color: "#6a6a5a"
+  style.font-size: 16
+  style.border-radius: 12
+
+  email: {
+    label: "Inbound Email"
+    shape: queue
+    style.fill: "#d6e6d9"
+    style.stroke: "#5a8a63"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  classify: {
+    label: "Classify +\nPropose + Reflect"
+    shape: hexagon
+    style.fill: "#d8cce0"
+    style.stroke: "#6a4888"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  failure: {
+    label: "Wrong Action\nExecuted"
+    shape: rectangle
+    style.fill: "#deb8b8"
+    style.stroke: "#8a4a4a"
+    style.stroke-width: 3
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  risk: {
+    label: "Executes against real APIs"
+    shape: text
+    style.font-size: 14
+    style.font-color: "#8a4a4a"
+    style.bold: true
+  }
+
+  blast: {
+    label: "Blast radius: the real world"
+    shape: text
+    style.font-size: 14
+    style.font-color: "#6a6a5a"
+    style.italic: true
+  }
+}
+
+aisql: {
+  label: "AISQL NLQ — SQL Generation"
+  style.fill: "#f5f3ef"
+  style.stroke: "#8a8878"
+  style.stroke-width: 2
+  style.font-color: "#6a6a5a"
+  style.font-size: 16
+  style.border-radius: 12
+
+  analyst: {
+    label: "NL Query"
+    shape: person
+    style.fill: "#dce4f0"
+    style.stroke: "#5a7099"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  generate: {
+    label: "SQL Generation\n+ Ranking"
+    shape: hexagon
+    style.fill: "#d8cce0"
+    style.stroke: "#6a4888"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  failure: {
+    label: "Subtly Wrong\nAnswer in\nBoard Deck"
+    shape: document
+    style.fill: "#e8d0d0"
+    style.stroke: "#8a4a4a"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  risk: {
+    label: "Correct shape, wrong semantics"
+    shape: text
+    style.font-size: 14
+    style.font-color: "#8a4a4a"
+    style.bold: true
+  }
+
+  blast: {
+    label: "Blast radius: a board deck"
+    shape: text
+    style.font-size: 14
+    style.font-color: "#6a6a5a"
+    style.italic: true
+  }
+}
+
+nova -> aegis: {
+  label: "escalating\nblast radius"
+  style.stroke: "#8a4a4a"
+  style.stroke-width: 2
+  style.stroke-dash: 3
+  style.font-color: "#6a5a48"
+  style.font-size: 14
+}
+
+aegis -> aisql: {
+  label: "escalating\nblast radius"
+  style.stroke: "#8a4a4a"
+  style.stroke-width: 2
+  style.stroke-dash: 3
+  style.font-color: "#6a5a48"
+  style.font-size: 14
+}

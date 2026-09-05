@@ -1,0 +1,146 @@
+direction: right
+title: {
+  label: "AISQL Eval Layers: L0 through L4"
+  near: top-center
+  shape: text
+  style.font-size: 24
+  style.bold: true
+  style.font-color: "#2d2d2d"
+}
+query: {
+  label: "NL Query"
+  shape: person
+  style.fill: "#dce4f0"
+  style.stroke: "#5a7099"
+  style.font-color: "#1a1a1a"
+  style.font-size: 20
+  style.bold: true
+}
+generate: {
+  label: "SQL Gen"
+  shape: hexagon
+  style.fill: "#d8cce0"
+  style.stroke: "#6a4888"
+  style.font-color: "#1a1a1a"
+  style.font-size: 20
+  style.bold: true
+}
+l0: {
+  label: "L0\nHallucination"
+  shape: diamond
+  style.fill: "#c0d0e4"
+  style.stroke: "#5a7099"
+  style.font-color: "#1a1a1a"
+  style.font-size: 20
+  style.bold: true
+}
+l0_block: {
+  label: Block
+  shape: rectangle
+  style.fill: "#deb8b8"
+  style.stroke: "#8a4a4a"
+  style.font-color: "#1a1a1a"
+  style.font-size: 16
+  style.bold: true
+}
+l3: {
+  label: "L3\nRetrieval"
+  shape: diamond
+  style.fill: "#eedcc0"
+  style.stroke: "#8a6a30"
+  style.font-color: "#1a1a1a"
+  style.font-size: 20
+  style.bold: true
+}
+l2: {
+  label: "L2\nConsistency"
+  shape: diamond
+  style.fill: "#d0e4e4"
+  style.stroke: "#4d8585"
+  style.font-color: "#1a1a1a"
+  style.font-size: 20
+  style.bold: true
+}
+l1: {
+  label: "L1\nEquivalence"
+  shape: diamond
+  style.fill: "#c0d8c4"
+  style.stroke: "#4a7a50"
+  style.font-color: "#1a1a1a"
+  style.font-size: 20
+  style.bold: true
+}
+l4: {
+  label: "L4\nSafety"
+  shape: diamond
+  style.fill: "#e8d0d0"
+  style.stroke: "#8a4a4a"
+  style.font-color: "#1a1a1a"
+  style.font-size: 20
+  style.bold: true
+}
+l4_block: {
+  label: Block
+  shape: rectangle
+  style.fill: "#deb8b8"
+  style.stroke: "#8a4a4a"
+  style.font-color: "#1a1a1a"
+  style.font-size: 16
+  style.bold: true
+}
+approve: {
+  label: "Approve"
+  shape: rectangle
+  style.fill: "#a8c8ae"
+  style.stroke: "#3a6a42"
+  style.stroke-width: 3
+  style.font-color: "#1a1a1a"
+  style.font-size: 20
+  style.bold: true
+}
+query -> generate: submits {
+  style.stroke: "#5a6a7a"
+  style.font-color: "#6a5a48"
+  style.font-size: 16
+}
+generate -> l0: hallucinated {
+  style.stroke: "#5a6a7a"
+  style.font-color: "#6a5a48"
+  style.font-size: 16
+}
+l0 -> l0_block: fail {
+  style.stroke: "#8a4a4a"
+  style.font-color: "#6a5a48"
+  style.font-size: 16
+}
+l0 -> l3: pass {
+  style.stroke: "#508860"
+  style.font-color: "#6a5a48"
+  style.font-size: 16
+}
+l3 -> l2: retrieval {
+  style.stroke: "#5a6a7a"
+  style.font-color: "#6a5a48"
+  style.font-size: 16
+}
+l2 -> l1: misleads {
+  style.stroke: "#5a6a7a"
+  style.font-color: "#6a5a48"
+  style.font-size: 16
+}
+l1 -> l4: semantics {
+  style.stroke: "#5a6a7a"
+  style.font-color: "#6a5a48"
+  style.font-size: 16
+}
+l4 -> l4_block: fail {
+  style.stroke: "#8a4a4a"
+  style.font-color: "#6a5a48"
+  style.font-size: 16
+}
+l4 -> approve: pass {
+  style.stroke: "#508860"
+  style.stroke-width: 2
+  style.font-color: "#6a5a48"
+  style.font-size: 16
+}

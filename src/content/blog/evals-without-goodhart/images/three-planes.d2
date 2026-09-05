@@ -1,0 +1,180 @@
+direction: right
+
+title: {
+  label: Three Planes of Evaluation Provenance
+  near: top-center
+  shape: text
+  style.font-size: 20
+  style.bold: true
+  style.font-color: "#2d2d2d"
+}
+
+instrument: {
+  label: "Instrument Plane\nSource: Deterministic code"
+  style.fill: "#c0d0e4"
+  style.stroke: "#5a7099"
+  style.stroke-width: 2
+  style.font-color: "#1a1a1a"
+  style.font-size: 16
+  style.border-radius: 12
+
+  latency: {
+    label: "Latency / Tokens\n/ Cost"
+    shape: rectangle
+    style.fill: "#c0d0e4"
+    style.stroke: "#5a7099"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  l0: {
+    label: "L0 Analyze\nPass Rate"
+    shape: rectangle
+    style.fill: "#c0d0e4"
+    style.stroke: "#5a7099"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  grounding: {
+    label: "Grounding\nGrader"
+    shape: rectangle
+    style.fill: "#c0d0e4"
+    style.stroke: "#5a7099"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  cost_label: {
+    label: "Free · Immediate · Partially gameable"
+    shape: text
+    style.font-size: 14
+    style.font-color: "#5a7099"
+    style.bold: true
+  }
+}
+
+judgment: {
+  label: "Judgment Plane\nSource: LLM critic / rubric grader"
+  style.fill: "#d8cce0"
+  style.stroke: "#6a4888"
+  style.stroke-width: 2
+  style.font-color: "#1a1a1a"
+  style.font-size: 16
+  style.border-radius: 12
+
+  reflection: {
+    label: "Reflection\nScore"
+    shape: rectangle
+    style.fill: "#d8cce0"
+    style.stroke: "#6a4888"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  rubric: {
+    label: "Rubric\nAssertions"
+    shape: rectangle
+    style.fill: "#d8cce0"
+    style.stroke: "#6a4888"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  confidence: {
+    label: "Confidence\nScore"
+    shape: rectangle
+    style.fill: "#d8cce0"
+    style.stroke: "#6a4888"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  cost_label: {
+    label: "Cheap · Immediate · GAMEABLE"
+    shape: text
+    style.font-size: 14
+    style.font-color: "#6a4888"
+    style.bold: true
+  }
+}
+
+outcome: {
+  label: "Outcome Plane\nSource: World / humans external to system"
+  style.fill: "#c0d8c4"
+  style.stroke: "#4a7a50"
+  style.stroke-width: 2
+  style.font-color: "#1a1a1a"
+  style.font-size: 16
+  style.border-radius: 12
+
+  approve: {
+    label: "Approve / Edit\n/ Reject"
+    shape: rectangle
+    style.fill: "#a8c8ae"
+    style.stroke: "#3a6a42"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  thumbs: {
+    label: "Thumbs\nUp / Down"
+    shape: rectangle
+    style.fill: "#a8c8ae"
+    style.stroke: "#3a6a42"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  requery: {
+    label: "Re-query\nwithin 10 min"
+    shape: rectangle
+    style.fill: "#a8c8ae"
+    style.stroke: "#3a6a42"
+    style.font-color: "#1a1a1a"
+    style.font-size: 16
+    style.bold: true
+  }
+
+  cost_label: {
+    label: "Expensive · Sparse · UNGAMEABLE"
+    shape: text
+    style.font-size: 14
+    style.font-color: "#3a6a42"
+    style.bold: true
+  }
+}
+
+instrument -> judgment: {
+  label: "Rule 2: Exists to\nfalsify, not agree"
+  style.stroke: "#7858a0"
+  style.stroke-width: 2
+  style.stroke-dash: 3
+  style.font-color: "#6a5a48"
+  style.font-size: 14
+}
+
+judgment -> outcome: {
+  label: "Rule 1: May not promote\nwithout corroboration"
+  style.stroke: "#508860"
+  style.stroke-width: 2
+  style.font-color: "#6a5a48"
+  style.font-size: 14
+}
+
+rule3: {
+  label: "Rule 3: Never treat a score as a state. Report distributions against versioned baselines."
+  shape: text
+  style.font-size: 14
+  style.font-color: "#6a5a48"
+  style.bold: true
+  near: bottom-center
+}

@@ -1,0 +1,117 @@
+direction: right
+title: {
+  label: Constitutional Engineering Loop
+  near: top-center
+  shape: text
+  style.font-size: 24
+  style.bold: true
+  style.font-color: "#CDD2DA"
+}
+rubric: {
+  label: "Versioned\nRubric"
+  shape: document
+  style.fill: "#2A3848"
+  style.stroke: "#6888B0"
+  style.font-color: "#D0D0D0"
+  style.font-size: 20
+  style.bold: true
+}
+response: {
+  label: "Agent\nResponse"
+  shape: rectangle
+  style.fill: "#302840"
+  style.stroke: "#8A68A8"
+  style.font-color: "#D0D0D0"
+  style.font-size: 20
+  style.bold: true
+}
+critique_call: {
+  label: "1. Critique\n(separate call)"
+  shape: hexagon
+  style.fill: "#302840"
+  style.stroke: "#8A68A8"
+  style.font-color: "#D0D0D0"
+  style.font-size: 20
+  style.bold: true
+}
+critique_output: {
+  label: "Grounded\nCritique"
+  shape: document
+  style.fill: "#203838"
+  style.stroke: "#6DA5A5"
+  style.font-color: "#D0D0D0"
+  style.font-size: 18
+  style.bold: true
+}
+pass_check: {
+  label: "Pass?"
+  shape: diamond
+  style.fill: "#3A3020"
+  style.stroke: "#AA8A50"
+  style.font-color: "#D0D0D0"
+  style.font-size: 20
+  style.bold: true
+}
+revision: {
+  label: "2. Revision\n(separate call)"
+  shape: hexagon
+  style.fill: "#302840"
+  style.stroke: "#8A68A8"
+  style.font-color: "#D0D0D0"
+  style.font-size: 20
+  style.bold: true
+}
+deliver: {
+  label: Deliver
+  shape: rectangle
+  style.fill: "#1E3426"
+  style.stroke: "#4A8A52"
+  style.stroke-width: 3
+  style.font-color: "#D0D0D0"
+  style.font-size: 20
+  style.bold: true
+}
+clock_note: {
+  label: "Two Clock Speeds: In-Band (fast, same model) vs Out-of-Band (slow, different model, calibrated)"
+  near: bottom-center
+  shape: text
+  style.font-size: 16
+  style.bold: true
+  style.font-color: "#B0A088"
+}
+rubric -> critique_call: "samples principle" {
+  style.stroke: "#9878C0"
+  style.font-color: "#B0A088"
+  style.font-size: 16
+}
+response -> critique_call: evaluates {
+  style.stroke: "#7A8A9A"
+  style.font-color: "#B0A088"
+  style.font-size: 16
+}
+critique_call -> critique_output: produces {
+  style.stroke: "#7A8A9A"
+  style.font-color: "#B0A088"
+  style.font-size: 16
+}
+critique_output -> pass_check: scores {
+  style.stroke: "#7A8A9A"
+  style.font-color: "#B0A088"
+  style.font-size: 16
+}
+pass_check -> deliver: yes {
+  style.stroke: "#60A870"
+  style.font-color: "#B0A088"
+  style.font-size: 16
+}
+pass_check -> revision: no {
+  style.stroke: "#AA6A6A"
+  style.font-color: "#B0A088"
+  style.font-size: 16
+}
+revision -> critique_call: "max 2 loops" {
+  style.stroke: "#9878C0"
+  style.stroke-dash: 3
+  style.font-color: "#B0A088"
+  style.font-size: 16
+}
