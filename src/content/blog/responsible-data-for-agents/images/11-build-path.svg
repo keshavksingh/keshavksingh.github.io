@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" role="img" aria-label="The build path: eleven bricks in five phases" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#64748b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#2563eb"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#15803d"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#c62828"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b45309"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#0f172a"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b6c1cf"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.07"/></filter></defs>
+<rect width="860" height="500" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">The build path: eleven bricks in five phases</text><text x="28" y="62" font-size="13" fill="#64748b">Every brick has a lead, an output and a gate that must pass before the next one starts</text>
+<rect x="28" y="84" width="152" height="36" rx="10" fill="#2563eb" stroke="#2563eb" stroke-width="1.25"/>
+<text x="104" y="106.0" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Frame</text>
+<rect x="28" y="132" width="152" height="82" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="47.5" cy="148.25" r="10.5" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="47.5" y="152.3" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="65" y="152.5" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">Charter the</text>
+<text x="65" y="168.1" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">question</text>
+<text x="37" y="189.4" font-size="11" fill="#334155" text-anchor="start">owner, purpose, golden</text>
+<text x="37" y="205.3" font-size="11" fill="#334155" text-anchor="start">questions</text>
+<rect x="28" y="224" width="152" height="82" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="47.5" cy="240.25" r="10.5" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="47.5" y="244.3" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="65" y="244.5" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">Assess the</text>
+<text x="65" y="260.1" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">privacy</text>
+<text x="37" y="281.4" font-size="11" fill="#334155" text-anchor="start">bounds, crowd, noise,</text>
+<text x="37" y="297.3" font-size="11" fill="#334155" text-anchor="start">restricted area</text>
+<rect x="191" y="84" width="152" height="36" rx="10" fill="#2563eb" stroke="#2563eb" stroke-width="1.25"/>
+<text x="267" y="106.0" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Discover</text>
+<rect x="191" y="132" width="152" height="82" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="210.5" cy="148.25" r="10.5" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="210.5" y="152.3" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="228" y="152.5" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">Find the themes</text>
+<text x="200" y="173.7" font-size="11" fill="#334155" text-anchor="start">redact, embed, cluster</text>
+<rect x="191" y="224" width="152" height="82" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="210.5" cy="240.25" r="10.5" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="210.5" y="244.3" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="228" y="244.5" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">Define</text>
+<text x="228" y="260.1" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">categories</text>
+<text x="200" y="281.4" font-size="11" fill="#334155" text-anchor="start">clinical stewards approve</text>
+<rect x="354" y="84" width="152" height="36" rx="10" fill="#2563eb" stroke="#2563eb" stroke-width="1.25"/>
+<text x="430" y="106.0" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Engineer</text>
+<rect x="354" y="132" width="152" height="82" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="373.5" cy="148.25" r="10.5" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="373.5" y="152.3" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="391" y="152.5" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">Classifier</text>
+<text x="363" y="173.7" font-size="11" fill="#334155" text-anchor="start">below the cutoff: never</text>
+<text x="363" y="189.7" font-size="11" fill="#334155" text-anchor="start">forced</text>
+<rect x="354" y="224" width="152" height="82" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="373.5" cy="240.25" r="10.5" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="373.5" y="244.3" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<text x="391" y="244.5" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">Category into</text>
+<text x="391" y="260.1" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">threads</text>
+<text x="363" y="281.4" font-size="11" fill="#334155" text-anchor="start">one id per message,</text>
+<text x="363" y="297.3" font-size="11" fill="#334155" text-anchor="start">checked daily</text>
+<rect x="354" y="316" width="152" height="82" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="373.5" cy="332.25" r="10.5" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="373.5" y="336.3" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+<text x="391" y="336.5" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">Private gold</text>
+<text x="391" y="352.1" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">table</text>
+<text x="363" y="373.4" font-size="11" fill="#334155" text-anchor="start">bound, count, noise,</text>
+<text x="363" y="389.3" font-size="11" fill="#334155" text-anchor="start">select</text>
+<rect x="517" y="84" width="152" height="36" rx="10" fill="#2563eb" stroke="#2563eb" stroke-width="1.25"/>
+<text x="593" y="106.0" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Expose</text>
+<rect x="517" y="132" width="152" height="82" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="536.5" cy="148.25" r="10.5" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="536.5" y="152.3" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+<text x="554" y="152.5" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">Capability +</text>
+<text x="554" y="168.1" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">contract</text>
+<text x="526" y="189.4" font-size="11" fill="#334155" text-anchor="start">one registered query</text>
+<rect x="517" y="224" width="152" height="82" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="536.5" cy="240.25" r="10.5" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="536.5" y="244.3" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">9</text>
+<text x="554" y="244.5" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">Cards + catalog</text>
+<text x="526" y="265.7" font-size="11" fill="#334155" text-anchor="start">meaning, never data</text>
+<rect x="680" y="84" width="152" height="36" rx="10" fill="#2563eb" stroke="#2563eb" stroke-width="1.25"/>
+<text x="756" y="106.0" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Prove and run</text>
+<rect x="680" y="132" width="152" height="82" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="699.5" cy="148.25" r="10.5" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="699.5" y="152.3" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">10</text>
+<text x="717" y="152.5" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">Evaluate</text>
+<text x="689" y="173.7" font-size="11" fill="#334155" text-anchor="start">golden questions; try to</text>
+<text x="689" y="189.7" font-size="11" fill="#334155" text-anchor="start">break it</text>
+<rect x="680" y="224" width="152" height="82" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="699.5" cy="240.25" r="10.5" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="699.5" y="244.3" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">11</text>
+<text x="717" y="244.5" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">Operate</text>
+<text x="689" y="265.7" font-size="11" fill="#334155" text-anchor="start">drift, mix, unclassified rate</text>
+<path d="M756,306 L756.0,407.0 Q756,414 749.0,414.0 L274.0,414.0 Q267,414 267.0,407.0 L267,308" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-amber)"/>
+<rect x="462.1" y="403.5" width="282.9" height="19" rx="9.5" fill="#ffffff"/>
+<text x="603.5" y="418" font-size="11" font-weight="600" fill="#b45309" text-anchor="middle">new clusters, term gaps and drift send work back</text>
+<path d="M28,442 L28.0,446.0 Q28,450 32.0,450.0 L502.0,450.0 Q506,450 506.0,446.0 L506,442" fill="none" stroke="#b6c1cf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="267" y="474.0" font-size="12" font-weight="600" fill="#64748b" text-anchor="middle">Data foundation · bricks 1–7 · once per new data</text>
+<path d="M517,442 L517.0,446.0 Q517,450 521.0,450.0 L828.0,450.0 Q832,450 832.0,446.0 L832,442" fill="none" stroke="#b6c1cf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="674.5" y="474.0" font-size="12" font-weight="600" fill="#64748b" text-anchor="middle">Capability packaging · bricks 8–11 · every capability</text>
+</svg>

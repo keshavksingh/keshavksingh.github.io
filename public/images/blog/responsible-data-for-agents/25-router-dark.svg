@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 604" width="860" height="604" role="img" aria-label="One router, three paths, one door" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter></defs>
+<rect width="860" height="604" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">One router, three paths, one door</text><text x="28" y="62" font-size="13" fill="#9b9b9b">Kind first, then the strongest fit. Every path ends at the same Gateway.</text>
+<rect x="28" y="84" width="140" height="48" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="98" y="111.7" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Prompt</text>
+<path d="M169,108 L181,108" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="182" y="84" width="160" height="48" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="262" y="111.7" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Policy scope</text>
+<path d="M343,108 L355,108" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="356" y="84" width="300" height="48" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
+<text x="506" y="103.9" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Intent frame: the model fills a form, never</text>
+<text x="506" y="119.5" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">picks a tool</text>
+<path d="M657,108 L669,108" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="670" y="84" width="162" height="48" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="751" y="103.9" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Resolve words to</text>
+<text x="751" y="119.5" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">graph ids</text>
+<path d="M751,132 L751.0,147.0 Q751,154 744.0,154.0 L436.0,154.0 Q430,154 430.0,160.0 L430,166" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<polygon points="430,168 505,200 430,232 355,200" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="430" y="205.0" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">Kind?</text>
+<path d="M355,200 L187.0,200.0 Q180,200 180.0,207.0 L180,250" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="236.5" y="179.0" width="63.0" height="19.5" rx="9.75" fill="#1a1a1a"/>
+<text x="268.0" y="194" font-size="11.5" font-weight="600" fill="#f2f2f2" text-anchor="middle">numbers</text>
+<path d="M505,200 L738.0,200.0 Q745,200 745.0,207.0 L745,250" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="581.4" y="179.0" width="97.2" height="19.5" rx="9.75" fill="#1a1a1a"/>
+<text x="630.0" y="194" font-size="11.5" font-weight="600" fill="#f2f2f2" text-anchor="middle">one thing, now</text>
+<polygon points="180,252 268,288 180,324 92,288" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="180" y="284.7" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Exact contract</text>
+<text x="180" y="300.3" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">fit?</text>
+<polygon points="420,250 505,288 420,326 335,288" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="420" y="276.9" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Every part</text>
+<text x="420" y="292.5" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">certified in the</text>
+<text x="420" y="308.1" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">graph?</text>
+<polygon points="745,252 827,288 745,324 663,288" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="745" y="284.7" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">API contract</text>
+<text x="745" y="300.3" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">fits?</text>
+<path d="M268,288 L333,288" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="286.6" y="267.0" width="26.8" height="19.5" rx="9.75" fill="#1a1a1a"/>
+<text x="300.0" y="282" font-size="11.5" font-weight="600" fill="#9b9b9b" text-anchor="middle">no</text>
+<path d="M505,288 L544,288" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="510.6" y="267.0" width="26.8" height="19.5" rx="9.75" fill="#1a1a1a"/>
+<text x="524.0" y="282" font-size="11.5" font-weight="600" fill="#9b9b9b" text-anchor="middle">no</text>
+<path d="M663,288 L644,288" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="640.6" y="255.0" width="26.8" height="19.5" rx="9.75" fill="#1a1a1a"/>
+<text x="654.0" y="270" font-size="11.5" font-weight="600" fill="#9b9b9b" text-anchor="middle">no</text>
+<rect x="546" y="266" width="96" height="44" rx="10" fill="#3a1c1c" stroke="#ff7b7b" stroke-width="1.25"/>
+<text x="594" y="291.8" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="middle">Decline</text>
+<path d="M180,324 L180,372" fill="none" stroke="#5ad98a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+<rect x="196.0" y="337.0" width="32.1" height="19.5" rx="9.75" fill="#1a1a1a"/>
+<text x="212.1" y="352" font-size="11.5" font-weight="600" fill="#5ad98a" text-anchor="middle">yes</text>
+<path d="M420,326 L420,372" fill="none" stroke="#5ad98a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+<rect x="436.0" y="337.0" width="32.1" height="19.5" rx="9.75" fill="#1a1a1a"/>
+<text x="452.1" y="352" font-size="11.5" font-weight="600" fill="#5ad98a" text-anchor="middle">yes</text>
+<path d="M745,324 L745,372" fill="none" stroke="#5ad98a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+<rect x="761.0" y="337.0" width="32.1" height="19.5" rx="9.75" fill="#1a1a1a"/>
+<text x="777.1" y="352" font-size="11.5" font-weight="600" fill="#5ad98a" text-anchor="middle">yes</text>
+<rect x="88" y="374" width="184" height="92" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="180" y="400.4" font-size="13.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">A · Named capability</text>
+<text x="180" y="422.4" font-size="11.5" fill="#d4d4d4" text-anchor="middle">the owner's verified query</text>
+<text x="180" y="453.0" font-size="11.5" font-weight="600" fill="#5ad98a" text-anchor="middle">tier: Verified</text>
+<rect x="328" y="374" width="184" height="92" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="420" y="392.0" font-size="13.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">B · NLQ, composed</text>
+<text x="420" y="414.1" font-size="11.5" fill="#d4d4d4" text-anchor="middle">a plan from graph ids,</text>
+<text x="420" y="430.8" font-size="11.5" fill="#d4d4d4" text-anchor="middle">compiled by the engine</text>
+<text x="420" y="453.0" font-size="11.5" font-weight="600" fill="#f5b942" text-anchor="middle">tier: Composed</text>
+<rect x="648" y="374" width="184" height="92" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="740" y="400.4" font-size="13.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">C · Read API</text>
+<text x="740" y="422.4" font-size="11.5" fill="#d4d4d4" text-anchor="middle">contract fields only</text>
+<text x="740" y="453.0" font-size="11.5" font-weight="600" fill="#6aa8ff" text-anchor="middle">tier: Live</text>
+<path d="M180,466 L180,498" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M420,466 L420,498" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M740,466 L740,498" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="88" y="500" width="744" height="56" rx="10" fill="#6aa8ff" stroke="#6aa8ff" stroke-width="1.25"/>
+<text x="460" y="519.9" font-size="14" font-weight="700" fill="#0b1220" text-anchor="middle">Data Access Gateway: the same door for every path</text>
+<text x="460" y="542.6" font-size="12" fill="#0b1220" text-anchor="middle">re-authorize · run as the caller · private release only · audit · labeled answer</text>
+<text x="430" y="586.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="middle">Other kinds: questions about the data go to knowledge tools; 'do something' goes to a governed action gateway, later.</text>
+</svg>

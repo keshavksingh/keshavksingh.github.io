@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" width="860" height="560" role="img" aria-label="How Priya's prompt finds the right capability" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter></defs>
+<rect width="860" height="560" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">How Priya's prompt finds the right capability</text><text x="28" y="62" font-size="13" fill="#9b9b9b">Names first, then meaning, then the graph and the contract. Similarity proposes; the graph and the contract decide.</text>
+<rect x="28" y="80" width="804" height="44" rx="10" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="42" y="107.0" font-size="12.5" font-weight="400" fill="#f2f2f2" text-anchor="start">"Are nurse callbacks reducing ER visits for patients who message us about</text>
+<rect x="462.8" y="92" width="151.149375" height="22" rx="4" fill="#16301f" stroke="#5ad98a" stroke-width="1"/>
+<text x="465.8" y="107.0" font-size="12.5" font-weight="700" fill="#5ad98a" text-anchor="start">medication side effects</text>
+<text x="616.949375" y="107.0" font-size="12.5" font-weight="400" fill="#f2f2f2" text-anchor="start">?"</text>
+<circle cx="39" cy="154" r="10.5" fill="#5ad98a" stroke="none" stroke-width="1.25"/>
+<text x="39" y="158.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="58" y="159.0" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Names first: an approved alias matches exactly</text>
+<text x="58" y="179.0" font-size="12" font-weight="400" fill="#d4d4d4" text-anchor="start">"medication side effects" → term card CAT-07. No vector involved: deterministic and auditable.</text>
+<circle cx="39" cy="216" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="39" y="220.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="58" y="221.0" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Meaning next: the rest of the intent is embedded and compared with in-scope capability cards</text>
+<text x="58" y="245.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">query vector for "are nurse callbacks reducing ER visits"</text>
+<rect x="388" y="232" width="22" height="18" rx="3" fill="#6aa8ff" fill-opacity="0.54"/>
+<rect x="412" y="232" width="22" height="18" rx="3" fill="#f5b942" fill-opacity="0.23"/>
+<rect x="436" y="232" width="22" height="18" rx="3" fill="#6aa8ff" fill-opacity="0.79"/>
+<rect x="460" y="232" width="22" height="18" rx="3" fill="#6aa8ff" fill-opacity="0.25"/>
+<rect x="484" y="232" width="22" height="18" rx="3" fill="#f5b942" fill-opacity="0.45"/>
+<rect x="508" y="232" width="22" height="18" rx="3" fill="#6aa8ff" fill-opacity="0.66"/>
+<rect x="532" y="232" width="22" height="18" rx="3" fill="#6aa8ff" fill-opacity="0.36"/>
+<rect x="556" y="232" width="22" height="18" rx="3" fill="#f5b942" fill-opacity="0.14"/>
+<rect x="580" y="232" width="22" height="18" rx="3" fill="#6aa8ff" fill-opacity="0.46"/>
+<rect x="604" y="232" width="22" height="18" rx="3" fill="#6aa8ff" fill-opacity="0.73"/>
+<text x="58" y="284.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">CAPABILITY CARD</text>
+<text x="324" y="284.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">SEMANTIC SCORE</text>
+<text x="462" y="284.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">LEXICAL</text>
+<text x="556" y="284.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">FUSED</text>
+<text x="638" y="284.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">GRAPH + CONTRACT</text>
+<path d="M52,292 L832,292" fill="none" stroke="#3d3d3d" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="50" y="296" width="782" height="30" rx="6" fill="#16301f" stroke="none" stroke-width="1.25"/>
+<text x="58" y="314.0" font-size="12" font-weight="600" fill="#f2f2f2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">care.callback_er_change</text>
+<rect x="324" y="302" width="90" height="14" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="324" y="302" width="77.4" height="14" rx="3" fill="#5ad98a" stroke="none" stroke-width="1.25"/>
+<text x="422" y="314.0" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">0.86</text>
+<text x="462" y="314.0" font-size="12" font-weight="400" fill="#d4d4d4" text-anchor="start">#1</text>
+<text x="556" y="314.0" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="start">#1</text>
+<text x="638" y="314.0" font-size="11.5" font-weight="600" fill="#5ad98a" text-anchor="start">✓ compares programs by clinic</text>
+<text x="58" y="350.0" font-size="12" font-weight="600" fill="#f2f2f2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">care.er_visits_by_clinic</text>
+<rect x="324" y="338" width="90" height="14" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="324" y="338" width="66.6" height="14" rx="3" fill="#555555" stroke="none" stroke-width="1.25"/>
+<text x="422" y="350.0" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">0.74</text>
+<text x="462" y="350.0" font-size="12" font-weight="400" fill="#d4d4d4" text-anchor="start">#2</text>
+<text x="556" y="350.0" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="start">#2</text>
+<text x="638" y="350.0" font-size="11.5" font-weight="600" fill="#ff7b7b" text-anchor="start">✕ no program comparison</text>
+<text x="58" y="386.0" font-size="12" font-weight="600" fill="#f2f2f2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">care.callback_volume_by_clinic</text>
+<rect x="324" y="374" width="90" height="14" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="324" y="374" width="62.099999999999994" height="14" rx="3" fill="#555555" stroke="none" stroke-width="1.25"/>
+<text x="422" y="386.0" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">0.69</text>
+<text x="462" y="386.0" font-size="12" font-weight="400" fill="#d4d4d4" text-anchor="start">#3</text>
+<text x="556" y="386.0" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="start">#3</text>
+<text x="638" y="386.0" font-size="11.5" font-weight="600" fill="#ff7b7b" text-anchor="start">✕ volume, not outcome</text>
+<text x="58" y="422.0" font-size="12" font-weight="400" fill="#555555" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">care.readmission_risk_forecast</text>
+<text x="324" y="422.0" font-size="11.5" font-weight="600" fill="#555555" text-anchor="start">never scored: out of scope for this purpose</text>
+<circle cx="39" cy="474" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="39" y="478.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="58" y="479.0" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">The graph and the contract decide</text>
+<text x="58" y="499.0" font-size="12" font-weight="400" fill="#d4d4d4" text-anchor="start">A close score is not enough. The winner must measure the metric the prompt asked for (ER-visit change), allow the</text>
+<text x="58" y="517.0" font-size="12" font-weight="400" fill="#d4d4d4" text-anchor="start">requested break-down (clinic), and fit every slot of its contract. Here only care.callback_er_change does.</text>
+<text x="28" y="546.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">Scores are illustrative. The agent never sees them: it receives card ids in a signed package.</text>
+</svg>

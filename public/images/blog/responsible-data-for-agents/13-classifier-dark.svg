@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="860" height="360" role="img" aria-label="Brick 5: a message joins a category only when it is close enough" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter></defs>
+<rect width="860" height="360" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">Brick 5: a message joins a category only when it is close enough</text><text x="28" y="62" font-size="13" fill="#9b9b9b">Similarity to the nearest category center, against a cutoff set by stewards (values illustrative)</text>
+<text x="28" y="102.0" font-size="11.5" font-weight="700" fill="#9b9b9b" text-anchor="start">New message</text>
+<text x="358" y="102.0" font-size="11.5" font-weight="700" fill="#9b9b9b" text-anchor="start">Similarity to nearest center</text>
+<text x="682" y="102.0" font-size="11.5" font-weight="700" fill="#9b9b9b" text-anchor="start">Result</text>
+<text x="28" y="142.0" font-size="12.5" font-weight="400" fill="#f2f2f2" text-anchor="start">"My inhaler makes my heart race"</text>
+<rect x="358" y="126" width="300" height="24" rx="5" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="358" y="126" width="264" height="24" rx="5" fill="#5ad98a" stroke="none" stroke-width="1.25"/>
+<text x="368" y="143.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="start">CAT-07  0.88</text>
+<text x="682" y="143.0" font-size="12.5" font-weight="700" fill="#5ad98a" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">CAT-07</text>
+<text x="28" y="192.0" font-size="12.5" font-weight="400" fill="#f2f2f2" text-anchor="start">"Can I reschedule my visit to next week?"</text>
+<rect x="358" y="176" width="300" height="24" rx="5" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="358" y="176" width="279" height="24" rx="5" fill="#5ad98a" stroke="none" stroke-width="1.25"/>
+<text x="368" y="193.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="start">CAT-12  0.93</text>
+<text x="682" y="193.0" font-size="12.5" font-weight="700" fill="#5ad98a" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">CAT-12</text>
+<text x="28" y="242.0" font-size="12.5" font-weight="400" fill="#f2f2f2" text-anchor="start">"Feeling off since the clinic visit"</text>
+<rect x="358" y="226" width="300" height="24" rx="5" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="358" y="226" width="186" height="24" rx="5" fill="#555555" stroke="none" stroke-width="1.25"/>
+<text x="368" y="243.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="start">CAT-07  0.62</text>
+<text x="682" y="243.0" font-size="12.5" font-weight="700" fill="#9b9b9b" text-anchor="start">unclassified</text>
+<text x="28" y="292.0" font-size="12.5" font-weight="400" fill="#f2f2f2" text-anchor="start">"Question about my March bill"</text>
+<rect x="358" y="276" width="300" height="24" rx="5" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="358" y="276" width="122.99999999999999" height="24" rx="5" fill="#555555" stroke="none" stroke-width="1.25"/>
+<text x="368" y="293.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="start">CAT-12  0.41</text>
+<text x="682" y="293.0" font-size="12.5" font-weight="700" fill="#9b9b9b" text-anchor="start">unclassified</text>
+<path d="M598,112 L598,318" fill="none" stroke="#ff7b7b" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="563.1" y="319.5" width="69.8" height="19" rx="9.5" fill="#1a1a1a"/>
+<text x="598.0" y="334" font-size="11" font-weight="600" fill="#ff7b7b" text-anchor="middle">cutoff 0.80</text>
+<text x="28" y="334.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">CAT-07 medication side effects · CAT-12 scheduling</text>
+<text x="832" y="334.0" font-size="12" font-weight="700" fill="#6aa8ff" text-anchor="end">Never forced</text>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" role="img" aria-label="Meaning as direction: what an embedding looks like, symbolically" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter></defs>
+<rect width="860" height="500" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">Meaning as direction: what an embedding looks like, symbolically</text><text x="28" y="62" font-size="13" fill="#9b9b9b">Each item is an arrow in a space of meaning. A small angle means close meaning; cosine similarity is the cosine of that angle.</text>
+<rect x="28" y="84" width="390" height="372" rx="10" fill="#222222" stroke="#f5b942" stroke-width="1.5"/>
+<text x="42" y="106.0" font-size="10.5" font-weight="700" fill="#f5b942" text-anchor="start" letter-spacing="0.8">DATA PLANE · RESTRICTED AREA</text>
+<text x="42" y="126.0" font-size="13.5" font-weight="700" fill="#f2f2f2" text-anchor="start">Portal messages, redacted</text>
+<path d="M52,302 L394,302" fill="none" stroke="#3d3d3d" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M91,302 A132,132 0 0 1 355,302" fill="none" stroke="#3d3d3d" stroke-dasharray="2 5"/>
+<circle cx="293.92782944649986" cy="225.93921503160627" r="8.5" fill="#5ad98a" stroke="none" stroke-width="1.25"/>
+<text x="293.92782944649986" y="229.4" font-size="9" font-weight="700" fill="#1a1a1a" text-anchor="middle">2</text>
+<circle cx="283.999571921683" cy="208.0688963901125" r="8.5" fill="#5ad98a" stroke="none" stroke-width="1.25"/>
+<text x="283.999571921683" y="211.6" font-size="9" font-weight="700" fill="#1a1a1a" text-anchor="middle">9</text>
+<circle cx="260.46065934159117" cy="209.28161454332127" r="8.5" fill="#5ad98a" stroke="none" stroke-width="1.25"/>
+<text x="260.46065934159117" y="212.8" font-size="9" font-weight="700" fill="#1a1a1a" text-anchor="middle">5</text>
+<circle cx="332.4076948388809" cy="257.7964219769224" r="8.5" fill="#f5b942" stroke="none" stroke-width="1.25"/>
+<text x="332.4076948388809" y="261.3" font-size="9" font-weight="700" fill="#1a1a1a" text-anchor="middle">7</text>
+<circle cx="314.79869280115054" cy="249" r="8.5" fill="#f5b942" stroke="none" stroke-width="1.25"/>
+<text x="314.79869280115054" y="252.5" font-size="9" font-weight="700" fill="#1a1a1a" text-anchor="middle">8</text>
+<circle cx="126.00515477614286" cy="246" r="8.5" fill="#9b9b9b" stroke="none" stroke-width="1.25"/>
+<text x="126.00515477614286" y="249.5" font-size="9" font-weight="700" fill="#1a1a1a" text-anchor="middle">10</text>
+<circle cx="125.97042737240035" cy="277.8078104400332" r="8.5" fill="#9b9b9b" stroke="none" stroke-width="1.25"/>
+<text x="125.97042737240035" y="281.3" font-size="9" font-weight="700" fill="#1a1a1a" text-anchor="middle">6</text>
+<path d="M223,302 L324.1178664917051,217.15203552137683" fill="none" stroke="#5ad98a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+<circle cx="337.9066664678467" cy="205.58185854701912" r="9.5" fill="#5ad98a" stroke="none" stroke-width="1.25"/>
+<text x="337.9066664678467" y="209.6" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">A</text>
+<path d="M223,302 L248.86489104001234,172.5588650718471" fill="none" stroke="#5ad98a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+<circle cx="252.39192163637765" cy="154.90780121800805" r="9.5" fill="#5ad98a" stroke="none" stroke-width="1.25"/>
+<text x="252.39192163637765" y="158.9" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">B</text>
+<path d="M223,302 L132.9762164717502,205.46131138626947" fill="none" stroke="#6aa8ff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<circle cx="120.70024599062525" cy="192.2969447571244" r="9.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="120.70024599062525" y="196.3" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">C</text>
+<path d="M258.2,272.4 A46,46 0 0 0 232.0,256.9" fill="none" stroke="#5ad98a" stroke-width="2"/>
+<path d="M246.0,282.7 A30,30 0 0 0 202.5,280.1" fill="none" stroke="#9b9b9b" stroke-width="2"/>
+<circle cx="223" cy="302" r="3" fill="#f2f2f2" stroke="none" stroke-width="1.25"/>
+<circle cx="54" cy="332" r="9" fill="#5ad98a" stroke="none" stroke-width="1.25"/>
+<text x="54" y="336.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">A</text>
+<text x="70" y="336.0" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">row 1 · dizzy on a new pill</text>
+<circle cx="54" cy="354" r="9" fill="#5ad98a" stroke="none" stroke-width="1.25"/>
+<text x="54" y="358.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">B</text>
+<text x="70" y="358.0" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">row 3 · rash on an antibiotic</text>
+<circle cx="54" cy="376" r="9" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="54" y="380.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">C</text>
+<text x="70" y="380.0" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">row 4 · move an appointment</text>
+<text x="402" y="336.0" font-size="11.5" font-weight="700" fill="#5ad98a" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">A · B   39°   cos 0.78</text>
+<text x="402" y="358.0" font-size="11.5" font-weight="700" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">A · C   93°   cos ≈ 0</text>
+<text x="44" y="440.0" font-size="10.5" font-weight="400" fill="#9b9b9b" text-anchor="start">Dots: green side effects · amber parking · grey billing and records</text>
+<rect x="442" y="84" width="390" height="372" rx="10" fill="#222222" stroke="#6aa8ff" stroke-width="1.5"/>
+<text x="456" y="106.0" font-size="10.5" font-weight="700" fill="#6aa8ff" text-anchor="start" letter-spacing="0.8">KNOWLEDGE CATALOG · IN SCOPE ONLY</text>
+<text x="456" y="126.0" font-size="13.5" font-weight="700" fill="#f2f2f2" text-anchor="start">Capability cards and a query</text>
+<path d="M466,302 L808,302" fill="none" stroke="#3d3d3d" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M505,302 A132,132 0 0 1 769,302" fill="none" stroke="#3d3d3d" stroke-dasharray="2 5"/>
+<path d="M637,302 L769,302 A132,132 0 0 0 552.2,200.9 Z" fill="#1a2a44" fill-opacity="0.75"/>
+<path d="M637,302 L733.1618090884494,217.5197865010001" fill="none" stroke="#5ad98a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+<circle cx="746.6845634915127" cy="205.63975647770326" r="9" fill="#5ad98a" stroke="none" stroke-width="1.25"/>
+<text x="746.6845634915127" y="209.6" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">1</text>
+<path d="M637,302 L584.3261620985461,185.34038059066302" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<circle cx="576.9189036436542" cy="168.935121611225" r="9" fill="#9b9b9b" stroke="none" stroke-width="1.25"/>
+<text x="576.9189036436542" y="172.9" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">2</text>
+<path d="M637,302 L752.4345633798546,246.69302415334627" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<circle cx="768.6675488551466" cy="238.91548067491058" r="9" fill="#9b9b9b" stroke="none" stroke-width="1.25"/>
+<text x="768.6675488551466" y="242.9" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">3</text>
+<path d="M637,302 L669.1377674149945,203.09012230530402" fill="none" stroke="#6aa8ff" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="643.4" y="178.6" width="43.5" height="19" rx="9.5" fill="#1a2a44"/>
+<text x="665.1" y="193.09012230530402" font-size="11" font-weight="600" fill="#6aa8ff" text-anchor="middle">query</text>
+<path d="M677.6,266.4 A54,54 0 0 0 653.7,250.6" fill="none" stroke="#5ad98a" stroke-width="2"/>
+<path d="M637,302 L516.7193445394038,258.2214216543144" fill="none" stroke="#555555" stroke-width="1.4" stroke-dasharray="3 4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="499.8048773652574" cy="252.06505907445234" r="9" fill="#ff7b7b" stroke="none" stroke-width="1.25"/>
+<text x="499.8048773652574" y="256.1" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">✕</text>
+<circle cx="637" cy="302" r="3" fill="#f2f2f2" stroke="none" stroke-width="1.25"/>
+<circle cx="468" cy="332" r="9" fill="#5ad98a" stroke="none" stroke-width="1.25"/>
+<text x="468" y="336.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="484" y="336.0" font-size="11.5" font-weight="400" fill="#5ad98a" text-anchor="start">callback_er_change   31° · cos 0.86</text>
+<circle cx="468" cy="354" r="9" fill="#9b9b9b" stroke="none" stroke-width="1.25"/>
+<text x="468" y="358.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="484" y="358.0" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">er_visits_by_clinic   42° · cos 0.74</text>
+<circle cx="468" cy="376" r="9" fill="#9b9b9b" stroke="none" stroke-width="1.25"/>
+<text x="468" y="380.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="484" y="380.0" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">callback_volume       46° · cos 0.69</text>
+<circle cx="468" cy="398" r="9" fill="#ff7b7b" stroke="none" stroke-width="1.25"/>
+<text x="468" y="402.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">✕</text>
+<text x="484" y="402.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">readmission_risk_forecast: outside scope</text>
+<text x="458" y="440.0" font-size="10.5" font-weight="400" fill="#9b9b9b" text-anchor="start">Shaded: the space this purpose may search. Nothing outside it is scored.</text>
+<text x="430" y="482.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="middle">Real embeddings have hundreds to thousands of dimensions; this map flattens them to two so the angles can be seen.</text>
+</svg>

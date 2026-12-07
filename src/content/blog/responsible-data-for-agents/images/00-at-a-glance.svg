@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 660" width="860" height="660" role="img" aria-label="From a data platform for people to a data estate for agents" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#64748b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#2563eb"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#15803d"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#c62828"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b45309"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#0f172a"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b6c1cf"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.07"/></filter></defs>
+<rect width="860" height="660" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">From a data platform for people to a data estate for agents</text><text x="28" y="62" font-size="13" fill="#64748b">Every layer above the foundation changes. The foundation stays. That pivot is what this post builds.</text>
+<text x="166" y="104.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">TODAY · BUILT FOR PEOPLE</text>
+<text x="166" y="124.0" font-size="14.5" font-weight="700" fill="#334155" text-anchor="start">Role-based access to tables</text>
+<text x="478" y="104.0" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="start" letter-spacing="0.8">NEXT · BUILT FOR AGENTS</text>
+<text x="478" y="124.0" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="start">Governed capabilities over private data</text>
+<rect x="150" y="134" width="268" height="390" rx="14" fill="#f8fafc" stroke="#d5dce6" stroke-width="1"/>
+<rect x="460" y="134" width="372" height="390" rx="14" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.25"/>
+<text x="28" y="171.5" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="start">Reader</text>
+<text x="166" y="171.5" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">A person who interprets and decides</text>
+<path d="M428,167 L450,167" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="478" y="171.5" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">An agent that reasons, acts and remembers</text>
+<path d="M166,194 L402,194" fill="none" stroke="#d5dce6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M478,194 L814,194" fill="none" stroke="#2563eb" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="225.5" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="start">Question</text>
+<text x="166" y="225.5" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">Can this user read this table?</text>
+<path d="M428,221 L450,221" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="478" y="216.8" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">What may it understand and act on, for this purpose,</text>
+<text x="478" y="234.3" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">right now?</text>
+<path d="M166,248 L402,248" fill="none" stroke="#d5dce6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M478,248 L814,248" fill="none" stroke="#2563eb" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="279.5" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="start">Interface</text>
+<text x="166" y="279.5" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">Tables and SQL</text>
+<path d="M428,275 L450,275" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="478" y="279.5" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">Capabilities: named, owner-approved contracts</text>
+<path d="M166,302 L402,302" fill="none" stroke="#d5dce6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M478,302 L814,302" fill="none" stroke="#2563eb" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="333.5" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="start">Meaning</text>
+<text x="166" y="333.5" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">A catalog people browse</text>
+<path d="M428,329 L450,329" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="478" y="333.5" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">Cards and a knowledge graph, scoped before search</text>
+<path d="M166,356 L402,356" fill="none" stroke="#d5dce6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M478,356 L814,356" fill="none" stroke="#2563eb" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="387.5" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="start">Control</text>
+<text x="166" y="387.5" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">Once, when a query starts</text>
+<path d="M428,383 L450,383" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="478" y="378.8" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">Policy enforced on every call, by purpose, run as the</text>
+<text x="478" y="396.3" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">caller</text>
+<path d="M166,410 L402,410" fill="none" stroke="#d5dce6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M478,410 L814,410" fill="none" stroke="#2563eb" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="441.5" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="start">Release</text>
+<text x="166" y="441.5" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">Rows</text>
+<path d="M428,437 L450,437" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="478" y="441.5" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">Meaning and differentially private answers only</text>
+<path d="M166,464 L402,464" fill="none" stroke="#d5dce6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M478,464 L814,464" fill="none" stroke="#2563eb" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="495.5" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="start">Memory</text>
+<text x="166" y="495.5" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">Whatever a person remembers</text>
+<path d="M428,491 L450,491" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="478" y="495.5" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">References on a clock, re-checked on recall</text>
+<rect x="150" y="542" width="682" height="56" rx="12" fill="#fdf3e1" stroke="#b45309" stroke-width="1.25"/>
+<text x="28" y="574.5" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="start">Foundation</text>
+<text x="166" y="565.0" font-size="10" font-weight="700" fill="#b45309" text-anchor="start" letter-spacing="0.8">KEPT, NOT REPLACED</text>
+<text x="166" y="585.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">patient data in the data plane  ·  registry  ·  access approval  ·  per-query enforcement  ·  audit</text>
+<text x="28" y="636.5" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="start">How</text>
+<text x="166" y="636.5" font-size="13" font-weight="700" fill="#2563eb" text-anchor="start">Build the path once: eleven bricks</text>
+<circle cx="401.49855" cy="632" r="2.2" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<text x="415.49855" y="636.5" font-size="13" font-weight="700" fill="#2563eb" text-anchor="start">Govern every ask at run time</text>
+<circle cx="616.88575" cy="632" r="2.2" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<text x="630.88575" y="636.5" font-size="13" font-weight="700" fill="#c62828" text-anchor="start">Raw data never leaves</text>
+</svg>

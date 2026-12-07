@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 690" width="860" height="690" role="img" aria-label="The math behind the guardrail" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter></defs>
+<rect width="860" height="690" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">The math behind the guardrail</text><text x="28" y="62" font-size="13" fill="#9b9b9b">Four formulas carry the whole privacy treatment. Parameter values are illustrative; the privacy team sets them.</text>
+<rect x="28" y="84" width="394" height="248" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="54" cy="110" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="54" y="114.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="72" y="115.0" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="start">The promise: ε-differential privacy</text>
+<rect x="42" y="134" width="366" height="92" rx="8" fill="#141414" stroke="none" stroke-width="1.25"/>
+<text x="58" y="172" font-size="16.5" fill="#f2f2f2" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', Georgia, 'Times New Roman', serif" font-style="italic" xml:space="preserve">Pr[ M(D) ∈ S ]  ≤  e<tspan baseline-shift="super" font-size="70%">ε</tspan> · Pr[ M(D′) ∈ S ]</text>
+<text x="58" y="204.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">D and D′ are any two datasets that differ by one patient</text>
+<text x="44" y="252.0" font-size="12" font-weight="400" fill="#d4d4d4" text-anchor="start">Whatever the release M publishes, it is almost equally likely with</text><text x="44" y="268.8" font-size="12" font-weight="400" fill="#d4d4d4" text-anchor="start">or without any one patient.</text>
+<text x="44" y="298.0" font-size="12" font-weight="600" fill="#6aa8ff" text-anchor="start">With ε = 0.5 per weekly release, exp(0.5) ≈ 1.65. Across</text><text x="44" y="314.8" font-size="12" font-weight="600" fill="#6aa8ff" text-anchor="start">weeks ε adds up, so the privacy team budgets it per patient.</text>
+<rect x="438" y="84" width="394" height="248" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="464" cy="110" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="464" y="114.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="482" y="115.0" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="start">Bound, then add noise: the Laplace mechanism</text>
+<rect x="452" y="134" width="366" height="92" rx="8" fill="#141414" stroke="none" stroke-width="1.25"/>
+<text x="468" y="166" font-size="13.5" fill="#f2f2f2" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', Georgia, 'Times New Roman', serif" font-style="italic" xml:space="preserve">Δ = 1    (at most one thread per patient per weekly cell)</text>
+<text x="468" y="196" font-size="16.5" fill="#f2f2f2" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', Georgia, 'Times New Roman', serif" font-style="italic" xml:space="preserve">c̃  =  c  +  Lap(b),     b = Δ / ε = 2</text>
+<text x="468" y="218.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">c is the true count; c̃ is the only count that is ever published</text>
+<text x="454" y="252.0" font-size="12" font-weight="400" fill="#d4d4d4" text-anchor="start">Bounding contributions first is what makes Δ known. The noise</text><text x="454" y="268.8" font-size="12" font-weight="400" fill="#d4d4d4" text-anchor="start">is scaled to hide one patient, not a crowd.</text>
+<text x="454" y="298.0" font-size="12" font-weight="600" fill="#6aa8ff" text-anchor="start">Typical noise per weekly cell: ± 2.8 (standard deviation</text><text x="454" y="314.8" font-size="12" font-weight="600" fill="#6aa8ff" text-anchor="start">√2·b). A weekly count of 92 becomes 93.7.</text>
+<rect x="28" y="348" width="394" height="248" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="54" cy="374" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="54" y="378.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="72" y="379.0" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="start">The cohort rule: a minimum crowd</text>
+<rect x="42" y="398" width="366" height="92" rx="8" fill="#141414" stroke="none" stroke-width="1.25"/>
+<text x="58" y="436" font-size="16.5" fill="#f2f2f2" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', Georgia, 'Times New Roman', serif" font-style="italic" xml:space="preserve">release a cell only if   c̃  ≥  τ ,      τ = 20</text>
+<text x="58" y="468.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">the decision uses the noisy count c̃, never the true count c</text>
+<text x="44" y="516.0" font-size="12" font-weight="400" fill="#d4d4d4" text-anchor="start">Deciding on c̃ keeps even "this group is small" private. Below</text><text x="44" y="532.8" font-size="12" font-weight="400" fill="#d4d4d4" text-anchor="start">τ: held back, never rounded to zero.</text>
+<text x="44" y="562.0" font-size="12" font-weight="600" fill="#f5b942" text-anchor="start">CL-47: c = 9, c̃ = 12.4 &lt; 20  →  held back.</text>
+<rect x="438" y="348" width="394" height="248" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="464" cy="374" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="464" y="378.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="482" y="379.0" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="start">The margin Priya sees</text>
+<rect x="452" y="398" width="366" height="92" rx="8" fill="#141414" stroke="none" stroke-width="1.25"/>
+<text x="468" y="428" font-size="15" fill="#f2f2f2" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', Georgia, 'Times New Roman', serif" font-style="italic" xml:space="preserve">r̂ = ẽ / ñ ,      Δ̂ = r̂<tspan baseline-shift="sub" font-size="68%">callback</tspan> − r̂<tspan baseline-shift="sub" font-size="68%">standard</tspan></text>
+<text x="468" y="462" font-size="14.5" fill="#f2f2f2" font-family="'Cambria Math', 'STIX Two Math', 'Latin Modern Math', Georgia, 'Times New Roman', serif" font-style="italic" xml:space="preserve">margin = ± 1.96 · √( Σ [ r(1−r)/n  +  k·2b<tspan baseline-shift="super" font-size="70%">2</tspan>/n<tspan baseline-shift="super" font-size="70%">2</tspan> ] )</text>
+<text x="468" y="482.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">sampling error + noise from k summed weekly cells</text>
+<text x="454" y="516.0" font-size="12" font-weight="400" fill="#d4d4d4" text-anchor="start">CL-12, last quarter: rates 8.0% vs 10.1%, n = 15,000 and</text><text x="454" y="532.8" font-size="12" font-weight="400" fill="#d4d4d4" text-anchor="start">10,000, k = 13 weeks.</text>
+<text x="454" y="562.0" font-size="12" font-weight="600" fill="#5ad98a" text-anchor="start">Δ̂ = −2.1 points, margin ± 0.77 (sampling ± 0.73, noise adds</text><text x="454" y="578.8" font-size="12" font-weight="600" fill="#5ad98a" text-anchor="start">the rest).</text>
+<rect x="28" y="612" width="804" height="56" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25"/>
+<text x="430" y="631.8" font-size="13.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Post-processing is free</text>
+<text x="430" y="654.3" font-size="12" fill="#d4d4d4" text-anchor="middle">Rates, changes, margins and repeated requests computed from the noisy table spend no additional privacy budget.</text>
+</svg>

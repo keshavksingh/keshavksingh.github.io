@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 372" width="860" height="372" role="img" aria-label="What Priya receives: change in ER visits within 14 days, callback minus standard" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter></defs>
+<rect width="860" height="372" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">What Priya receives: change in ER visits within 14 days, callback minus standard</text><text x="28" y="62" font-size="13" fill="#9b9b9b">Medication side-effect threads, last full quarter, by clinic. Differentially private; each bar is the margin.</text>
+<path d="M148,100 L148,290" fill="none" stroke="#3d3d3d" stroke-width="1" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="148" y="310.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">−4</text>
+<path d="M226.33333333333331,100 L226.33333333333331,290" fill="none" stroke="#3d3d3d" stroke-width="1" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="226.33333333333331" y="310.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">−3</text>
+<path d="M304.66666666666663,100 L304.66666666666663,290" fill="none" stroke="#3d3d3d" stroke-width="1" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="304.66666666666663" y="310.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">−2</text>
+<path d="M383,100 L383,290" fill="none" stroke="#3d3d3d" stroke-width="1" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="383" y="310.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">−1</text>
+<path d="M461.3333333333333,100 L461.3333333333333,290" fill="none" stroke="#555555" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="461.3333333333333" y="310.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">0</text>
+<path d="M539.6666666666667,100 L539.6666666666667,290" fill="none" stroke="#3d3d3d" stroke-width="1" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="539.6666666666667" y="310.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">+1</text>
+<path d="M618,100 L618,290" fill="none" stroke="#3d3d3d" stroke-width="1" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="618" y="310.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">+2</text>
+<text x="304.66666666666663" y="332.0" font-size="11.5" font-weight="600" fill="#5ad98a" text-anchor="middle">← fewer ER visits with callbacks</text>
+<text x="539.6666666666667" y="332.0" font-size="11.5" font-weight="600" fill="#9b9b9b" text-anchor="middle">more →</text>
+<text x="28" y="135.0" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">CL-12</text>
+<path d="M234.16666666666663,130 L359.5,130" fill="none" stroke="#5ad98a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M234.16666666666663,123 L234.16666666666663,137" fill="none" stroke="#5ad98a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M359.5,123 L359.5,137" fill="none" stroke="#5ad98a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="296.8333333333333" cy="130" r="6.5" fill="#5ad98a" stroke="none" stroke-width="1.25"/>
+<text x="296.8333333333333" y="116.0" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle">−2.1 ± 0.8</text>
+<text x="642" y="134.0" font-size="11.5" font-weight="600" fill="#5ad98a" text-anchor="start">Clear reduction: the whole</text><text x="642" y="150.1" font-size="11.5" font-weight="600" fill="#5ad98a" text-anchor="start">margin sits below zero</text>
+<text x="28" y="195.0" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">CL-31</text>
+<path d="M343.83333333333337,190 L516.1666666666667,190" fill="none" stroke="#9b9b9b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M343.83333333333337,183 L343.83333333333337,197" fill="none" stroke="#9b9b9b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M516.1666666666667,183 L516.1666666666667,197" fill="none" stroke="#9b9b9b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="430" cy="190" r="6.5" fill="#9b9b9b" stroke="none" stroke-width="1.25"/>
+<text x="430" y="176.0" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle">−0.4 ± 1.1</text>
+<text x="642" y="194.0" font-size="11.5" font-weight="600" fill="#d4d4d4" text-anchor="start">Within the margin of zero: no</text><text x="642" y="210.1" font-size="11.5" font-weight="600" fill="#d4d4d4" text-anchor="start">clear difference</text>
+<text x="28" y="255.0" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">CL-47</text>
+<rect x="343.83333333333337" y="239" width="156.66666666666663" height="22" rx="11" fill="#352a12" stroke="#f5b942" stroke-width="1.25" stroke-dasharray="4 3"/>
+<text x="422.1666666666667" y="254.0" font-size="11.5" font-weight="700" fill="#f5b942" text-anchor="middle">held back</text>
+<text x="642" y="254.0" font-size="11.5" font-weight="600" fill="#f5b942" text-anchor="start">Held back: too few threads to</text><text x="642" y="270.1" font-size="11.5" font-weight="600" fill="#f5b942" text-anchor="start">release</text>
+<text x="28" y="356.0" font-size="11.5" font-weight="600" fill="#f5b942" text-anchor="start">Observational, not causal: clinics chose whether to adopt callbacks, so their patients may differ in other ways.</text>
+</svg>
