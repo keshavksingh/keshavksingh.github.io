@@ -1,7 +1,7 @@
 ---
 title: "Responsible Data for Agentic Systems"
 description: "One question about patient data, followed end to end through a fictional health system: how an AI agent can answer it without ever receiving a row, a message, a vector or a patient, and what has to be built between today's table controls and the agent to make that true."
-pubDate: "2026-12-06"
+pubDate: "2026-12-06T18:00:00"
 author: "Keshav Singh"
 tags: ["Responsible AI", "Data Governance", "Agentic AI", "Differential Privacy", "Healthcare Data", "Vector Embeddings", "Context Broker", "Knowledge Catalog", "AI Agents"]
 ---
