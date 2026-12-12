@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" role="img" aria-label="Commitment 2: rules are owned, versioned and fixed once published" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter></defs>
+<rect width="860" height="400" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">Commitment 2: rules are owned, versioned and fixed once published</text><text x="28" y="62" font-size="13" fill="#9b9b9b">Changing a rule means publishing a new version. Every verdict names the version that produced it.</text>
+<rect x="28" y="110" width="172" height="96" rx="10" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="114" y="141.5" font-size="15" font-weight="700" fill="#f2f2f2" text-anchor="middle">Rules v1</text>
+<text x="114" y="164.5" font-size="12" fill="#d4d4d4" text-anchor="middle">published</text>
+<text x="114" y="181.9" font-size="12" fill="#d4d4d4" text-anchor="middle">locked · retired</text>
+<path d="M202,158 L230,158" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="232" y="110" width="172" height="96" rx="10" fill="#16301f" stroke="#5ad98a" stroke-width="1.25"/>
+<text x="318" y="141.5" font-size="15" font-weight="700" fill="#f2f2f2" text-anchor="middle">Rules v2</text>
+<text x="318" y="164.5" font-size="12" fill="#d4d4d4" text-anchor="middle">published</text>
+<text x="318" y="181.9" font-size="12" fill="#d4d4d4" text-anchor="middle">locked · live</text>
+<path d="M406,158 L434,158" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="436" y="110" width="172" height="96" rx="10" fill="#352a12" stroke="#f5b942" stroke-width="1.25" stroke-dasharray="5 4"/>
+<text x="522" y="132.8" font-size="15" font-weight="700" fill="#f2f2f2" text-anchor="middle">Rules v3</text>
+<text x="522" y="155.8" font-size="12" fill="#d4d4d4" text-anchor="middle">shadow</text>
+<text x="522" y="173.2" font-size="12" fill="#d4d4d4" text-anchor="middle">runs alongside, decides</text>
+<text x="522" y="190.6" font-size="12" fill="#d4d4d4" text-anchor="middle">nothing</text>
+<path d="M610,158 L638,158" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="640" y="110" width="172" height="96" rx="10" fill="#16301f" stroke="#5ad98a" stroke-width="1.25"/>
+<text x="726" y="141.5" font-size="15" font-weight="700" fill="#f2f2f2" text-anchor="middle">Rules v3</text>
+<text x="726" y="164.5" font-size="12" fill="#d4d4d4" text-anchor="middle">promoted</text>
+<text x="726" y="181.9" font-size="12" fill="#d4d4d4" text-anchor="middle">locked · live</text>
+<path d="M726,208 L726.0,231.0 Q726,238 719.0,238.0 L325.0,238.0 Q318,238 318.0,231.0 L318,210" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="337.8" y="227.0" width="368.3" height="19.5" rx="9.75" fill="#1a1a1a"/>
+<text x="522.0" y="242" font-size="11.5" font-weight="600" fill="#6aa8ff" text-anchor="middle">roll back: move the pointer to v2 · recorded, Data Owners only</text>
+<rect x="662.4" y="80.0" width="127.2" height="18.5" rx="9.25" fill="#1a1a1a"/>
+<text x="726.0" y="94" font-size="10.5" font-weight="600" fill="#6aa8ff" text-anchor="middle">IN FORCE POINTER ▾</text>
+<text x="28" y="290.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">EVERY VERDICT CARRIES ITS RULES</text>
+<rect x="28" y="300" width="331.7" height="22" rx="11" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="1"/>
+<text x="193.8" y="315.14" font-size="11.5" font-weight="500" fill="#d4d4d4" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">verdict 0911 · rules v2 · clinical data owner</text>
+<rect x="365.675" y="300" width="310.6" height="22" rx="11" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="1"/>
+<text x="521.0" y="315.14" font-size="11.5" font-weight="500" fill="#d4d4d4" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">verdict 0912 · rules v2 · shadow v3 agrees</text>
+<rect x="28" y="328" width="177.3" height="22" rx="11" fill="#16301f" stroke="#5ad98a" stroke-width="1"/>
+<text x="116.7" y="343.14" font-size="11.5" font-weight="500" fill="#5ad98a" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">verdict 0915 · rules v3</text>
+<text x="28" y="368.0" font-size="12" font-weight="400" fill="#9b9b9b" text-anchor="start">Everyone signed in can read the rules and the evidence. Only Data Owners can publish a version or move the pointer.</text>
+</svg>

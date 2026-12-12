@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="860" height="340" role="img" aria-label="Measure outcomes, not alerts" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#64748b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#2563eb"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#15803d"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#c62828"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b45309"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#0f172a"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b6c1cf"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.07"/></filter></defs>
+<rect width="860" height="340" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">Measure outcomes, not alerts</text><text x="28" y="62" font-size="13" fill="#64748b">Six measures for the pilot. Targets are set from the pilot baseline.</text>
+<rect x="28" y="92" width="257.3333333333333" height="98" rx="12" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="46" y="124.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">Bad answers served</text>
+<text x="267.3333333333333" y="126.0" font-size="20" font-weight="700" fill="#15803d" text-anchor="end">↓</text>
+<text x="46" y="152.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start">How often a defect reached an answer</text>
+<rect x="301.3333333333333" y="92" width="257.3333333333333" height="98" rx="12" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="319.3333333333333" y="124.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">Time to containment</text>
+<text x="540.6666666666666" y="126.0" font-size="20" font-weight="700" fill="#15803d" text-anchor="end">↓</text>
+<text x="319.3333333333333" y="152.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start">First failure to data denied or caveated</text>
+<rect x="574.6666666666666" y="92" width="257.3333333333333" height="98" rx="12" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="592.6666666666666" y="124.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">Coverage</text>
+<text x="814" y="126.0" font-size="20" font-weight="700" fill="#15803d" text-anchor="end">↑</text>
+<text x="592.6666666666666" y="152.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start">Agent-facing datasets with owned,</text><text x="592.6666666666666" y="168.8" font-size="12" font-weight="400" fill="#334155" text-anchor="start">versioned rules</text>
+<rect x="28" y="206" width="257.3333333333333" height="98" rx="12" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="46" y="238.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">Valid-evidence rate</text>
+<text x="267.3333333333333" y="240.0" font-size="20" font-weight="700" fill="#15803d" text-anchor="end">↑</text>
+<text x="46" y="266.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start">Decisions made on evidence whose</text><text x="46" y="282.8" font-size="12" font-weight="400" fill="#334155" text-anchor="start">lease had not ended</text>
+<rect x="301.3333333333333" y="206" width="257.3333333333333" height="98" rx="12" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="319.3333333333333" y="238.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">Unverified rate</text>
+<text x="540.6666666666666" y="240.0" font-size="20" font-weight="700" fill="#b45309" text-anchor="end">◉</text>
+<text x="319.3333333333333" y="266.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start">How often data reads unchecked; a</text><text x="319.3333333333333" y="282.8" font-size="12" font-weight="400" fill="#334155" text-anchor="start">rise means a pipeline stopped</text>
+<rect x="574.6666666666666" y="206" width="257.3333333333333" height="98" rx="12" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="592.6666666666666" y="238.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">False holds</text>
+<text x="814" y="240.0" font-size="20" font-weight="700" fill="#15803d" text-anchor="end">↓</text>
+<text x="592.6666666666666" y="266.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start">Good data the control stopped; keeps it</text><text x="592.6666666666666" y="282.8" font-size="12" font-weight="400" fill="#334155" text-anchor="start">honest</text>
+<text x="28" y="322.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">↓ lower is better   ↑ higher is better   ◉ watch the trend</text>
+</svg>

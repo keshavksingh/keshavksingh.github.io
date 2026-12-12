@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470" role="img" aria-label="Commitment 5: fail closed, with a named owner and an automatic response" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter></defs>
+<rect width="860" height="470" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">Commitment 5: fail closed, with a named owner and an automatic response</text><text x="28" y="62" font-size="13" fill="#9b9b9b">If the gate cannot get an answer, it stops the job. People start at the fix, not at the discovery.</text>
+<rect x="28" y="112" width="128" height="56" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="92" y="144.0" font-size="13.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Extract</text>
+<path d="M158,140 L180,140" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="182" y="112" width="128" height="56" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="246" y="144.0" font-size="13.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Load</text>
+<path d="M312,140 L334,140" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="336" y="112" width="128" height="56" rx="10" fill="#6aa8ff" stroke="#6aa8ff" stroke-width="1.25"/>
+<text x="400" y="132.1" font-size="13.5" font-weight="700" fill="#0b1220" text-anchor="middle">Quality gate</text>
+<text x="400" y="154.2" font-size="11.5" fill="#0b1220" text-anchor="middle">asks the server</text>
+<path d="M466,140 L504,140" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M504,112 L504,216" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M504,112 L568,112" fill="none" stroke="#5ad98a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+<text x="536" y="105.0" font-size="11" font-weight="700" fill="#5ad98a" text-anchor="middle">allow</text>
+<rect x="570" y="92" width="262" height="40" rx="10" fill="#16301f" stroke="#5ad98a" stroke-width="1.25"/>
+<text x="701" y="115.7" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Publish the table</text>
+<path d="M504,164 L568,164" fill="none" stroke="#ff7b7b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-red)"/>
+<text x="536" y="157.0" font-size="11" font-weight="700" fill="#ff7b7b" text-anchor="middle">fail · hold</text>
+<rect x="570" y="144" width="262" height="40" rx="10" fill="#3a1c1c" stroke="#ff7b7b" stroke-width="1.25"/>
+<text x="701" y="159.9" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Stop the job · page the owner with the</text>
+<text x="701" y="175.5" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">pre-agreed response</text>
+<path d="M504,216 L568,216" fill="none" stroke="#ff7b7b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-red)"/>
+<text x="536" y="209.0" font-size="11" font-weight="700" fill="#ff7b7b" text-anchor="middle">no answer</text>
+<rect x="570" y="196" width="262" height="40" rx="10" fill="#3a1c1c" stroke="#ff7b7b" stroke-width="1.25"/>
+<text x="701" y="219.7" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Stop the job · fail closed</text>
+<text x="28" y="270.0" font-size="12.5" font-weight="700" fill="#ff7b7b" text-anchor="start">It never logs the problem and carries on.</text>
+<text x="28" y="316.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">AGENTS ARE READERS AND SENSORS, NOT FIXERS</text>
+<rect x="28" y="328" width="192" height="60" rx="10" fill="#16301f" stroke="#5ad98a" stroke-width="1.25"/>
+<text x="124" y="353.9" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">✓  See the state of any</text>
+<text x="124" y="369.5" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">dataset</text>
+<rect x="232" y="328" width="192" height="60" rx="10" fill="#16301f" stroke="#5ad98a" stroke-width="1.25"/>
+<text x="328" y="353.9" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">✓  Flag a number that looks</text>
+<text x="328" y="369.5" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">wrong</text>
+<rect x="436" y="328" width="192" height="60" rx="10" fill="#3a1c1c" stroke="#ff7b7b" stroke-width="1.25"/>
+<text x="532" y="361.7" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">✕  Change a rule</text>
+<rect x="640" y="328" width="192" height="60" rx="10" fill="#3a1c1c" stroke="#ff7b7b" stroke-width="1.25"/>
+<text x="736" y="361.7" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">✕  Write a result</text>
+<text x="28" y="424.0" font-size="12" font-weight="400" fill="#9b9b9b" text-anchor="start">A flag from an agent is a signal for the owner, never an edit to the rules or the evidence.</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" role="img" aria-label="Commitment 3: evidence expires, every verdict carries a lease" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter></defs>
+<rect width="860" height="420" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">Commitment 3: evidence expires, every verdict carries a lease</text><text x="28" y="62" font-size="13" fill="#9b9b9b">A pass holds only until its lease ends. After that it reads unverified, never good. A failure never ages into a pass.</text>
+<text x="28" y="160.0" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">portal_threads</text>
+<text x="28" y="178.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">last pass</text>
+<rect x="178" y="140" width="492.86956521739125" height="44" rx="8" fill="#16301f" stroke="#5ad98a" stroke-width="1.25"/>
+<text x="190" y="167.0" font-size="12.5" font-weight="700" fill="#5ad98a" text-anchor="start">PASS · lease of 26 h</text>
+<rect x="670.8695652173913" y="140" width="161.13043478260875" height="44" rx="8" fill="#2a2a2a" stroke="#555555" stroke-width="1.25" stroke-dasharray="4 3"/>
+<text x="682.8695652173913" y="167.0" font-size="12.5" font-weight="700" fill="#9b9b9b" text-anchor="start">UNVERIFIED</text>
+<text x="28" y="250.0" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">any dataset</text>
+<text x="28" y="268.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">after a fail</text>
+<rect x="178" y="230" width="654" height="44" rx="8" fill="#3a1c1c" stroke="#ff7b7b" stroke-width="1.25"/>
+<text x="190" y="257.0" font-size="12.5" font-weight="700" fill="#ff7b7b" text-anchor="start">FAIL · stays a failure until a new evaluation passes</text>
+<path d="M178,112 L178,296" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="178" y="318.0" font-size="11" font-weight="600" fill="#9b9b9b" text-anchor="start">Dec 9 22:40</text>
+<path d="M622.5304347826087,112 L622.5304347826087,296" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="618.5304347826087" y="318.0" font-size="11" font-weight="600" fill="#9b9b9b" text-anchor="end">Dec 10 22:07</text>
+<path d="M670.8695652173913,112 L670.8695652173913,296" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="674.8695652173913" y="318.0" font-size="11" font-weight="600" fill="#9b9b9b" text-anchor="start">Dec 11 00:40</text>
+<path d="M828.7773913043478,112 L828.7773913043478,296" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="828.7773913043478" y="318.0" font-size="11" font-weight="600" fill="#9b9b9b" text-anchor="end">09:00</text>
+<rect x="464.2" y="91.5" width="158.3" height="19" rx="9.5" fill="#1a1a1a"/>
+<text x="543.4" y="106" font-size="11" font-weight="600" fill="#ff7b7b" text-anchor="middle">gate stops the nightly load</text>
+<rect x="635.3" y="109.5" width="71.1" height="19" rx="9.5" fill="#1a1a1a"/>
+<text x="670.9" y="124" font-size="11" font-weight="600" fill="#9b9b9b" text-anchor="middle">lease ends</text>
+<rect x="759.6" y="91.5" width="69.1" height="19" rx="9.5" fill="#1a1a1a"/>
+<text x="794.2" y="106" font-size="11" font-weight="600" fill="#6aa8ff" text-anchor="middle">Priya asks</text>
+<rect x="28" y="344" width="804" height="56" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25"/>
+<text x="430" y="363.8" font-size="13.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">The server stamps the end from its own clock</text>
+<text x="430" y="386.3" font-size="12" fill="#d4d4d4" text-anchor="middle">A pipeline that stops running does not keep a green mark for ever. Its lease simply runs out, and it reads unverified.</text>
+</svg>

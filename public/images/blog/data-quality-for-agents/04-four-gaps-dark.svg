@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 446" width="860" height="446" role="img" aria-label="Why alerting alone stalls: four gaps" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter></defs>
+<rect width="860" height="446" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">Why alerting alone stalls: four gaps</text><text x="28" y="62" font-size="13" fill="#9b9b9b">Better checks do not close them. They are gaps in how a result is owned, kept and used.</text>
+<rect x="28" y="88" width="394" height="160" rx="12" fill="#f5b942" stroke="none" stroke-width="1.25" filter="url(#sh)"/>
+<rect x="33" y="88" width="389" height="160" rx="12" fill="#242424" stroke="#3d3d3d" stroke-width="1.25"/>
+<circle cx="56" cy="114" r="10.5" fill="#f5b942" stroke="none" stroke-width="1.25"/>
+<text x="56" y="118.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="74" y="119.0" font-size="14.5" font-weight="700" fill="#f2f2f2" text-anchor="start">No owner</text>
+<text x="50" y="150.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">TODAY</text>
+<text x="50" y="168.0" font-size="12.5" font-weight="400" fill="#d4d4d4" text-anchor="start">An alert goes to a channel. Nobody is named to act.</text>
+<text x="50" y="200.0" font-size="10.5" font-weight="700" fill="#ff7b7b" text-anchor="start" letter-spacing="0.8">WITH AGENTS</text>
+<text x="50" y="218.0" font-size="12.5" font-weight="600" fill="#f2f2f2" text-anchor="start">The agent keeps reading while the alert waits.</text>
+<rect x="438" y="88" width="394" height="160" rx="12" fill="#f5b942" stroke="none" stroke-width="1.25" filter="url(#sh)"/>
+<rect x="443" y="88" width="389" height="160" rx="12" fill="#242424" stroke="#3d3d3d" stroke-width="1.25"/>
+<circle cx="466" cy="114" r="10.5" fill="#f5b942" stroke="none" stroke-width="1.25"/>
+<text x="466" y="118.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="484" y="119.0" font-size="14.5" font-weight="700" fill="#f2f2f2" text-anchor="start">No expiry</text>
+<text x="460" y="150.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">TODAY</text>
+<text x="460" y="168.0" font-size="12.5" font-weight="400" fill="#d4d4d4" text-anchor="start">A pass from last week still looks like a pass.</text>
+<text x="460" y="200.0" font-size="10.5" font-weight="700" fill="#ff7b7b" text-anchor="start" letter-spacing="0.8">WITH AGENTS</text>
+<text x="460" y="218.0" font-size="12.5" font-weight="600" fill="#f2f2f2" text-anchor="start">The agent trusts a result for a pipeline that stopped</text><text x="460" y="235.5" font-size="12.5" font-weight="600" fill="#f2f2f2" text-anchor="start">running.</text>
+<rect x="28" y="264" width="394" height="160" rx="12" fill="#f5b942" stroke="none" stroke-width="1.25" filter="url(#sh)"/>
+<rect x="33" y="264" width="389" height="160" rx="12" fill="#242424" stroke="#3d3d3d" stroke-width="1.25"/>
+<circle cx="56" cy="290" r="10.5" fill="#f5b942" stroke="none" stroke-width="1.25"/>
+<text x="56" y="294.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="74" y="295.0" font-size="14.5" font-weight="700" fill="#f2f2f2" text-anchor="start">No reach</text>
+<text x="50" y="326.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">TODAY</text>
+<text x="50" y="344.0" font-size="12.5" font-weight="400" fill="#d4d4d4" text-anchor="start">A result lives in the job that made it.</text>
+<text x="50" y="376.0" font-size="10.5" font-weight="700" fill="#ff7b7b" text-anchor="start" letter-spacing="0.8">WITH AGENTS</text>
+<text x="50" y="394.0" font-size="12.5" font-weight="600" fill="#f2f2f2" text-anchor="start">Reports, other teams and agents cannot ask whether</text><text x="50" y="411.5" font-size="12.5" font-weight="600" fill="#f2f2f2" text-anchor="start">they may use the data now.</text>
+<rect x="438" y="264" width="394" height="160" rx="12" fill="#f5b942" stroke="none" stroke-width="1.25" filter="url(#sh)"/>
+<rect x="443" y="264" width="389" height="160" rx="12" fill="#242424" stroke="#3d3d3d" stroke-width="1.25"/>
+<circle cx="466" cy="290" r="10.5" fill="#f5b942" stroke="none" stroke-width="1.25"/>
+<text x="466" y="294.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="484" y="295.0" font-size="14.5" font-weight="700" fill="#f2f2f2" text-anchor="start">No memory of the rules</text>
+<text x="460" y="326.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">TODAY</text>
+<text x="460" y="344.0" font-size="12.5" font-weight="400" fill="#d4d4d4" text-anchor="start">The rule file changed and nobody can say when.</text>
+<text x="460" y="376.0" font-size="10.5" font-weight="700" fill="#ff7b7b" text-anchor="start" letter-spacing="0.8">WITH AGENTS</text>
+<text x="460" y="394.0" font-size="12.5" font-weight="600" fill="#f2f2f2" text-anchor="start">A past answer cannot be tied to the rules that judged it.</text>
+</svg>

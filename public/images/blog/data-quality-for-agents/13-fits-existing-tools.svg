@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" role="img" aria-label="Existing tools become detectors that feed the control" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#64748b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#2563eb"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#15803d"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#c62828"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b45309"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#0f172a"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b6c1cf"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.07"/></filter></defs>
+<rect width="860" height="400" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">Existing tools become detectors that feed the control</text><text x="28" y="62" font-size="13" fill="#64748b">Nothing is replaced. What changes is that results drive decisions instead of a dashboard.</text>
+<text x="44" y="104.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">EXISTING CHECKING TOOLS · DETECTORS</text>
+<text x="450" y="104.0" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="start" letter-spacing="0.8">THE CONTROL LAYER · NEW</text>
+<rect x="28" y="118" width="330" height="228" rx="14" fill="#f8fafc" stroke="#d5dce6" stroke-width="1.25"/>
+<rect x="432" y="118" width="400" height="228" rx="14" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.25"/>
+<text x="44" y="155.5" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">Collect and compute</text>
+<path d="M368,151 L422,151" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="450" y="155.5" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">Judge and remember</text>
+<path d="M44,178 L342,178" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M450,178 L814,178" fill="none" stroke="#2563eb" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44" y="209.5" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">Alert the people in the job</text>
+<path d="M368,205 L422,205" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="450" y="209.5" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">Answer everyone outside the job</text>
+<path d="M44,232 L342,232" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M450,232 L814,232" fill="none" stroke="#2563eb" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44" y="263.5" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">A result that lasts as long as the process</text>
+<path d="M368,259 L422,259" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="450" y="263.5" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">A verdict with a lease</text>
+<path d="M44,286 L342,286" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M450,286 L814,286" fill="none" stroke="#2563eb" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44" y="317.5" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">Rules in a file</text>
+<path d="M368,313 L422,313" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="450" y="317.5" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">Versioned, owned rules tied to every verdict</text>
+<text x="28" y="380.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">They keep doing what they do well: reading many sources, scheduling, retrying and alerting people.</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470" role="img" aria-label="Commitment 1: measure at the data, judge in one place" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#64748b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#2563eb"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#15803d"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#c62828"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b45309"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#0f172a"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b6c1cf"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.07"/></filter></defs>
+<rect width="860" height="470" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">Commitment 1: measure at the data, judge in one place</text><text x="28" y="62" font-size="13" fill="#64748b">Checks run next to the data and send back measurements. One service turns them into a verdict.</text>
+<rect x="28" y="104" width="210" height="120" rx="12" fill="#f8fafc" stroke="#d5dce6" stroke-width="1.25"/>
+<text x="44" y="128.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">DATA PLATFORM</text>
+<text x="44" y="152.0" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Warehouse</text>
+<text x="44" y="174.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start">SQL checks run here</text>
+<rect x="44.0" y="189.5" width="92.9" height="19" rx="9.5" fill="#fdf3e1"/>
+<text x="90.4" y="204" font-size="11" font-weight="600" fill="#b45309" text-anchor="middle">rows stay here</text>
+<rect x="28" y="254" width="210" height="120" rx="12" fill="#f8fafc" stroke="#d5dce6" stroke-width="1.25"/>
+<text x="44" y="278.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">DATA PLATFORM</text>
+<text x="44" y="302.0" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Lakehouse</text>
+<text x="44" y="324.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start">Spark checks run here</text>
+<rect x="44.0" y="339.5" width="92.9" height="19" rx="9.5" fill="#fdf3e1"/>
+<text x="90.4" y="354" font-size="11" font-weight="600" fill="#b45309" text-anchor="middle">rows stay here</text>
+<text x="264" y="116.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">WHAT TRAVELS: MEASUREMENTS</text>
+<rect x="264" y="132" width="216" height="26" rx="13" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="276" y="149.5" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">row_count</text>
+<text x="468" y="149.5" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="end">48,212</text>
+<rect x="264" y="166" width="216" height="26" rx="13" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="276" y="183.5" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">null_rate(clinic)</text>
+<text x="468" y="183.5" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="end">0.001</text>
+<rect x="264" y="200" width="216" height="26" rx="13" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="276" y="217.5" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">duplicate_rate</text>
+<text x="468" y="217.5" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="end">0.0%</text>
+<rect x="264" y="234" width="216" height="26" rx="13" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="276" y="251.5" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">load_lag</text>
+<text x="468" y="251.5" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="end">0.4 h</text>
+<rect x="264" y="268" width="216" height="26" rx="13" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="276" y="285.5" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">schema_hash</text>
+<text x="468" y="285.5" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="end">matches v3</text>
+<text x="264" y="322.0" font-size="12" font-weight="700" fill="#c62828" text-anchor="start">✕  never rows, never credentials</text>
+<text x="264" y="344.0" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">the plan, what to measure, comes from the server</text>
+<path d="M240,164 L250,164" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M240,314 L250,314" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250,164 L250,314" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250,214 L260,214" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M482,214 L500,214" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="504" y="160" width="120" height="108" rx="10" fill="#2563eb" stroke="#2563eb" stroke-width="1.25"/>
+<text x="564" y="189.9" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Judge</text>
+<text x="564" y="212.4" font-size="11.5" fill="#ffffff" text-anchor="middle">the Data Quality</text>
+<text x="564" y="229.1" font-size="11.5" fill="#ffffff" text-anchor="middle">Server applies</text>
+<text x="564" y="245.8" font-size="11.5" fill="#ffffff" text-anchor="middle">rules v3</text>
+<path d="M626,214 L640,214" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="644" y="140" width="188" height="150" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="1.5" filter="url(#sh)"/>
+<text x="658" y="162.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">VERDICT · DEC 9, 22:40</text>
+<text x="658" y="184.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">portal_threads</text>
+<text x="658" y="210.0" font-size="14" font-weight="700" fill="#15803d" text-anchor="start">PASS · all rules</text>
+<text x="658" y="234.0" font-size="11.5" font-weight="600" fill="#334155" text-anchor="start">valid until Dec 11, 00:40</text>
+<text x="658" y="256.0" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">rules v3 · owner:</text>
+<text x="658" y="274.0" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">clinical data owner</text>
+<rect x="28" y="384" width="804" height="62" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.25"/>
+<text x="430" y="406.8" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">One definition of good, proven across engines</text>
+<text x="430" y="429.3" font-size="12" fill="#334155" text-anchor="middle">A hand-built set of test cases shows a second engine produces the same measurements for the same data, by test, not by assumption.</text>
+</svg>
