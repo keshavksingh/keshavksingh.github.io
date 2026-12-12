@@ -686,7 +686,7 @@ function dRouter() {
 // 12 · The whole system (plane bands)
 // ---------------------------------------------------------------------------
 function dSystem() {
-	const d = new Diagram('18-whole-system', W, 640,
+	const d = new Diagram('18-whole-system', W, 656,
 		'The whole system',
 		'New components sit on top of the controls that exist today, and replace none of them');
 	const band = (y, h, label) => {
@@ -694,34 +694,39 @@ function dSystem() {
 		d.text({ x: R + 2, y: y + 18, text: label.toUpperCase(), size: 10, weight: 700, color: 'muted', anchor: 'end', spacing: 0.8 });
 	};
 	band(80, 84, 'Agent plane');
-	band(176, 196, 'Governance plane');
-	band(384, 88, 'The boundary');
-	band(484, 112, 'Data plane');
+	band(176, 212, 'Runtime enforcement plane');
+	band(400, 88, 'The boundary');
+	band(500, 112, 'Data plane');
 	d.box({ x: 110, y: 96, w: 360, h: 56, tone: 'card', title: 'AI agent', body: 'acts for a delegated user; calls named capabilities', bs: 12 });
 	d.box({ x: 500, y: 96, w: 230, h: 56, tone: 'accent', title: 'Agent memory', body: 'references, clocks, recall asks again', bs: 11.5 });
 	d.line({ pts: [[470, 124], [500, 124]], color: 'accent', sw: 1.5 });
-	d.arrow({ pts: [[290, 152], [290, 190]], color: 'accent' });
-	d.label({ x: 330, y: 176, text: '1 asks', color: 'accent', bg: 'surface' });
-	d.box({ x: 110, y: 192, w: 360, h: 56, tone: 'accent', title: 'Context Broker', body: 'intent frame · router · signed context package', bs: 12 });
-	d.arrow({ pts: [[160, 248], [160, 290]], color: 'muted' });
-	d.arrow({ pts: [[430, 248], [430, 290]], color: 'muted' });
-	d.label({ x: 214, y: 274, text: '2 consults', color: 'muted', bg: 'surface' });
-	d.box({ x: L + 4, y: 292, w: 266, h: 64, tone: 'accent', title: 'Knowledge Catalog', body: 'knowledge graph + card index: meaning, never data', bs: 11.5 });
-	d.box({ x: 316, y: 292, w: 250, h: 64, tone: 'card', title: 'Policy engine', body: 'allow · deny · allow with obligations', bs: 11.5 });
-	d.box({ x: 606, y: 292, w: R - 4 - 606, h: 64, tone: 'card', title: 'Access approval', body: 'grants, set up ahead of time', bs: 11.5 });
-	d.arrow({ pts: [[605, 324], [568, 324]], color: 'muted' });
-	d.arrow({ pts: [[307, 248], [307, 398]], color: 'accent' });
-	d.label({ x: 307, y: 376, text: '3 governed call', color: 'accent', bg: 'surface' });
-	d.box({ x: 110, y: 400, w: 620, h: 58, tone: 'strong', title: 'Data Access Gateway', body: 'named SQL · NLQ engine · API proxy   +   new release treatment: bounds, noise, budget', ts: 14, bs: 12 });
-	d.arrow({ pts: [[420, 458], [420, 504]], color: 'accent' });
-	d.label({ x: 480, y: 488, text: '4 runs as the caller', color: 'accent', bg: 'surface' });
-	d.box({ x: L + 4, y: 506, w: 232, h: 72, tone: 'card', title: 'Data registry', body: 'classification, lineage, schema', bs: 11.5 });
-	d.box({ x: 280, y: 506, w: 300, h: 72, tone: 'card', title: 'Clinical data', body: 'threads · message events · weekly aggregates · new gold table', bs: 11.5 });
-	d.box({ x: 600, y: 506, w: R - 4 - 600, h: 72, tone: 'accent', title: 'Category pipeline', body: 'redact · embed · classify', bs: 11.5 });
-	d.rect({ x: L, y: 612, w: 14, h: 14, rx: 3, fill: 'accentSoft', stroke: 'accent' });
-	d.text({ x: L + 20, y: 624, text: 'new', size: 12, color: 'muted' });
-	d.rect({ x: L + 64, y: 612, w: 14, h: 14, rx: 3, fill: 'card', stroke: 'border' });
-	d.text({ x: L + 84, y: 624, text: 'exists today', size: 12, color: 'muted' });
+	d.arrow({ pts: [[290, 152], [290, 206]], color: 'accent' });
+	d.label({ x: 330, y: 182, text: '1 asks', color: 'accent', bg: 'surface' });
+	// Context Broker, and the Quality System it consults for trust signals
+	d.box({ x: 110, y: 208, w: 360, h: 56, tone: 'accent', title: 'Context Broker', body: 'intent frame · router · signed context package', bs: 12 });
+	d.box({ x: 548, y: 208, w: 230, h: 56, tone: 'accent', title: 'Quality System', body: 'Trust signals', bs: 12 });
+	d.arrow({ pts: [[471, 236], [546, 236]], color: 'accent' });
+	// consults
+	d.arrow({ pts: [[160, 264], [160, 306]], color: 'muted' });
+	d.arrow({ pts: [[430, 264], [430, 306]], color: 'muted' });
+	d.label({ x: 214, y: 290, text: '2 consults', color: 'muted', bg: 'surface' });
+	d.box({ x: L + 4, y: 308, w: 266, h: 64, tone: 'accent', title: 'Knowledge Catalog', body: 'knowledge graph + card index: meaning, never data', bs: 11.5 });
+	d.box({ x: 316, y: 308, w: 250, h: 64, tone: 'card', title: 'Policy engine', body: 'allow · deny · allow with obligations', bs: 11.5 });
+	d.box({ x: 606, y: 308, w: R - 4 - 606, h: 64, tone: 'card', title: 'Access approval', body: 'Standing grants', bs: 11.5 });
+	d.arrow({ pts: [[605, 340], [568, 340]], color: 'muted' });
+	// governed call to the gateway
+	d.arrow({ pts: [[307, 264], [307, 414]], color: 'accent' });
+	d.label({ x: 307, y: 392, text: '3 governed call', color: 'accent', bg: 'surface' });
+	d.box({ x: 110, y: 416, w: 620, h: 58, tone: 'strong', title: 'Data Access Gateway', body: 'named SQL · NLQ engine · API proxy   +   new release treatment: bounds, noise, budget', ts: 14, bs: 12 });
+	d.arrow({ pts: [[420, 474], [420, 520]], color: 'accent' });
+	d.label({ x: 480, y: 504, text: '4 runs as the caller', color: 'accent', bg: 'surface' });
+	d.box({ x: L + 4, y: 522, w: 232, h: 72, tone: 'card', title: 'Data registry', body: 'classification, lineage, schema', bs: 11.5 });
+	d.box({ x: 280, y: 522, w: 300, h: 72, tone: 'card', title: 'Clinical data', body: 'threads · message events · weekly aggregates · new gold table', bs: 11.5 });
+	d.box({ x: 600, y: 522, w: R - 4 - 600, h: 72, tone: 'accent', title: 'Category pipeline', body: 'redact · embed · classify', bs: 11.5 });
+	d.rect({ x: L, y: 628, w: 14, h: 14, rx: 3, fill: 'accentSoft', stroke: 'accent' });
+	d.text({ x: L + 20, y: 640, text: 'new', size: 12, color: 'muted' });
+	d.rect({ x: L + 64, y: 628, w: 14, h: 14, rx: 3, fill: 'card', stroke: 'border' });
+	d.text({ x: L + 84, y: 640, text: 'exists today', size: 12, color: 'muted' });
 	return d;
 }
 
