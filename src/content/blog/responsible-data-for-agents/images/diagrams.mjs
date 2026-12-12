@@ -720,9 +720,8 @@ function dSystem() {
 	d.box({ x: 110, y: 416, w: 620, h: 58, tone: 'strong', title: 'Data Access Gateway', body: 'named SQL · NLQ engine · API proxy   +   new release treatment: bounds, noise, budget', ts: 14, bs: 12 });
 	d.arrow({ pts: [[420, 474], [420, 520]], color: 'accent' });
 	d.label({ x: 480, y: 504, text: '4 runs as the caller', color: 'accent', bg: 'surface' });
-	d.box({ x: L + 4, y: 522, w: 232, h: 72, tone: 'card', title: 'Data registry', body: 'classification, lineage, schema', bs: 11.5 });
-	d.box({ x: 280, y: 522, w: 300, h: 72, tone: 'card', title: 'Clinical data', body: 'threads · message events · weekly aggregates · new gold table', bs: 11.5 });
-	d.box({ x: 600, y: 522, w: R - 4 - 600, h: 72, tone: 'accent', title: 'Category pipeline', body: 'redact · embed · classify', bs: 11.5 });
+	d.box({ x: 110, y: 522, w: 340, h: 72, tone: 'card', title: 'Clinical data', body: 'threads · message events\nweekly aggregates · new gold table', bs: 11.5 });
+	d.box({ x: 480, y: 522, w: 250, h: 72, tone: 'accent', title: 'Category pipeline', body: 'redact · embed · classify', bs: 11.5 });
 	d.rect({ x: L, y: 628, w: 14, h: 14, rx: 3, fill: 'accentSoft', stroke: 'accent' });
 	d.text({ x: L + 20, y: 640, text: 'new', size: 12, color: 'muted' });
 	d.rect({ x: L + 64, y: 628, w: 14, h: 14, rx: 3, fill: 'card', stroke: 'border' });

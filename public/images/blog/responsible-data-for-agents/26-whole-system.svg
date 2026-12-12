@@ -51,16 +51,13 @@
 <path d="M420,474 L420,520" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
 <rect x="419.3" y="489.0" width="121.4" height="19.5" rx="9.75" fill="#f8fafc"/>
 <text x="480.0" y="504" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle">4 runs as the caller</text>
-<rect x="32" y="522" width="232" height="72" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
-<text x="148" y="550.3" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Data registry</text>
-<text x="148" y="572.5" font-size="11.5" fill="#334155" text-anchor="middle">classification, lineage, schema</text>
-<rect x="280" y="522" width="300" height="72" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
-<text x="430" y="542.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Clinical data</text>
-<text x="430" y="564.2" font-size="11.5" fill="#334155" text-anchor="middle">threads · message events · weekly aggregates ·</text>
-<text x="430" y="580.8" font-size="11.5" fill="#334155" text-anchor="middle">new gold table</text>
-<rect x="600" y="522" width="228" height="72" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.25" filter="url(#sh)"/>
-<text x="714" y="550.3" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Category pipeline</text>
-<text x="714" y="572.5" font-size="11.5" fill="#334155" text-anchor="middle">redact · embed · classify</text>
+<rect x="110" y="522" width="340" height="72" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="280" y="542.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Clinical data</text>
+<text x="280" y="564.2" font-size="11.5" fill="#334155" text-anchor="middle">threads · message events</text>
+<text x="280" y="580.8" font-size="11.5" fill="#334155" text-anchor="middle">weekly aggregates · new gold table</text>
+<rect x="480" y="522" width="250" height="72" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.25" filter="url(#sh)"/>
+<text x="605" y="550.3" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Category pipeline</text>
+<text x="605" y="572.5" font-size="11.5" fill="#334155" text-anchor="middle">redact · embed · classify</text>
 <rect x="28" y="628" width="14" height="14" rx="3" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.25"/>
 <text x="48" y="640.0" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">new</text>
 <rect x="92" y="628" width="14" height="14" rx="3" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25"/>
