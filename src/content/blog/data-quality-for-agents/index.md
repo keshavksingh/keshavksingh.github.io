@@ -23,7 +23,7 @@ Detection that depends on someone noticing and reacting cannot hold when the rea
 
 The strategy in this post makes quality **a control the platform enforces, not a message people may react to**. At its centre is a verdict, backed by evidence and bounded by a lease, that the platform's own policy guardrails enforce before any reader can use the data.
 
-In [Responsible Data for Agentic Systems](/blog/responsible-data-for-agents/) I followed one question from Priya, a quality-improvement lead at the fictional Cedar Valley Health, all the way to a governed answer: two private numbers, an honest margin and a receipt. That post presented the whole-system architecture but left one box unopened: the **Quality System**, which the Context Broker consults for trust signals. This post opens that box, because even a perfectly governed answer is only as trustworthy as the data behind it.
+In [Responsible Data for Agentic Systems](/blog/responsible-data-for-agents/) I followed one question from Priya, a quality-improvement lead at the fictional Cedar Valley Health, all the way to a governed answer: two private numbers, an honest margin and a receipt. That post presented the whole-system architecture but left one box unopened: the **Quality System**, which the agent and the policy engine consult for trust signals. This post opens that box, because even a perfectly governed answer is only as trustworthy as the data behind it.
 
 ## At a Glance
 
@@ -44,7 +44,7 @@ In [Responsible Data for Agentic Systems](/blog/responsible-data-for-agents/) I 
 
 The Quality System sits alongside the Context Broker in the runtime enforcement plane. It connects to the wider data estate at three points:
 
-- **The Context Broker asks before it packages context.** A capability whose data is denied is not offered. One whose data is caveated is offered with the caveat sealed into the signed context package.
+- **The policy engine asks before it issues context.** When it builds the signed context package, a capability whose data is denied is marked denied in the package, and one whose data is caveated carries the caveat sealed into it; the subgraph itself does not change. The Context Broker authorizes the call and passes it through; it never consults the Quality System itself.
 - **The Data Access Gateway asks again before it releases an answer.** If a lease ends between packaging and release, the Gateway sees it, just as policy is re-checked on every call.
 - **The data plane sends measures, never rows.** This keeps the boundary rule from the previous post intact: quality is judged on aggregates, so the Quality System never needs to see a patient.
 
@@ -164,7 +164,7 @@ Agents, pipelines and reports ask one question before they use data: **may I use
 
 Each rule declares its own response when it fails: **hold**, which denies, or **warn**, which caveats. That choice is made by the Data Owner when the rule is published, not by whoever happens to see the result. A dataset that has never been checked is not assumed to be good. **"We do not know" is a visible state, not a green one.**
 
-The decision is not a dashboard an agent might consult; it is wired into the runtime path. The Context Broker asks before packaging, the Gateway asks again before release, and the receipt records the decision, so the audit trail links every answer to the evidence, rule version and lease behind it:
+The decision is not a dashboard an agent might consult; it is wired into the runtime path. The policy engine asks before it issues the context package, the Gateway asks again before release, and the receipt records the decision, so the audit trail links every answer to the evidence, rule version and lease behind it:
 
 ```json
 "quality": {
@@ -190,7 +190,7 @@ This is the step that turns quality from advice into a control. In the previous 
 
 1. **Deny is a guardrail, not a suggestion.** A hold, a failure or missing evidence denies the read, and no access grant overrides it. The previous post put it this way: a grant widens what a capability may compute over, never what leaves. The same principle holds here: **a grant widens what a reader may use; it never widens what is trustworthy.**
 2. **A caveat carries duties.** _Allow with a caveat_ is the quality form of the policy engine's _allow with obligations_. The reader may proceed only if it states the caveat, cites the last verified instant, takes no irreversible action on caveated data, and asks again when the lease ends. For an agent, those duties are checkable, and they belong in its evaluation.
-3. **Every expiry follows the lease.** The signed context package expires no later than the lease. The answer's `valid_until` is the lease end. An agent's memory claim built on that answer expires no later than the lease, so a remembered number can never outlive the evidence behind it. In policy terms:
+3. **Every expiry follows the lease.** The signed context package expires no later than the lease, or after a short caveat window once the lease has ended. The answer's `valid_until` is the lease end. An agent's memory claim built on that answer expires no later than the lease, so a remembered number can never outlive the evidence behind it. In policy terms:
 
 ```text
 decision =
@@ -198,7 +198,8 @@ decision =
   allow_with_caveat    if quality.lease_ended or quality.state == FAIL_WARN
   allow                otherwise
 
-package.expires_at = min(policy_ttl, quality.valid_until)
+package.expires_at = min(policy_ttl, quality.valid_until)   if the lease is valid
+                   = min(policy_ttl, caveat_ttl)           once it has ended
 ```
 
 ### Commitment 5: Fail closed, with a named owner and an automatic response
@@ -223,7 +224,7 @@ The nightly load of `portal_threads` starts at 22:00 on December 10, and the ups
 
 **Today.** At 22:07 the check logs an error and the job carries on. Nothing marks the table as unchecked. At 09:00, the weekly report and Priya's agent read it as if it were sound. The answer about nurse callbacks is computed on a table that silently stopped updating, and nobody finds out until someone happens to look.
 
-**With the control.** At 22:07 the gate in the job stops the run, so no new evidence arrives and the December 9 lease is not renewed. At 00:40, when the 26-hour lease ends, `portal_threads` reads as unverified. At 09:00, Priya asks her question. The Context Broker gets **allow with a caveat**, seals the caveat into the context package, and caps the package's expiry at the lease. The Gateway re-checks before release, and her answer arrives carrying its duties:
+**With the control.** At 22:07 the gate in the job stops the run, so no new evidence arrives and the December 9 lease is not renewed. At 00:40, when the 26-hour lease ends, `portal_threads` reads as unverified. At 09:00, Priya asks her question. The policy engine returns **allow with a caveat**, seals the caveat into the context package it issues, and gives the package a short caveat window, since the lease has already ended; the broker passes it through. The Gateway re-checks before release, and her answer arrives carrying its duties:
 
 > Yes, clearly at one clinic: at CL-12, ER visits within 14 days are 2.1 points lower with callbacks (± 0.8). **Caveat:** the quality lease on the underlying portal data ended at 00:40, after last night's load was stopped by its quality gate. These figures reflect data last verified on December 9 at 22:40. Owner: clinical data owner; the reload is pending.
 

@@ -47,21 +47,21 @@
 <text x="578" y="347.4" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">execute as Priya via the agent, never a</text><text x="578" y="363.5" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">service account</text>
 <circle cx="560" cy="386.59999999999997" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
 <text x="560" y="390.6" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">3</text>
-<text x="578" y="390.6" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Authorize again</text>
-<text x="578" y="407.6" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">standing grant and current policy, via the</text><text x="578" y="423.7" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">policy engine</text>
-<circle cx="560" cy="446.79999999999995" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
-<text x="560" y="450.8" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">4</text>
-<text x="578" y="450.8" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Run the capability</text>
-<rect x="578" y="462.79999999999995" width="78.5" height="20" rx="10" fill="#16301f" stroke="#5ad98a" stroke-width="1"/>
-<text x="617.3" y="476.5799999999999" font-size="10.5" font-weight="500" fill="#5ad98a" text-anchor="middle">Verified SQL</text>
-<rect x="662.500725" y="462.79999999999995" width="95.0" height="20" rx="10" fill="#352a12" stroke="#f5b942" stroke-width="1"/>
-<text x="710.0" y="476.5799999999999" font-size="10.5" font-weight="500" fill="#f5b942" text-anchor="middle">Composed NLQ</text>
-<rect x="578" y="488.79999999999995" width="57.1" height="20" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
-<text x="606.5" y="502.5799999999999" font-size="10.5" font-weight="500" fill="#6aa8ff" text-anchor="middle">Live API</text>
-<circle cx="560" cy="530.8" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
-<text x="560" y="534.8" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">5</text>
-<text x="578" y="534.8" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Release privately</text>
-<text x="578" y="551.8" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">noise · held back · margin · ledger · receipt</text>
+<text x="578" y="390.6" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Authorize, authoritatively</text>
+<text x="578" y="407.6" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">this exact query and this exact release</text>
+<circle cx="560" cy="430.69999999999993" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="560" y="434.7" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="578" y="434.7" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Run the capability</text>
+<rect x="578" y="446.69999999999993" width="78.5" height="20" rx="10" fill="#16301f" stroke="#5ad98a" stroke-width="1"/>
+<text x="617.3" y="460.4799999999999" font-size="10.5" font-weight="500" fill="#5ad98a" text-anchor="middle">Verified SQL</text>
+<rect x="662.500725" y="446.69999999999993" width="95.0" height="20" rx="10" fill="#352a12" stroke="#f5b942" stroke-width="1"/>
+<text x="710.0" y="460.4799999999999" font-size="10.5" font-weight="500" fill="#f5b942" text-anchor="middle">Composed NLQ</text>
+<rect x="578" y="472.69999999999993" width="57.1" height="20" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="606.5" y="486.4799999999999" font-size="10.5" font-weight="500" fill="#6aa8ff" text-anchor="middle">Live API</text>
+<circle cx="560" cy="514.6999999999999" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="560" y="518.7" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">5</text>
+<text x="578" y="518.7" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Release privately</text>
+<text x="578" y="535.7" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">held back · margin · quality · label · receipt</text>
 <text x="550" y="564.0" font-size="11.5" font-weight="700" fill="#6aa8ff" text-anchor="start">Touches data only here, and only as the</text><text x="550" y="580.1" font-size="11.5" font-weight="700" fill="#6aa8ff" text-anchor="start">caller.</text>
 <rect x="364" y="300" width="132" height="92" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
 <text x="430" y="338.4" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="middle">Policy engine</text>

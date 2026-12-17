@@ -353,7 +353,7 @@ function dZoom() {
 	d.rect({ x: L, y: 84, w: 370, h: 360, fill: 'surface', stroke: 'border', rx: 14 });
 	d.eyebrow({ x: L + 16, y: 106, text: 'The agentic data estate' });
 	const sx = L + 20, sw = 190;
-	const stack = [['AI agent', 'calls capabilities', 'card'], ['Context Broker', 'signed context package', 'accent'], ['Data Access Gateway', 'runs as the caller', 'strong'], ['Data plane', 'clinical data', 'card']];
+	const stack = [['AI agent', 'calls capabilities', 'card'], ['Context Broker', 'stateless pass-through', 'accent'], ['Data Access Gateway', 'runs as the caller', 'strong'], ['Data plane', 'clinical data', 'card']];
 	stack.forEach(([t, b, tone], i) => {
 		const y = 124 + i * 78;
 		d.box({ x: sx, y, w: sw, h: 54, tone, title: t, body: b, ts: 13, bs: 11.5, pad: 8, shadow: false });
@@ -380,7 +380,7 @@ function dZoom() {
 		const y = 122 + i * 79;
 		d.box({ x: px + 16, y, w: pw - 32, h: 72, tone: 'card', title: t, body: b, align: 'left', valign: 'top', ts: 13.5, bs: 11.5, pad: 10, badge: i + 1, shadow: false });
 	});
-	d.text({ x: W / 2, y: 462, text: 'The Context Broker asks before it packages context. The Gateway asks again before it releases an answer.', size: 11.5, color: 'muted', anchor: 'middle' });
+	d.text({ x: W / 2, y: 462, text: 'The policy engine asks before it issues the context package. The Gateway asks again before it releases an answer.', size: 11.5, color: 'muted', anchor: 'middle' });
 	return d;
 }
 
@@ -593,7 +593,7 @@ function dDecision() {
 		d.text({ x: rx + 128, y, text: v, size: 12, weight: k === 'decision' ? 700 : 500, color: k === 'decision' ? 'amber' : 'text', mono: true });
 	});
 	d.text({ x: rx + 16, y: 360, text: 'The caveat travels with the answer.', size: 12, weight: 600, color: 'accent' });
-	d.text({ x: L, y: 418, text: 'The Context Broker asks before packaging context; the Gateway asks again before release, so a verdict that changes mid-flight is seen.', size: 11.5, color: 'muted' });
+	d.text({ x: L, y: 418, text: 'The policy engine asks before issuing the context package; the Gateway asks again before release, so a verdict that changes mid-flight is seen.', size: 11.5, color: 'muted' });
 	return d;
 }
 

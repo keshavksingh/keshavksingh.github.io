@@ -513,7 +513,7 @@ function dGold() {
 // 08 · The capability contract
 // ---------------------------------------------------------------------------
 function dContract() {
-	const d = new Diagram('12-capability-contract', W, 430,
+	const d = new Diagram('12-capability-contract', W, 466,
 		'One capability, one contract, one registered query',
 		'The agent fills values. It names no table and writes no SQL.');
 	// inputs
@@ -555,7 +555,7 @@ function dContract() {
 	d.text({ x: ox + 14, y: 316, text: '3 matched · 2 released · 1 held back', size: 11.5, weight: 600, color: 'body' });
 	// guarantees
 	d.eyebrow({ x: L, y: 378, text: 'What the contract guarantees' });
-	d.chips({ x: L, y: 388, maxW: CW, mono: false, size: 11.5, items: [{ text: 'no table names', tone: 'accent' }, { text: 'no SQL from the agent', tone: 'accent' }, { text: 'at most 200 rows', tone: 'accent' }, { text: 'no counts, no rates', tone: 'accent' }, { text: 'held back, never zero', tone: 'amber' }, { text: 'observational, never causal', tone: 'amber' }] });
+	d.chips({ x: L, y: 388, maxW: CW, mono: false, size: 11.5, items: [{ text: 'no table names', tone: 'accent' }, { text: 'no SQL from the agent', tone: 'accent' }, { text: 'at most 200 rows', tone: 'accent' }, { text: 'no counts, no rates', tone: 'accent' }, { text: 'held back, never zero', tone: 'amber' }, { text: 'observational, never causal', tone: 'amber' }, { text: 'quality floor by risk', tone: 'amber' }] });
 	return d;
 }
 
@@ -585,19 +585,19 @@ function dRuntime() {
 		['Agent', 'Context Broker', 'search catalog: prompt + token (for Priya) + purpose', 0],
 		['Context Broker', 'Policy engine', 'may this agent make this call?', 0],
 		['Policy engine', 'Context Broker', 'allow + signed package: subgraph, policy version, expiry', 1],
-		['Context Broker', 'Knowledge Catalog', 'pass through, decision attached', 0],
+		['Context Broker', 'Knowledge Catalog', 'pass through, decision id attached', 0],
 		['Knowledge Catalog', 'Agent', 'card ids + package, passed back', 1, 1],
 		['Agent', 'Quality System', 'is the gold table fit today?', 0, 1],
 		['Quality System', 'Agent', 'fresh, checks passing', 1, 1],
 		['Agent', 'Context Broker', 'call care.callback_er_change(CAT-07, by clinic) + package', 0],
 		['Context Broker', 'Policy engine', 'authorize this call now: scope, values, quota', 0],
 		['Policy engine', 'Context Broker', 'allow', 1],
-		['Context Broker', 'Data Access Gateway', 'pass through, decision attached', 0],
-		['Data Access Gateway', 'Policy engine', 'decide again, as Priya via the agent: grant + policy', 0],
+		['Context Broker', 'Data Access Gateway', 'pass through, decision id attached', 0],
+		['Data Access Gateway', 'Policy engine', 'authoritative decision: this query, as Priya via the agent', 0],
 		['Policy engine', 'Data Access Gateway', 'allow, with obligations', 1],
 		['Data Access Gateway', 'Data plane', 'stand in as Priya via the agent: one registered query', 0],
 		['Data plane', 'Data Access Gateway', 'noised cells', 1],
-		['Data Access Gateway', 'Data Access Gateway', 'release check: policy version, τ, accountant, receipt', 2],
+		['Data Access Gateway', 'Data Access Gateway', 'release check: policy version, τ, quality floor, label, receipt', 2],
 		['Data Access Gateway', 'Agent', 'change ± margin, held back, receipt; broker keeps nothing', 1, 1],
 	];
 	msgs.forEach(([a, b, text, ret, via], i) => {
@@ -636,7 +636,7 @@ function dMemory() {
 	d.eyebrow({ x: L + 16, y: 178, text: 'The labels it carries', color: 'accent' });
 	const rows = [
 		['Purpose', 'care_program_quality_review'],
-		['Classification', 'confidential · single-clinic flag: CL-12'],
+		['Classification', 'confidential, set at release'],
 		['Expiry', 'end of period, then ask again'],
 		['Lineage', 'receipt rcpt-…00917, policy pol-…03.2'],
 		['Quality', 'gold table 2026-W48 · checks passing'],
@@ -658,7 +658,7 @@ function dMemory() {
 	[['Retain', 'memory, on the label\'s expiry'], ['Share', 'only where purpose and class allow'], ['Act', 'decided separately from the read']].forEach(([t, b], i) => {
 		d.box({ x: rx + 14, y: 142 + i * 78, w: rw - 28, h: 66, tone: 'card', title: t, body: b, ts: 13, bs: 11.5, pad: 8 });
 	});
-	d.text({ x: W / 2, y: 446, text: 'Anything derived inherits the strictest label.', size: 13, weight: 700, color: 'accent', anchor: 'middle' });
+	d.text({ x: W / 2, y: 446, text: 'Labels are set at release. Anything derived inherits the strictest released label.', size: 13, weight: 700, color: 'accent', anchor: 'middle' });
 	d.text({ x: W / 2, y: 468, text: 'Revoking a source cannot retract a derivative that already left, but its receipt can find it.', size: 12, color: 'muted', anchor: 'middle' });
 	return d;
 }
@@ -1395,7 +1395,7 @@ function dMath() {
 		eq(x + 30, y + 114, 'margin ≈ ± 1.96 · √( Σ [ r(1−r)/n  +  k·2b^{2}/n^{2} ] )', 14.5);
 		d.text({ x: x + 30, y: y + 134, text: 'sampling error + noise from k summed weekly cells', size: 11.5, color: 'muted' });
 		d.text({ x: x + 16, y: y + 168, text: 'CL-12, last quarter: rates 8.0% vs 10.1%, n = 15,000 and 10,000, k = 13 weeks.', size: 12, color: 'body', maxW: cw - 32 });
-		d.text({ x: x + 16, y: y + 214, text: 'd̂ = −2.1 points, margin ± 0.77 (sampling ± 0.73, noise adds the rest).', size: 12, weight: 600, color: 'green', maxW: cw - 32 });
+		d.text({ x: x + 16, y: y + 214, text: 'd̂ = −2.1 points: sampling ± 0.73, noise ± 0.24, combined ± 0.77.', size: 12, weight: 600, color: 'green', maxW: cw - 32 });
 	});
 	d.box({ x: L, y: 84 + 2 * (ch + 16), w: CW, h: 56, tone: 'accent', title: 'Post-processing is free', body: 'Rates, changes, margins and repeated requests computed from the noisy table spend no additional privacy budget.', ts: 13.5, bs: 12, shadow: false });
 	return d;
@@ -1610,9 +1610,9 @@ function dTwoGateways() {
 	panel(dx, 'strong', 'Data Access Gateway', "Faces the data · the only door", 'The only component that can execute against the data plane', [
 		['Verify', 'the package signature; trust nothing upstream'],
 		['Stand in as the caller', 'execute as Priya via the agent, never a service account'],
-		['Authorize again', 'standing grant and current policy, via the policy engine'],
+		['Authorize, authoritatively', 'this exact query and this exact release'],
 		['Run the capability', null, [{ text: 'Verified SQL', tone: 'green' }, { text: 'Composed NLQ', tone: 'amber' }, { text: 'Live API', tone: 'accent' }]],
-		['Release privately', 'noise · held back · margin · ledger · receipt'],
+		['Release privately', 'held back · margin · quality · label · receipt'],
 	], 'Touches data only here, and only as the caller.', 8);
 	// policy engine in the middle
 	const mx = bx + pw + 36, mw = dx - mx - 36;
