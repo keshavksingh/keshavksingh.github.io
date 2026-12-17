@@ -11,7 +11,7 @@
 <text x="44" y="216.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">WHO WROTE THE TEXT</text>
 <text x="44" y="234.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Patients</text>
 <text x="44" y="270.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">USED FOR</text>
-<text x="44" y="288.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Themes (brick 3) and classification (brick 5)</text>
+<text x="44" y="288.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Finding themes and classifying messages</text>
 <text x="44" y="324.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">WHO CAN QUERY IT</text>
 <text x="44" y="342.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">The category pipeline, inside the restricted area</text>
 <text x="44" y="378.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">WHAT COMES OUT</text>
@@ -29,7 +29,7 @@
 <text x="488" y="270.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">USED FOR</text>
 <text x="488" y="288.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Finding the right term and capability for a prompt</text>
 <text x="488" y="324.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">WHO CAN QUERY IT</text>
-<text x="488" y="342.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">The Context Broker, only after policy scope</text>
+<text x="488" y="342.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">The agent via the broker, only in its subgraph</text>
 <text x="488" y="378.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">WHAT COMES OUT</text>
 <text x="488" y="396.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Card ids. Never scores, never data</text>
 <rect x="573.5" y="432.5" width="156.9" height="20" rx="10" fill="#e8f0fe"/>

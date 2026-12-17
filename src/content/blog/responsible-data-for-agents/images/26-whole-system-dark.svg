@@ -12,45 +12,50 @@
 <text x="834" y="518.0" font-size="10" font-weight="700" fill="#9b9b9b" text-anchor="end" letter-spacing="0.8">DATA PLANE</text>
 <rect x="110" y="96" width="360" height="56" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
 <text x="290" y="115.9" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">AI agent</text>
-<text x="290" y="138.6" font-size="12" fill="#d4d4d4" text-anchor="middle">acts for a delegated user; calls named capabilities</text>
-<rect x="500" y="96" width="230" height="56" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
-<text x="615" y="116.3" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">Agent memory</text>
-<text x="615" y="138.5" font-size="11.5" fill="#d4d4d4" text-anchor="middle">references, clocks, recall asks again</text>
+<text x="290" y="138.6" font-size="12" fill="#d4d4d4" text-anchor="middle">acts for a delegated user; decides what to call</text>
+<rect x="500" y="96" width="230" height="56" rx="10" fill="#222222" stroke="#3d3d3d" stroke-width="1.25" stroke-dasharray="5 4"/>
+<text x="615" y="108.0" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">Agent layer</text>
+<text x="615" y="130.2" font-size="11.5" fill="#d4d4d4" text-anchor="middle">memory, sharing, actions: out of</text>
+<text x="615" y="146.8" font-size="11.5" fill="#d4d4d4" text-anchor="middle">scope</text>
 <path d="M470,124 L500,124" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M290,152 L290,206" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
-<rect x="305.5" y="167.0" width="48.9" height="19.5" rx="9.75" fill="#222222"/>
-<text x="330.0" y="182" font-size="11.5" font-weight="600" fill="#6aa8ff" text-anchor="middle">1 asks</text>
-<rect x="110" y="208" width="360" height="56" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
-<text x="290" y="227.9" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">Context Broker</text>
-<text x="290" y="250.6" font-size="12" fill="#d4d4d4" text-anchor="middle">intent frame · router · signed context package</text>
-<rect x="548" y="208" width="230" height="56" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
-<text x="663" y="227.9" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">Quality System</text>
-<text x="663" y="250.6" font-size="12" fill="#d4d4d4" text-anchor="middle">Trust signals</text>
-<path d="M471,236 L546,236" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
-<path d="M160,264 L160,306" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
-<path d="M430,264 L430,306" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
-<rect x="178.1" y="275.0" width="71.7" height="19.5" rx="9.75" fill="#222222"/>
-<text x="214.0" y="290" font-size="11.5" font-weight="600" fill="#9b9b9b" text-anchor="middle">2 consults</text>
-<rect x="32" y="308" width="266" height="64" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
-<text x="165" y="324.0" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">Knowledge Catalog</text>
-<text x="165" y="346.2" font-size="11.5" fill="#d4d4d4" text-anchor="middle">knowledge graph + card index: meaning,</text>
-<text x="165" y="362.8" font-size="11.5" fill="#d4d4d4" text-anchor="middle">never data</text>
-<rect x="316" y="308" width="250" height="64" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
-<text x="441" y="332.3" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">Policy engine</text>
-<text x="441" y="354.5" font-size="11.5" fill="#d4d4d4" text-anchor="middle">allow · deny · allow with obligations</text>
-<rect x="606" y="308" width="222" height="64" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
-<text x="717" y="332.3" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">Access approval</text>
-<text x="717" y="354.5" font-size="11.5" fill="#d4d4d4" text-anchor="middle">Standing grants</text>
-<path d="M605,340 L568,340" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
-<path d="M307,264 L307,414" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
-<rect x="257.0" y="377.0" width="99.9" height="19.5" rx="9.75" fill="#222222"/>
-<text x="307.0" y="392" font-size="11.5" font-weight="600" fill="#6aa8ff" text-anchor="middle">3 governed call</text>
+<rect x="291.4" y="167.0" width="77.1" height="19.5" rx="9.75" fill="#222222"/>
+<text x="330.0" y="182" font-size="11.5" font-weight="600" fill="#6aa8ff" text-anchor="middle">1 every call</text>
+<rect x="110" y="208" width="620" height="56" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
+<text x="420" y="227.9" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">Context Broker: the agent's stateless front door</text>
+<text x="420" y="250.6" font-size="12" fill="#d4d4d4" text-anchor="middle">like APIM or Apigee · authenticate · authorize · pass through · chooses and keeps nothing</text>
+<path d="M114,264 L114,310" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<path d="M300,264 L300,310" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<path d="M540,264 L540,310" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="127.5" y="277.0" width="158.9" height="19.5" rx="9.75" fill="#222222"/>
+<text x="207.0" y="292" font-size="11.5" font-weight="600" fill="#9b9b9b" text-anchor="middle">2 authorize, pass through</text>
+<rect x="28" y="312" width="172" height="64" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
+<text x="114" y="328.7" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">Knowledge Catalog</text>
+<text x="114" y="350.4" font-size="11" fill="#d4d4d4" text-anchor="middle">graph + cards: meaning,</text>
+<text x="114" y="366.4" font-size="11" fill="#d4d4d4" text-anchor="middle">never data</text>
+<rect x="214" y="312" width="172" height="64" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
+<text x="300" y="336.7" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">Quality System</text>
+<text x="300" y="358.4" font-size="11" fill="#d4d4d4" text-anchor="middle">trust signals</text>
+<rect x="454" y="312" width="172" height="64" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="540" y="328.7" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">Policy engine</text>
+<text x="540" y="350.4" font-size="11" fill="#d4d4d4" text-anchor="middle">one decision point for both</text>
+<text x="540" y="366.4" font-size="11" fill="#d4d4d4" text-anchor="middle">gateways</text>
+<rect x="646" y="312" width="186" height="64" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="739" y="336.7" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">Access approval</text>
+<text x="739" y="358.4" font-size="11" fill="#d4d4d4" text-anchor="middle">standing grants</text>
+<path d="M645,344 L628,344" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<path d="M420,264 L420,414" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="350.3" y="385.0" width="139.5" height="19.5" rx="9.75" fill="#222222"/>
+<text x="420.0" y="400" font-size="11.5" font-weight="600" fill="#6aa8ff" text-anchor="middle">3 call, passed through</text>
+<path d="M600,416 L600,378" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="630.1" y="385.0" width="91.9" height="19.5" rx="9.75" fill="#222222"/>
+<text x="676.0" y="400" font-size="11.5" font-weight="600" fill="#9b9b9b" text-anchor="middle">decides again</text>
 <rect x="110" y="416" width="620" height="58" rx="10" fill="#6aa8ff" stroke="#6aa8ff" stroke-width="1.25"/>
-<text x="420" y="436.9" font-size="14" font-weight="700" fill="#0b1220" text-anchor="middle">Data Access Gateway</text>
-<text x="420" y="459.6" font-size="12" fill="#0b1220" text-anchor="middle">named SQL · NLQ engine · API proxy   +   new release treatment: bounds, noise, budget</text>
+<text x="420" y="436.9" font-size="14" font-weight="700" fill="#0b1220" text-anchor="middle">Data Access Gateway: the data's only door</text>
+<text x="420" y="459.6" font-size="12" fill="#0b1220" text-anchor="middle">stand in as the caller · authorize again · verified | composed | live · private release · accountant</text>
 <path d="M420,474 L420,520" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
-<rect x="419.3" y="489.0" width="121.4" height="19.5" rx="9.75" fill="#222222"/>
-<text x="480.0" y="504" font-size="11.5" font-weight="600" fill="#6aa8ff" text-anchor="middle">4 runs as the caller</text>
+<rect x="419.9" y="489.0" width="148.2" height="19.5" rx="9.75" fill="#222222"/>
+<text x="494.0" y="504" font-size="11.5" font-weight="600" fill="#6aa8ff" text-anchor="middle">4 stands in as the caller</text>
 <rect x="110" y="522" width="340" height="72" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
 <text x="280" y="542.0" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">Clinical data</text>
 <text x="280" y="564.2" font-size="11.5" fill="#d4d4d4" text-anchor="middle">threads · message events</text>

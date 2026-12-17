@@ -34,7 +34,8 @@
 <text x="703.3333333333333" y="254.4" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Act upon</text>
 <rect x="574.6666666666666" y="284" width="257.3333333333333" height="132" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
 <text x="703.3333333333333" y="310.9" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Permitted outcomes</text>
-<text x="703.3333333333333" y="334.0" font-size="12.5" fill="#334155" text-anchor="middle">Which capabilities it may call, and what</text>
-<text x="703.3333333333333" y="352.1" font-size="12.5" fill="#334155" text-anchor="middle">it may keep</text>
-<text x="703.3333333333333" y="403.0" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle">Controlled by: contracts and memory</text>
+<text x="703.3333333333333" y="334.0" font-size="12.5" fill="#334155" text-anchor="middle">Which capabilities it may call, under</text>
+<text x="703.3333333333333" y="352.1" font-size="12.5" fill="#334155" text-anchor="middle">which purpose</text>
+<text x="703.3333333333333" y="387.5" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle">Controlled by: contracts and labelled</text>
+<text x="703.3333333333333" y="403.0" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle">answers</text>
 </svg>

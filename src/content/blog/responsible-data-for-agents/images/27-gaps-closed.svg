@@ -1,65 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 392" width="860" height="392" role="img" aria-label="Every gap now has components that close it" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 424" width="860" height="424" role="img" aria-label="What closes each gap" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
 <defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#64748b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#2563eb"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#15803d"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#c62828"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b45309"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#0f172a"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b6c1cf"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.07"/></filter></defs>
-<rect width="860" height="392" rx="14" fill="#ffffff"/>
-<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">Every gap now has components that close it</text><text x="28" y="62" font-size="13" fill="#64748b">Table controls still check who may read which table. These parts govern what reaches the agent.</text>
-<text x="280.75" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Context</text><text x="280.75" y="116.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Broker</text>
-<text x="354.25" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Policy</text><text x="354.25" y="116.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">engine</text>
-<text x="427.75" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Knowledge</text><text x="427.75" y="116.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Catalog</text>
-<text x="501.25" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Capability</text>
-<text x="574.75" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Gateway</text><text x="574.75" y="116.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">release</text>
-<text x="648.25" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">New gold</text><text x="648.25" y="116.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">table</text>
-<text x="721.75" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Signed</text><text x="721.75" y="116.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">package</text>
-<text x="795.25" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Agent</text><text x="795.25" y="116.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">memory</text>
+<rect width="860" height="424" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">What closes each gap</text><text x="28" y="62" font-size="13" fill="#64748b">Table controls still check who may read which table. These parts govern what reaches the agent. Gap 3 is only partly closed.</text>
+<text x="276.6666666666667" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Context</text><text x="276.6666666666667" y="116.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Broker</text>
+<text x="342" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Policy</text><text x="342" y="116.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">engine</text>
+<text x="407.3333333333333" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Knowledge</text><text x="407.3333333333333" y="116.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Catalog</text>
+<text x="472.6666666666667" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Capability</text>
+<text x="538" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Data</text><text x="538" y="116.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Access</text><text x="538" y="130.8" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Gateway</text>
+<text x="603.3333333333333" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">New gold</text><text x="603.3333333333333" y="116.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">table</text>
+<text x="668.6666666666666" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Privacy</text><text x="668.6666666666666" y="116.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">accountant</text>
+<text x="733.9999999999999" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Signed</text><text x="733.9999999999999" y="116.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">package</text>
+<text x="799.3333333333333" y="102.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Labelled</text><text x="799.3333333333333" y="116.4" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">answers</text>
 <path d="M28,142 L832,142" fill="none" stroke="#b6c1cf" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="28" y="148" width="804" height="48" rx="8" fill="#f8fafc" stroke="none" stroke-width="1.25"/>
 <circle cx="46" cy="172" r="10.5" fill="#b45309" stroke="none" stroke-width="1.25"/>
 <text x="46" y="176.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
 <text x="66" y="169.0" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="start">Purpose</text>
 <text x="66" y="187.0" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">why is it asking?</text>
-<circle cx="280.75" cy="172" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
-<circle cx="354.25" cy="172" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
-<circle cx="427.75" cy="172" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
-<circle cx="501.25" cy="172" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
-<circle cx="574.75" cy="172" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
-<circle cx="648.25" cy="172" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
-<circle cx="721.75" cy="172" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
-<circle cx="795.25" cy="172" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="276.6666666666667" cy="172" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<circle cx="342" cy="172" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<circle cx="407.3333333333333" cy="172" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<circle cx="472.6666666666667" cy="172" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="538" cy="172" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="603.3333333333333" cy="172" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="668.6666666666666" cy="172" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="733.9999999999999" cy="172" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="799.3333333333333" cy="172" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
 <circle cx="46" cy="224" r="10.5" fill="#b45309" stroke="none" stroke-width="1.25"/>
 <text x="46" y="228.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
 <text x="66" y="221.0" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="start">Combination</text>
 <text x="66" y="239.0" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">what do facts add up to?</text>
-<circle cx="280.75" cy="224" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
-<circle cx="354.25" cy="224" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
-<circle cx="427.75" cy="224" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
-<circle cx="501.25" cy="224" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
-<circle cx="574.75" cy="224" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
-<circle cx="648.25" cy="224" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
-<circle cx="721.75" cy="224" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
-<circle cx="795.25" cy="224" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="276.6666666666667" cy="224" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="342" cy="224" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<circle cx="407.3333333333333" cy="224" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="472.6666666666667" cy="224" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="538" cy="224" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<circle cx="603.3333333333333" cy="224" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<circle cx="668.6666666666666" cy="224" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<circle cx="733.9999999999999" cy="224" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="799.3333333333333" cy="224" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
 <rect x="28" y="252" width="804" height="48" rx="8" fill="#f8fafc" stroke="none" stroke-width="1.25"/>
 <circle cx="46" cy="276" r="10.5" fill="#b45309" stroke="none" stroke-width="1.25"/>
 <text x="46" y="280.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
 <text x="66" y="273.0" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="start">Beyond tables</text>
 <text x="66" y="291.0" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">what is not a table?</text>
-<circle cx="280.75" cy="276" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
-<circle cx="354.25" cy="276" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
-<circle cx="427.75" cy="276" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
-<circle cx="501.25" cy="276" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
-<circle cx="574.75" cy="276" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
-<circle cx="648.25" cy="276" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
-<circle cx="721.75" cy="276" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
-<circle cx="795.25" cy="276" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<circle cx="276.6666666666667" cy="276" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="342" cy="276" r="9" fill="#b45309" stroke="none" stroke-width="1.25"/>
+<circle cx="407.3333333333333" cy="276" r="9" fill="#b45309" stroke="none" stroke-width="1.25"/>
+<circle cx="472.6666666666667" cy="276" r="9" fill="#b45309" stroke="none" stroke-width="1.25"/>
+<circle cx="538" cy="276" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="603.3333333333333" cy="276" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="668.6666666666666" cy="276" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="733.9999999999999" cy="276" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="799.3333333333333" cy="276" r="9" fill="#b45309" stroke="none" stroke-width="1.25"/>
 <circle cx="46" cy="328" r="10.5" fill="#b45309" stroke="none" stroke-width="1.25"/>
 <text x="46" y="332.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
 <text x="66" y="325.0" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="start">Mid-flight</text>
 <text x="66" y="343.0" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">is it still allowed now?</text>
-<circle cx="280.75" cy="328" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
-<circle cx="354.25" cy="328" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
-<circle cx="427.75" cy="328" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
-<circle cx="501.25" cy="328" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
-<circle cx="574.75" cy="328" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
-<circle cx="648.25" cy="328" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
-<circle cx="721.75" cy="328" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
-<circle cx="795.25" cy="328" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
-<text x="28" y="374.0" font-size="12" font-weight="600" fill="#64748b" text-anchor="start">Rule: a component that only repeats access approval and per-query enforcement is not built.</text>
+<circle cx="276.6666666666667" cy="328" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="342" cy="328" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<circle cx="407.3333333333333" cy="328" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="472.6666666666667" cy="328" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="538" cy="328" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<circle cx="603.3333333333333" cy="328" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="668.6666666666666" cy="328" r="2.5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<circle cx="733.9999999999999" cy="328" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<circle cx="799.3333333333333" cy="328" r="9" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<circle cx="36" cy="374" r="6" fill="#b45309" stroke="none" stroke-width="1.25"/>
+<text x="50" y="378.0" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">Partly closed: treating retrieved content as data, never instructions, is a commitment, not yet a tested control.</text>
+<text x="28" y="404.0" font-size="12" font-weight="600" fill="#64748b" text-anchor="start">Rule: a component that only repeats access approval and per-query enforcement is not built.</text>
 </svg>

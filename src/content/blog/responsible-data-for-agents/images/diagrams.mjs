@@ -299,7 +299,7 @@ function dQuestion() {
 	const cols = [
 		{ verb: 'Understand', ctl: 'Governed meaning', body: 'Which definitions, terms and schemas it may see', by: 'the Knowledge Catalog' },
 		{ verb: 'Reason over', ctl: 'Bounded facts', body: 'Which metrics and dimensions it may combine', by: 'capabilities' },
-		{ verb: 'Act upon', ctl: 'Permitted outcomes', body: 'Which capabilities it may call, and what it may keep', by: 'contracts and memory' },
+		{ verb: 'Act upon', ctl: 'Permitted outcomes', body: 'Which capabilities it may call, under which purpose', by: 'contracts and labelled answers' },
 	];
 	const midX = L + 416 + (CW - 416) / 2;
 	d.line({ pts: [[midX, 184], [midX, 204]], color: 'accent', sw: 1.5 });
@@ -367,7 +367,7 @@ function dGaps() {
 		['Purpose', 'Why is it asking?', 'The same agent reads the same table for care coordination in the morning and for a marketing campaign in the afternoon. The answers must differ.', 'Today: checks identity, not intent'],
 		['Combination', 'What do the facts add up to?', 'Three allowed queries (by clinic, by age band, by rare condition) together single out one patient.', 'Today: judges one query at a time'],
 		['Beyond tables', 'What is not a table?', "Agents read clinical guidelines, embeddings, tool outputs and other agents' messages.", 'Today: governs tables only'],
-		['Mid-flight', 'Is it still allowed now?', 'An agent holds state in memory while a patient withdraws consent or a policy changes.', 'Today: checks only when a query starts'],
+		['Mid-flight', 'Is it still allowed now?', 'A patient withdraws consent or a policy changes between authorizing a request and running it.', 'Today: checks only when a query starts'],
 	];
 	cards.forEach(([name, q, b, f], i) => {
 		const x = L + (i % 2) * (cw + 16), y = 166 + Math.floor(i / 2) * (ch + 16);
@@ -485,16 +485,16 @@ function dBuild() {
 // ---------------------------------------------------------------------------
 function dGold() {
 	const d = new Diagram('11-private-gold-table', W, 330,
-		'Building the gold table: count first, add noise, publish what is large enough',
-		'Six steps, in order. True counts never decide anything, and never leave.');
+		'Building the gold table: bound, count, add noise, hold back small totals at release',
+		'Six steps, in order. True counts never leave the restricted area.');
 	d.rect({ x: L, y: 84, w: 672, h: 200, fill: 'amberSoft', stroke: 'amber', dash: '6 4', opacity: 0.6 });
 	d.eyebrow({ x: L + 14, y: 106, text: 'Restricted area · entry by approval', color: 'amber' });
 	const steps = [
 		['Join', 'threads joined to their events'],
-		['Bound', 'each patient adds at most a set limit'],
+		['Bound', 'each patient: at most one thread a week, across the table'],
 		['Count', 'per cell: week, clinic, category, program'],
 		['Noise', 'added to every count'],
-		['Select', 'drop small cells, using the noisy count'],
+		['Keep', 'every noisy cell, small ones too, so totals stay unbiased'],
 	];
 	const sw = 118, sg = 12;
 	steps.forEach(([t, b], i) => {
@@ -504,8 +504,8 @@ function dGold() {
 	});
 	d.text({ x: L + 14, y: 268, text: 'Sample cell before noise · CAT-07, CL-12, callback: 1 of 2 threads led to an ER visit', size: 11.5, color: 'amber', weight: 600 });
 	d.arrow({ pts: [[L + 672 - 4, 181], [L + 698, 181]], color: 'green', sw: 1.75 });
-	d.box({ x: L + 700, y: 120, w: CW - 700, h: 122, tone: 'green', title: 'Publish', body: 'noised counts plus the noise scale, behind one door', ts: 13.5, bs: 11.5, pad: 10, badge: 6, valign: 'top', align: 'left' });
-	d.text({ x: L, y: 312, text: 'Noise is added once, at build time: a fixed grain gives repeated requests identical answers and spends the budget once.', size: 12, color: 'muted' });
+	d.box({ x: L + 700, y: 120, w: CW - 700, h: 122, tone: 'green', title: 'Publish', body: 'noised counts and noise scale; small totals held back at release', ts: 13.5, bs: 11.5, pad: 10, badge: 6, valign: 'top', align: 'left' });
+	d.text({ x: L, y: 312, text: 'Noise is added once per build: a fixed grain gives repeated requests identical answers. Each rebuild is charged to the budget.', size: 12, color: 'muted' });
 	return d;
 }
 
@@ -552,7 +552,7 @@ function dContract() {
 		d.text({ x: cols[3], y, text: s, size: 11.5, weight: 700, color: tone });
 	});
 	d.text({ x: ox + 14, y: 270, text: 'Change in ER-visit rate, callback minus standard, in points', size: 11, color: 'muted', maxW: ow - 28 });
-	d.text({ x: ox + 14, y: 316, text: '3 matched · 3 returned · 1 held back', size: 11.5, weight: 600, color: 'body' });
+	d.text({ x: ox + 14, y: 316, text: '3 matched · 2 released · 1 held back', size: 11.5, weight: 600, color: 'body' });
 	// guarantees
 	d.eyebrow({ x: L, y: 378, text: 'What the contract guarantees' });
 	d.chips({ x: L, y: 388, maxW: CW, mono: false, size: 11.5, items: [{ text: 'no table names', tone: 'accent' }, { text: 'no SQL from the agent', tone: 'accent' }, { text: 'at most 200 rows', tone: 'accent' }, { text: 'no counts, no rates', tone: 'accent' }, { text: 'held back, never zero', tone: 'amber' }, { text: 'observational, never causal', tone: 'amber' }] });
@@ -563,75 +563,103 @@ function dContract() {
 // 09 · One ask at run time (sequence with phase bands)
 // ---------------------------------------------------------------------------
 function dRuntime() {
-	const d = new Diagram('14-runtime-path', W, 830,
+	const d = new Diagram('14-runtime-path', W, 984,
 		'One ask at run time, governed at every step',
-		'Priya asks a quality insights agent whether nurse callbacks are reducing ER visits, and where');
-	const P = [['Agent', 95, 'card'], ['Context Broker', 235, 'accent'], ['Knowledge Catalog', 375, 'accent'], ['Policy engine', 515, 'card'], ['Data Access Gateway', 655, 'accent'], ['Data plane', 785, 'card']];
+		'The agent decides what to call. Every call passes through the Context Broker, which checks it and keeps nothing.');
+	const P = [['Agent', 85, 'card'], ['Context Broker', 200, 'accent'], ['Knowledge Catalog', 315, 'accent'], ['Quality System', 430, 'accent'], ['Policy engine', 545, 'card'], ['Data Access Gateway', 660, 'strong'], ['Data plane', 775, 'card']];
 	const X = Object.fromEntries(P.map(([n, x]) => [n, x]));
 	const y0 = 196, step = 40;
-	const bands = [['Scope and package', 0, 5, 'accentBand'], ['Call', 6, 7, 'surface'], ['Decide and release', 8, 12, 'greenSoft']];
-	const yOf = (i) => y0 + i * step + (i >= 6 ? 26 : 0) + (i >= 8 ? 26 : 0);
+	const bands = [['Agent searches the catalog', 0, 4, 'accentBand'], ["Agent's choice: check quality", 5, 6, 'surface'], ['Agent calls the capability', 7, 10, 'accentBand'], ['Decide and release', 11, 16, 'greenSoft']];
+	const yOf = (i) => y0 + i * step + (i >= 5 ? 26 : 0) + (i >= 7 ? 26 : 0) + (i >= 11 ? 26 : 0);
 	for (const [name, a, b, fill] of bands) {
 		const top = yOf(a) - 44, bottom = yOf(b) + 14;
 		d.rect({ x: L - 8, y: top, w: CW + 16, h: bottom - top, fill, stroke: 'none', rx: 8, opacity: fill === 'greenSoft' ? 0.55 : 1 });
 	}
 	for (const [n, x, tone] of P) {
-		d.line({ pts: [[x, 130], [x, 782]], color: 'borderStrong', dash: '3 4', sw: 1 });
-		d.box({ x: x - 63, y: 84, w: 126, h: 46, tone, title: n, ts: 12.5, pad: 6 });
+		d.line({ pts: [[x, 130], [x, 930]], color: 'borderStrong', dash: '3 4', sw: 1 });
+		d.box({ x: x - 54, y: 84, w: 108, h: 46, tone, title: n, ts: 11.5, pad: 5 });
 	}
 	for (const [name, a] of bands) d.label({ x: R, y: yOf(a) - 26, text: name.toUpperCase(), size: 10, weight: 700, color: 'muted', anchor: 'end', bg: 'card' });
+	// [from, to, text, isReturn, passesThroughBroker]
 	const msgs = [
-		['Agent', 'Context Broker', 'ask: prompt + acting for Priya + purpose', 0],
-		['Context Broker', 'Policy engine', 'which catalog items fit agent, user, purpose?', 0],
-		['Policy engine', 'Context Broker', 'in-scope items only', 1],
-		['Context Broker', 'Knowledge Catalog', 'resolve names → search meaning → follow links', 0],
-		['Knowledge Catalog', 'Context Broker', 'card ids: medication side effects, ER-visit change', 1],
-		['Context Broker', 'Agent', 'signed context package: ids, purpose, expiry', 1],
-		['Agent', 'Context Broker', 'call care.callback_er_change(CAT-07, by clinic)', 0],
-		['Context Broker', 'Data Access Gateway', 'six checks pass → call + package', 0],
-		['Data Access Gateway', 'Policy engine', 'decide again: grant (outer), current policy (inner)', 0],
+		['Agent', 'Context Broker', 'search catalog: prompt + token (for Priya) + purpose', 0],
+		['Context Broker', 'Policy engine', 'may this agent make this call?', 0],
+		['Policy engine', 'Context Broker', 'allow + signed package: subgraph, policy version, expiry', 1],
+		['Context Broker', 'Knowledge Catalog', 'pass through, decision attached', 0],
+		['Knowledge Catalog', 'Agent', 'card ids + package, passed back', 1, 1],
+		['Agent', 'Quality System', 'is the gold table fit today?', 0, 1],
+		['Quality System', 'Agent', 'fresh, checks passing', 1, 1],
+		['Agent', 'Context Broker', 'call care.callback_er_change(CAT-07, by clinic) + package', 0],
+		['Context Broker', 'Policy engine', 'authorize this call now: scope, values, quota', 0],
+		['Policy engine', 'Context Broker', 'allow', 1],
+		['Context Broker', 'Data Access Gateway', 'pass through, decision attached', 0],
+		['Data Access Gateway', 'Policy engine', 'decide again, as Priya via the agent: grant + policy', 0],
 		['Policy engine', 'Data Access Gateway', 'allow, with obligations', 1],
-		['Data Access Gateway', 'Data plane', 'one registered query, run as Priya', 0],
+		['Data Access Gateway', 'Data plane', 'stand in as Priya via the agent: one registered query', 0],
 		['Data plane', 'Data Access Gateway', 'noised cells', 1],
-		['Data Access Gateway', 'Agent', 'change ± margin by clinic, small groups held back, receipt', 1],
+		['Data Access Gateway', 'Data Access Gateway', 'release check: policy version, τ, accountant, receipt', 2],
+		['Data Access Gateway', 'Agent', 'change ± margin, held back, receipt; broker keeps nothing', 1, 1],
 	];
-	msgs.forEach(([a, b, text, ret], i) => {
+	msgs.forEach(([a, b, text, ret, via], i) => {
 		const y = yOf(i);
+		if (ret === 2) {
+			const full = `${i + 1}  ${text}`;
+			const tw = measure(full, 11.5, 600) + 16;
+			d.rect({ x: X[a] - tw + 30, y: y - 20, w: tw, h: 24, rx: 12, fill: 'greenSoft', stroke: 'green', sw: 1 });
+			d.text({ x: X[a] + 30 - tw / 2, y: y - 4, text: full, size: 11.5, weight: 600, color: 'text', anchor: 'middle' });
+			return;
+		}
 		const x1 = X[a], x2 = X[b], dir = x2 > x1 ? 1 : -1;
 		d.arrow({ pts: [[x1 + dir * 4, y], [x2 - dir * 4, y]], color: ret ? 'muted' : 'accent', dash: ret ? '5 4' : undefined });
 		const full = `${i + 1}  ${text}`;
 		const tw = measure(full, 11.5, 600) + 12;
-		const lx = Math.min(Math.max((x1 + x2) / 2, L + tw / 2), R - tw / 2);
+		const lx = Math.min(Math.max((x1 + x2) / 2 + (via ? 40 : 0), L + tw / 2), R - tw / 2);
 		d.label({ x: lx, y: y - 7, text: full, size: 11.5, color: ret ? 'muted' : 'text', bg: 'bg' });
+		if (via) d.circle({ cx: X['Context Broker'], cy: y, r: 5, fill: 'accent', stroke: 'bg', sw: 2 });
 	});
-	d.text({ x: W / 2, y: 812, text: 'The agent never holds a row, a message, a vector, a SQL string or a patient.', size: 12.5, weight: 700, color: 'green', anchor: 'middle' });
+	d.circle({ cx: L + 8, cy: 946, r: 5, fill: 'accent' });
+	d.text({ x: L + 20, y: 950, text: 'checked by the broker (token, policy) and passed through; shown once in full at steps 1–4 and 8–11', size: 11.5, color: 'muted' });
+	d.text({ x: W / 2, y: 974, text: 'The agent never holds a row, a message, a vector, a SQL string or a patient.', size: 12.5, weight: 700, color: 'green', anchor: 'middle' });
 	return d;
 }
 
 // ---------------------------------------------------------------------------
-// 10 · What the agent keeps
+// 10 · Every answer leaves labelled (memory belongs to the agent layer)
 // ---------------------------------------------------------------------------
 function dMemory() {
-	const d = new Diagram('16-agent-memory', W, 476,
-		'What the agent keeps: references, not data',
-		'Memory follows access. Every recall asks again.');
-	d.box({ x: L, y: 84, w: CW, h: 60, tone: 'accent', title: 'An answer arrives signed and labeled', body: 'class: confidential · purpose: care-program quality review · differentially private only · observational · expires', ts: 14, bs: 12 });
-	const bw = (CW - 32) / 3;
-	const r1 = [['Label', 'Anything derived inherits the strictest class, the narrowest purpose, the earliest expiry and every source.'], ['Save a reference', 'A claim plus a handle (res://gw/<result-id>). A note, never rows.'], ['Keep on a clock', 'Working, short-term and long-term tiers, each ending on a date set by policy.']];
-	const r2 = [['Recall asks again', 'A fresh policy check on every recall returns a fresh label, or "forgotten".'], ['Sharing only narrows', 'Handles pass through a release guard. Each hop can only narrow scope.'], ['Forget', 'Access revoked or consent withdrawn: memory follows within minutes.']];
-	d.eyebrow({ x: L, y: 172, text: 'Saving it' });
-	r1.forEach(([t, b], i) => {
-		const x = L + i * (bw + 16);
-		d.box({ x, y: 182, w: bw, h: 104, title: t, body: b, align: 'left', valign: 'top', bs: 12, badge: i + 1 });
-		if (i < 2) d.arrow({ pts: [[x + bw + 2, 234], [x + bw + 14, 234]], color: 'muted' });
+	const d = new Diagram('16-labelled-answer', W, 486,
+		'Every answer leaves labelled',
+		'This design ends at the label. What the agent keeps, shares or does with an answer is the agent layer\'s job.');
+	const lw = 452, rx = L + lw + 48, rw = R - rx;
+	d.box({ x: L, y: 84, w: lw, h: 56, tone: 'accent', title: "Priya's answer", body: 'CL-12: −2.1 ± 0.8 · CL-31: −0.4 ± 1.1 · CL-47: held back', ts: 13.5, bs: 12 });
+	d.rect({ x: L, y: 154, w: lw, h: 260, fill: 'surface', stroke: 'border', rx: 12 });
+	d.eyebrow({ x: L + 16, y: 178, text: 'The labels it carries', color: 'accent' });
+	const rows = [
+		['Purpose', 'care_program_quality_review'],
+		['Classification', 'confidential · single-clinic flag: CL-12'],
+		['Expiry', 'end of period, then ask again'],
+		['Lineage', 'receipt rcpt-…00917, policy pol-…03.2'],
+		['Quality', 'gold table 2026-W48 · checks passing'],
+	];
+	rows.forEach(([k, v], i) => {
+		const y = 204 + i * 44;
+		if (i) d.line({ pts: [[L + 16, y - 12], [L + lw - 16, y - 12]], color: 'border', sw: 1 });
+		d.text({ x: L + 16, y: y + 4, text: k, size: 12.5, weight: 700, color: 'text' });
+		d.text({ x: L + 126, y: y + 4, text: v, size: 11.5, color: 'body', mono: true });
 	});
-	d.eyebrow({ x: L, y: 318, text: 'Using it, and ending it' });
-	r2.forEach(([t, b], i) => {
-		const x = L + i * (bw + 16);
-		d.box({ x, y: 328, w: bw, h: 100, title: t, body: b, align: 'left', valign: 'top', bs: 12, badge: i + 4, tone: i === 2 ? 'amber' : 'card' });
-		if (i < 2) d.arrow({ pts: [[x + bw + 2, 378], [x + bw + 14, 378]], color: 'muted' });
+	// boundary
+	const bx = L + lw + 24;
+	d.line({ pts: [[bx, 84], [bx, 414]], color: 'borderStrong', dash: '4 4', sw: 1.25 });
+	d.arrow({ pts: [[L + lw + 2, 268], [rx - 2, 268]], color: 'accent', sw: 1.75 });
+	// agent layer
+	d.rect({ x: rx, y: 84, w: rw, h: 330, fill: 'amberSoft', stroke: 'amber', dash: '5 4', rx: 12, opacity: 0.6 });
+	d.text({ x: rx + 16, y: 108, text: 'Agent layer', size: 14, weight: 700, color: 'text' });
+	d.eyebrow({ x: rx + 16, y: 126, text: 'Out of scope here', color: 'amber' });
+	[['Retain', 'memory, on the label\'s expiry'], ['Share', 'only where purpose and class allow'], ['Act', 'decided separately from the read']].forEach(([t, b], i) => {
+		d.box({ x: rx + 14, y: 142 + i * 78, w: rw - 28, h: 66, tone: 'card', title: t, body: b, ts: 13, bs: 11.5, pad: 8 });
 	});
-	d.text({ x: W / 2, y: 458, text: 'Never kept: rows, patient values, raw text.', size: 13, weight: 700, color: 'red', anchor: 'middle' });
+	d.text({ x: W / 2, y: 446, text: 'Anything derived inherits the strictest label.', size: 13, weight: 700, color: 'accent', anchor: 'middle' });
+	d.text({ x: W / 2, y: 468, text: 'Revoking a source cannot retract a derivative that already left, but its receipt can find it.', size: 12, color: 'muted', anchor: 'middle' });
 	return d;
 }
 
@@ -641,7 +669,7 @@ function dMemory() {
 function dRouter() {
 	const d = new Diagram('17-router', W, 604,
 		'One router, three paths, one door',
-		'Kind first, then the strongest fit. Every path ends at the same Gateway.');
+		'The router runs in the agent harness, in code. Every call passes through the Context Broker to the same Data Access Gateway.');
 	const intake = [['Prompt', 140], ['Policy scope', 160], ['Intent frame: the model fills a form, never picks a tool', 300], ['Resolve words to graph ids', 0]];
 	let x = L;
 	const gap = 14;
@@ -677,7 +705,7 @@ function dRouter() {
 	d.box({ x: 420 - pw / 2, y: 374, w: pw, h: 92, title: 'B · NLQ, composed', body: 'a plan from graph ids, compiled by the engine', foot: 'tier: Composed', footColor: 'amber', ts: 13.5, bs: 11.5 });
 	d.box({ x: R - pw, y: 374, w: pw, h: 92, title: 'C · Read API', body: 'contract fields only', foot: 'tier: Live', footColor: 'accent', ts: 13.5, bs: 11.5 });
 	for (const cx of [180, 420, R - pw / 2]) d.arrow({ pts: [[cx, 466], [cx, 498]], color: 'accent' });
-	d.box({ x: 180 - pw / 2, y: 500, w: R - (180 - pw / 2), h: 56, tone: 'strong', title: 'Data Access Gateway: the same door for every path', body: 're-authorize · run as the caller · private release only · audit · labeled answer', ts: 14, bs: 12 });
+	d.box({ x: 180 - pw / 2, y: 500, w: R - (180 - pw / 2), h: 56, tone: 'strong', title: 'Data Access Gateway: the same door for every path', body: 'reached through the Context Broker · stand in as the caller · authorize again · private release · receipt', ts: 14, bs: 12 });
 	d.text({ x: W / 2, y: 586, text: "Other kinds: questions about the data go to knowledge tools; 'do something' goes to a governed action gateway, later.", size: 11.5, color: 'muted', anchor: 'middle' });
 	return d;
 }
@@ -697,29 +725,29 @@ function dSystem() {
 	band(176, 212, 'Runtime enforcement plane');
 	band(400, 88, 'The boundary');
 	band(500, 112, 'Data plane');
-	d.box({ x: 110, y: 96, w: 360, h: 56, tone: 'card', title: 'AI agent', body: 'acts for a delegated user; calls named capabilities', bs: 12 });
-	d.box({ x: 500, y: 96, w: 230, h: 56, tone: 'accent', title: 'Agent memory', body: 'references, clocks, recall asks again', bs: 11.5 });
+	d.box({ x: 110, y: 96, w: 360, h: 56, tone: 'card', title: 'AI agent', body: 'acts for a delegated user; decides what to call', bs: 12 });
+	d.box({ x: 500, y: 96, w: 230, h: 56, tone: 'neutral', dash: '5 4', title: 'Agent layer', body: 'memory, sharing, actions: out of scope', bs: 11.5 });
 	d.line({ pts: [[470, 124], [500, 124]], color: 'accent', sw: 1.5 });
 	d.arrow({ pts: [[290, 152], [290, 206]], color: 'accent' });
-	d.label({ x: 330, y: 182, text: '1 asks', color: 'accent', bg: 'surface' });
+	d.label({ x: 330, y: 182, text: '1 every call', color: 'accent', bg: 'surface' });
 	// Context Broker, and the Quality System it consults for trust signals
-	d.box({ x: 110, y: 208, w: 360, h: 56, tone: 'accent', title: 'Context Broker', body: 'intent frame · router · signed context package', bs: 12 });
-	d.box({ x: 548, y: 208, w: 230, h: 56, tone: 'accent', title: 'Quality System', body: 'Trust signals', bs: 12 });
-	d.arrow({ pts: [[471, 236], [546, 236]], color: 'accent' });
+	d.box({ x: 110, y: 208, w: 620, h: 56, tone: 'accent', title: 'Context Broker: the agent\'s stateless front door', body: 'like APIM or Apigee · authenticate · authorize · pass through · chooses and keeps nothing', bs: 12 });
 	// consults
-	d.arrow({ pts: [[160, 264], [160, 306]], color: 'muted' });
-	d.arrow({ pts: [[430, 264], [430, 306]], color: 'muted' });
-	d.label({ x: 214, y: 290, text: '2 consults', color: 'muted', bg: 'surface' });
-	d.box({ x: L + 4, y: 308, w: 266, h: 64, tone: 'accent', title: 'Knowledge Catalog', body: 'knowledge graph + card index: meaning, never data', bs: 11.5 });
-	d.box({ x: 316, y: 308, w: 250, h: 64, tone: 'card', title: 'Policy engine', body: 'allow · deny · allow with obligations', bs: 11.5 });
-	d.box({ x: 606, y: 308, w: R - 4 - 606, h: 64, tone: 'card', title: 'Access approval', body: 'Standing grants', bs: 11.5 });
-	d.arrow({ pts: [[605, 340], [568, 340]], color: 'muted' });
+	for (const x of [114, 300, 540]) d.arrow({ pts: [[x, 264], [x, 310]], color: 'muted' });
+	d.label({ x: 207, y: 292, text: '2 authorize, pass through', color: 'muted', bg: 'surface' });
+	d.box({ x: L, y: 312, w: 172, h: 64, tone: 'accent', title: 'Knowledge Catalog', body: 'graph + cards: meaning, never data', bs: 11 });
+	d.box({ x: 214, y: 312, w: 172, h: 64, tone: 'accent', title: 'Quality System', body: 'trust signals', bs: 11 });
+	d.box({ x: 454, y: 312, w: 172, h: 64, tone: 'card', title: 'Policy engine', body: 'one decision point for both gateways', bs: 11 });
+	d.box({ x: 646, y: 312, w: R - 646, h: 64, tone: 'card', title: 'Access approval', body: 'standing grants', bs: 11 });
+	d.arrow({ pts: [[645, 344], [628, 344]], color: 'muted' });
 	// governed call to the gateway
-	d.arrow({ pts: [[307, 264], [307, 414]], color: 'accent' });
-	d.label({ x: 307, y: 392, text: '3 governed call', color: 'accent', bg: 'surface' });
-	d.box({ x: 110, y: 416, w: 620, h: 58, tone: 'strong', title: 'Data Access Gateway', body: 'named SQL · NLQ engine · API proxy   +   new release treatment: bounds, noise, budget', ts: 14, bs: 12 });
+	d.arrow({ pts: [[420, 264], [420, 414]], color: 'accent' });
+	d.label({ x: 420, y: 400, text: '3 call, passed through', color: 'accent', bg: 'surface' });
+	d.arrow({ pts: [[600, 416], [600, 378]], color: 'muted' });
+	d.label({ x: 676, y: 400, text: 'decides again', color: 'muted', bg: 'surface' });
+	d.box({ x: 110, y: 416, w: 620, h: 58, tone: 'strong', title: 'Data Access Gateway: the data\'s only door', body: 'stand in as the caller · authorize again · verified | composed | live · private release · accountant', ts: 14, bs: 12 });
 	d.arrow({ pts: [[420, 474], [420, 520]], color: 'accent' });
-	d.label({ x: 480, y: 504, text: '4 runs as the caller', color: 'accent', bg: 'surface' });
+	d.label({ x: 494, y: 504, text: '4 stands in as the caller', color: 'accent', bg: 'surface' });
 	d.box({ x: 110, y: 522, w: 340, h: 72, tone: 'card', title: 'Clinical data', body: 'threads · message events\nweekly aggregates · new gold table', bs: 11.5 });
 	d.box({ x: 480, y: 522, w: 250, h: 72, tone: 'accent', title: 'Category pipeline', body: 'redact · embed · classify', bs: 11.5 });
 	d.rect({ x: L, y: 628, w: 14, h: 14, rx: 3, fill: 'accentSoft', stroke: 'accent' });
@@ -733,20 +761,20 @@ function dSystem() {
 // 13 · Every gap has components that close it
 // ---------------------------------------------------------------------------
 function dClosed() {
-	const comps = ['Context Broker', 'Policy engine', 'Knowledge Catalog', 'Capability', 'Gateway release', 'New gold table', 'Signed package', 'Agent memory'];
+	const comps = ['Context Broker', 'Policy engine', 'Knowledge Catalog', 'Capability', 'Data Access Gateway', 'New gold table', 'Privacy accountant', 'Signed package', 'Labelled answers'];
 	const gaps = [
 		['Purpose', 'why is it asking?', [0, 1, 2]],
-		['Combination', 'what do facts add up to?', [0, 1, 4, 5]],
-		['Beyond tables', 'what is not a table?', [1, 2, 3, 7]],
-		['Mid-flight', 'is it still allowed now?', [1, 6, 7]],
+		['Combination', 'what do facts add up to?', [1, 4, 5, 6]],
+		['Beyond tables', 'what is not a table?', [1, 2, 3, 8], true],
+		['Mid-flight', 'is it still allowed now?', [1, 4, 7, 8]],
 	];
-	const d = new Diagram('19-gaps-closed', W, 392,
-		'Every gap now has components that close it',
-		'Table controls still check who may read which table. These parts govern what reaches the agent.');
+	const d = new Diagram('19-gaps-closed', W, 424,
+		'What closes each gap',
+		'Table controls still check who may read which table. These parts govern what reaches the agent. Gap 3 is only partly closed.');
 	const x0 = 244, cw = (R - x0) / comps.length, y0 = 150, rh = 52;
 	comps.forEach((c, i) => d.text({ x: x0 + i * cw + cw / 2, y: 102, text: c, size: 11.5, weight: 700, color: 'text', anchor: 'middle', maxW: cw - 6, lh: 1.25 }));
 	d.line({ pts: [[L, y0 - 8], [R, y0 - 8]], color: 'borderStrong' });
-	gaps.forEach(([g, q, hits], r) => {
+	gaps.forEach(([g, q, hits, partial], r) => {
 		const y = y0 + r * rh;
 		if (r % 2 === 0) d.rect({ x: L, y: y - 2, w: CW, h: rh - 4, rx: 8, fill: 'surface', stroke: 'none' });
 		d.badge({ cx: L + 18, cy: y + rh / 2 - 4, n: r + 1, tone: 'amber' });
@@ -754,11 +782,13 @@ function dClosed() {
 		d.text({ x: L + 38, y: y + 37, text: q, size: 11.5, color: 'muted' });
 		comps.forEach((_, i) => {
 			const cx = x0 + i * cw + cw / 2, cy = y + rh / 2 - 4;
-			if (hits.includes(i)) d.circle({ cx, cy, r: 9, fill: 'accent' });
+			if (hits.includes(i)) d.circle({ cx, cy, r: 9, fill: partial ? 'amber' : 'accent' });
 			else d.circle({ cx, cy, r: 2.5, fill: 'borderStrong' });
 		});
 	});
-	d.text({ x: L, y: 374, text: 'Rule: a component that only repeats access approval and per-query enforcement is not built.', size: 12, weight: 600, color: 'muted' });
+	d.circle({ cx: L + 8, cy: 374, r: 6, fill: 'amber' });
+	d.text({ x: L + 22, y: 378, text: 'Partly closed: treating retrieved content as data, never instructions, is a commitment, not yet a tested control.', size: 11.5, color: 'muted' });
+	d.text({ x: L, y: 404, text: 'Rule: a component that only repeats access approval and per-query enforcement is not built.', size: 12, weight: 600, color: 'muted' });
 	return d;
 }
 
@@ -791,7 +821,7 @@ function dCombination() {
 	const defs = [
 		['Fixed grain', '"condition" is not a dimension of the gold table, so query 3 cannot be asked at all'],
 		['Minimum crowd', 'a group of 1 is below the crowd threshold: held back, never released'],
-		['Per-user ledger', 'the Gateway sees the narrowing sequence across calls and refuses the next step'],
+		['Privacy accountant', 'each patient\'s total ε is capped across every release and caller; re-asking the noisy table reveals nothing more'],
 	];
 	defs.forEach(([t, b], i) => d.box({ x: L + i * (cw + 16), y: 338, w: cw, h: 92, tone: 'card', title: t, body: b, align: 'left', valign: 'top', ts: 13.5, bs: 11.5, badge: i + 1 }));
 	return d;
@@ -1002,7 +1032,7 @@ function dTwoSpaces() {
 	panel(L, 'amber', 'Data plane · restricted area', 'Vectors of patient text', [
 		['What is embedded', 'Redacted portal messages'],
 		['Who wrote the text', 'Patients'],
-		['Used for', 'Themes (brick 3) and classification (brick 5)'],
+		['Used for', 'Finding themes and classifying messages'],
 		['Who can query it', 'The category pipeline, inside the restricted area'],
 		['What comes out', 'One category id per message, such as CAT-07'],
 	], 'never leaves the data plane', 'amber');
@@ -1010,7 +1040,7 @@ function dTwoSpaces() {
 		['What is embedded', 'Short descriptions of terms, metrics and capabilities'],
 		['Who wrote the text', 'Data owners and clinical stewards'],
 		['Used for', 'Finding the right term and capability for a prompt'],
-		['Who can query it', 'The Context Broker, only after policy scope'],
+		['Who can query it', 'The agent via the broker, only in its subgraph'],
 		['What comes out', 'Card ids. Never scores, never data'],
 	], 'contains no patient data', 'accent');
 	const mx = (gx + rx) / 2;
@@ -1092,7 +1122,7 @@ function dNoise() {
 	const by = 318;
 	const bh = 100;
 	const bw = (CW - 16) / 2;
-	d.box({ x: L, y: by, w: bw, h: bh, tone: 'card', title: 'Why noise protects a patient', body: "Adding or removing any one patient moves a published number by less than the noise does, so no output can reveal whether that patient is in the data.", align: 'left', valign: 'top', ts: 13.5, bs: 11.5 });
+	d.box({ x: L, y: by, w: bw, h: bh, tone: 'card', title: 'Why noise protects a patient', body: "Adding or removing any one patient moves a published number by less than the noise does, so no output can shift the odds about that patient by more than a small, fixed factor.", align: 'left', valign: 'top', ts: 13.5, bs: 11.5 });
 	d.box({ x: L + bw + 16, y: by, w: bw, h: bh, tone: 'card', title: 'Where the margin comes from', body: 'The margin combines sampling error with the published noise scale: −2.1 ± 0.8 at CL-12. At this size, sampling error dominates; noise matters most for small cells.', align: 'left', valign: 'top', ts: 13.5, bs: 11.5 });
 	return d;
 }
@@ -1107,7 +1137,7 @@ function dKinds() {
 	const cw = (CW - 32) / 3;
 	const kinds = [
 		['A', 'Named query', 'Numbers someone has already defined', 'care.callback_er_change', [['Registered', 'One SQL statement, verified by the data owner'], ['Who defines it', 'The owner, at build time'], ['The agent supplies', 'Values only'], ['Reads', 'Non-personal gold tables']], 'Verified', 'green'],
-		['B', 'Composed query (NLQ)', 'Numbers nobody has packaged yet, built from certified parts', 'ER-visit change by clinic and category', [['Registered', 'Certified metrics, dimensions and joins in the graph'], ['Who defines it', 'The NLQ engine compiles a plan the model drafts from graph ids'], ['The agent supplies', 'A plan of graph ids, never SQL'], ['Reads', 'Non-personal gold tables only']], 'Composed', 'amber'],
+		['B', 'Composed query (NLQ)', 'Numbers nobody has packaged yet, built from certified parts', 'ER-visit change by clinic and category', [['Registered', 'Certified metrics, dimensions and joins in the graph'], ['Who defines it', 'The NLQ engine compiles a plan the model drafts from graph ids'], ['The agent supplies', 'A plan of graph ids, never SQL'], ['Reads', 'Gold tables or the managed DP query service']], 'Composed', 'amber'],
 		['C', 'Read API', 'One fact, live, from an operational system', 'datasets.load_status', [['Registered', 'An API contract: inputs and the fields it returns'], ['Who defines it', 'The system owner'], ['The agent supplies', 'Inputs only'], ['Reads', 'Operational metadata, no patient records']], 'Live', 'accent'],
 	];
 	kinds.forEach(([k, name, tag, ex, rows, tier, tone], i) => {
@@ -1228,7 +1258,7 @@ function dMatch() {
 	d.text({ x: L + 30, y: 479, text: 'The graph and the contract decide', size: 13, weight: 700, color: 'text' });
 	d.text({ x: L + 30, y: 499, text: 'A close score is not enough. The winner must measure the metric the prompt asked for (ER-visit change), allow the', size: 12, color: 'body' });
 	d.text({ x: L + 30, y: 517, text: 'requested break-down (clinic), and fit every slot of its contract. Here only care.callback_er_change does.', size: 12, color: 'body' });
-	d.text({ x: L, y: 546, text: 'Scores are illustrative. The agent never sees them: it receives card ids in a signed package.', size: 11.5, color: 'muted' });
+	d.text({ x: L, y: 546, text: 'Scores are illustrative. The agent never sees them: it receives card ids, alongside the signed package.', size: 11.5, color: 'muted' });
 	return d;
 }
 
@@ -1345,27 +1375,27 @@ function dMath() {
 		eq(x + 30, y + 88, 'Pr[ M(D) ∈ S ]  ≤  e^{ε} · Pr[ M(D′) ∈ S ]');
 		d.text({ x: x + 30, y: y + 120, text: 'D and D′ are any two datasets that differ by one patient', size: 11.5, color: 'muted' });
 		d.text({ x: x + 16, y: y + 168, text: 'Whatever the release M publishes, it is almost equally likely with or without any one patient.', size: 12, color: 'body', maxW: cw - 32 });
-		d.text({ x: x + 16, y: y + 214, text: 'With ε = 0.5 per weekly release, exp(0.5) ≈ 1.65. Across weeks ε adds up, so the privacy team budgets it per patient.', size: 12, weight: 600, color: 'accent', maxW: cw - 32 });
+		d.text({ x: x + 16, y: y + 214, text: 'ε = 1 per weekly release: e¹ ≈ 2.7. It adds up across weeks, so the budget is set per patient.', size: 12, weight: 600, color: 'accent', maxW: cw - 32 });
 	});
 	panel(1, 'Bound, then add noise: the Laplace mechanism', (x, y) => {
-		eq(x + 30, y + 82, 'Δ = 1    (at most one thread per patient per weekly cell)', 13.5);
+		eq(x + 30, y + 82, 'Δ = 2    (one thread per patient per week, in two counts)', 13.5);
 		eq(x + 30, y + 112, 'c̃  =  c  +  Lap(b),     b = Δ / ε = 2');
 		d.text({ x: x + 30, y: y + 134, text: 'c is the true count; c̃ is the only count that is ever published', size: 11.5, color: 'muted' });
 		d.text({ x: x + 16, y: y + 168, text: 'Bounding contributions first is what makes Δ known. The noise is scaled to hide one patient, not a crowd.', size: 12, color: 'body', maxW: cw - 32 });
-		d.text({ x: x + 16, y: y + 214, text: 'Typical noise per weekly cell: ± 2.8 (standard deviation √2·b). A weekly count of 92 becomes 93.7.', size: 12, weight: 600, color: 'accent', maxW: cw - 32 });
+		d.text({ x: x + 16, y: y + 214, text: 'Typical noise per weekly cell: ± 2.8 (standard deviation √2·b). A weekly count of 77 might publish as 78.7.', size: 12, weight: 600, color: 'accent', maxW: cw - 32 });
 	});
-	panel(2, 'The cohort rule: a minimum crowd', (x, y) => {
-		eq(x + 30, y + 88, 'release a cell only if   c̃  ≥  τ ,      τ = 20');
-		d.text({ x: x + 30, y: y + 120, text: 'the decision uses the noisy count c̃, never the true count c', size: 11.5, color: 'muted' });
-		d.text({ x: x + 16, y: y + 168, text: 'Deciding on c̃ keeps even "this group is small" private. Below τ: held back, never rounded to zero.', size: 12, color: 'body', maxW: cw - 32 });
-		d.text({ x: x + 16, y: y + 214, text: 'CL-47: c = 9, c̃ = 12.4 < 20  →  held back.', size: 12, weight: 600, color: 'amber', maxW: cw - 32 });
+	panel(2, 'The cohort rule: a minimum crowd, at release', (x, y) => {
+		eq(x + 30, y + 88, 'release an aggregate only if   ñ  ≥  τ ,    τ = 20');
+		d.text({ x: x + 30, y: y + 120, text: 'ñ is the sum of noisy weekly cells, never the true count', size: 11.5, color: 'muted' });
+		d.text({ x: x + 16, y: y + 168, text: 'The table keeps every noisy cell; the Gateway applies τ at release, at no extra budget.', size: 12, color: 'body', maxW: cw - 32 });
+		d.text({ x: x + 16, y: y + 214, text: 'CL-47: 9 threads, noisy total 12.4 < 20  →  held back.', size: 12, weight: 600, color: 'amber', maxW: cw - 32 });
 	});
 	panel(3, 'The margin Priya sees', (x, y) => {
-		eq(x + 30, y + 80, 'r̂ = ẽ / ñ ,      Δ̂ = r̂_{callback} − r̂_{standard}', 15);
-		eq(x + 30, y + 114, 'margin = ± 1.96 · √( Σ [ r(1−r)/n  +  k·2b^{2}/n^{2} ] )', 14.5);
+		eq(x + 30, y + 80, 'r̂ = ẽ / ñ ,      d̂ = r̂_{callback} − r̂_{standard}', 15);
+		eq(x + 30, y + 114, 'margin ≈ ± 1.96 · √( Σ [ r(1−r)/n  +  k·2b^{2}/n^{2} ] )', 14.5);
 		d.text({ x: x + 30, y: y + 134, text: 'sampling error + noise from k summed weekly cells', size: 11.5, color: 'muted' });
 		d.text({ x: x + 16, y: y + 168, text: 'CL-12, last quarter: rates 8.0% vs 10.1%, n = 15,000 and 10,000, k = 13 weeks.', size: 12, color: 'body', maxW: cw - 32 });
-		d.text({ x: x + 16, y: y + 214, text: 'Δ̂ = −2.1 points, margin ± 0.77 (sampling ± 0.73, noise adds the rest).', size: 12, weight: 600, color: 'green', maxW: cw - 32 });
+		d.text({ x: x + 16, y: y + 214, text: 'd̂ = −2.1 points, margin ± 0.77 (sampling ± 0.73, noise adds the rest).', size: 12, weight: 600, color: 'green', maxW: cw - 32 });
 	});
 	d.box({ x: L, y: 84 + 2 * (ch + 16), w: CW, h: 56, tone: 'accent', title: 'Post-processing is free', body: 'Rates, changes, margins and repeated requests computed from the noisy table spend no additional privacy budget.', ts: 13.5, bs: 12, shadow: false });
 	return d;
@@ -1386,7 +1416,7 @@ function dHero() {
 		['Meaning', 'A catalog people browse', 'Cards and a knowledge graph, scoped before search'],
 		['Control', 'Once, when a query starts', 'Policy enforced on every call, by purpose, run as the caller'],
 		['Release', 'Rows', 'Meaning and differentially private answers only'],
-		['Memory', 'Whatever a person remembers', 'References on a clock, re-checked on recall'],
+		['After release', 'Whatever a person remembers', 'Labelled with purpose and lineage for the agent layer'],
 	];
 	const hy = 104, py = 134, rh = 54, pad = 6, ph = rows.length * rh + pad * 2;
 	// headers
@@ -1433,7 +1463,182 @@ function dHero() {
 }
 
 // ---------------------------------------------------------------------------
-const diagrams = [dQuestion, dCollapse, dGaps, dCombination, dBoundary, dTrace, dTables, dTwoSpaces, dEmbedding, dSpace, dBuild, dThemes, dClassifier, dGold, dNoise, dMath, dKinds, dContract, dAnswer, dCard, dRuntime, dScope, dMatch, dMemory, dRouter, dSystem, dClosed];
+// 28 · The authorized subgraph: identity + purpose + policy
+// ---------------------------------------------------------------------------
+function dSubgraph() {
+	const d = new Diagram('28-authorized-subgraph', W, 540,
+		'Each agent sees a subgraph of the catalog, not a list of approved questions',
+		'Owners approve reusable parts and permitted compositions. Policy carves out what this agent may discover and call.');
+	// formula row
+	const fy = 84, fh = 46, bw = 150;
+	const parts = [['Agent identity', 'quality insights agent v3'], ['Purpose', 'care_program_quality_review'], ['Policy', 'grants, consent, rules now']];
+	parts.forEach(([t, b], i) => {
+		const x = L + i * (bw + 26);
+		d.box({ x, y: fy, w: bw, h: fh, tone: 'card', title: t, body: b, ts: 12.5, bs: 10.5, pad: 6 });
+		d.text({ x: x + bw + 13, y: fy + fh / 2 + 6, text: i < 2 ? '+' : '=', size: 18, weight: 700, color: 'muted', anchor: 'middle' });
+	});
+	const sx = L + 3 * (bw + 26);
+	d.box({ x: sx, y: fy, w: R - sx, h: fh, tone: 'strong', title: 'Authorized subgraph', body: 'versioned, written into every receipt', ts: 13.5, bs: 11, pad: 6 });
+
+	// graph
+	const lx = L, c = [L + 112, L + 282, L + 452], nw = 150, nh = 38;
+	const rows = [['Capability', 168], ['Metric', 240], ['Dimension', 312], ['Data product', 384]];
+	// region
+	d.rect({ x: c[0] - 12, y: 150, w: nw * 2 + 44, h: 290, fill: 'accentBand', stroke: 'accent', dash: '5 4', rx: 14, sw: 1.25 });
+	d.text({ x: c[0] - 2, y: 434, text: 'Authorized subgraph for this agent and purpose', size: 11, weight: 700, color: 'accent' });
+	rows.forEach(([k, y]) => d.text({ x: lx, y: y + nh / 2 + 4, text: k.toUpperCase(), size: 10, weight: 700, color: 'muted', spacing: 0.6 }));
+	const node = (col, row, text, kind = 'in') => {
+		const x = c[col], y = rows[row][1];
+		const tone = kind === 'in' ? 'accent' : kind === 'new' ? 'amber' : 'neutral';
+		d.box({ x, y, w: nw, h: nh, tone, title: text, ts: 11.5, pad: 6, mono: false, dash: kind === 'hidden' || kind === 'new' ? '4 3' : undefined, shadow: kind === 'in' });
+		return { x, y, cx: x + nw / 2, top: y, bot: y + nh, l: x, r: x + nw, cy: y + nh / 2 };
+	};
+	// edges first so nodes sit on top
+	const cxs = c.map((x) => x + nw / 2), ry = rows.map(([, y]) => y);
+	const e = (pts, color = 'accent', dash) => d.line({ pts, color, dash, sw: 1.4 });
+	e([[cxs[0], ry[0] + nh], [cxs[0], ry[1]]]);
+	e([[cxs[1], ry[0] + nh], [cxs[1], ry[0] + nh + 10], [cxs[0] + 30, ry[0] + nh + 10], [cxs[0] + 30, ry[1]]]);
+	e([[cxs[1], ry[0] + nh], [cxs[1], ry[1]]]);
+	e([[cxs[0], ry[1] + nh], [cxs[0], ry[2]]]);
+	e([[cxs[0], ry[2] + nh], [cxs[0], ry[3]]]);
+	e([[cxs[2], ry[0] + nh], [cxs[2], ry[1]]], 'borderStrong', '3 3');
+	// blocked edge: metric -> drug class
+	d.line({ pts: [[c[0] + nw - 20, ry[1] + nh], [c[1] + 20, ry[2]]], color: 'red', dash: '4 3', sw: 1.5 });
+	// proposed new edge: gold table -> pharmacy claims
+	d.line({ pts: [[c[0] + nw, ry[3] + nh / 2], [c[2], ry[3] + nh / 2]], color: 'amber', dash: '4 3', sw: 1.5 });
+
+	node(0, 0, 'care.callback_er_change');
+	node(1, 0, 'care.er_visits_by_clinic');
+	node(2, 0, 'readmission_forecast', 'hidden');
+	node(0, 1, 'ER visit rate, 14 days');
+	node(1, 1, 'Thread volume');
+	node(2, 1, 'Readmission rate', 'hidden');
+	node(0, 2, 'Clinic');
+	node(1, 2, 'Drug class');
+	node(2, 2, 'Patient age band', 'hidden');
+	node(0, 3, 'callback_er_weekly');
+	node(2, 3, 'pharmacy_claims', 'new');
+	d.label({ x: (c[0] + nw + c[1]) / 2, y: (ry[1] + nh + ry[2]) / 2 + 4, text: '✕ not composable', color: 'red', bg: 'redSoft', size: 10.5 });
+	d.label({ x: c[1] + nw / 2, y: ry[3] + nh / 2 + 4.5, text: 'new edge: impact check', color: 'amber', bg: 'amberSoft', size: 10.5 });
+	d.text({ x: c[2] + nw / 2, y: 160, text: 'outside: never scored or named', size: 10.5, color: 'muted', anchor: 'middle', weight: 600 });
+
+	// rules panel
+	const px = c[2] + nw + 22, pw = R - px;
+	const rules = [
+		['Nodes do not imply edges', 'Seeing two concepts never grants combining them.', 'red'],
+		['Three checks, in order', 'Structure, then meaning, then policy. Passing one says nothing about the next.', 'accent'],
+		['Growth needs approval', 'A new edge runs a policy-impact analysis before any subgraph can widen.', 'amber'],
+	];
+	rules.forEach(([t, b, tone], i) => d.box({ x: px, y: 150 + i * 104, w: pw, h: 98, tone, title: t, body: b, badge: i + 1, align: 'left', valign: 'top', ts: 12, bs: 11, pad: 10 }));
+	d.text({ x: L, y: 494, text: 'Knowledge graph: what exists and how it relates.  Capability: what can be done.  Policy: who may do it, for which purpose, now.', size: 11.5, color: 'body' });
+	d.text({ x: L, y: 520, text: 'A new question needs a new capability only when it needs a new part.', size: 12.5, weight: 700, color: 'accent' });
+	return d;
+}
+
+// ---------------------------------------------------------------------------
+// 29 · Five authorization questions: acquire, derive, retain, share, act
+// ---------------------------------------------------------------------------
+function dFiveQuestions() {
+	const d = new Diagram('29-five-questions', W, 458,
+		'Releasing the answer is not the end: five authorization questions, not one',
+		'Followed on Priya\'s answer. Each step is its own decision, made at the moment it happens.');
+	const bw = 148, gap = 16, xs = [0, 1, 2, 3, 4].map((i) => L + i * (bw + gap));
+	const stages = [
+		['Acquire', 'What may it learn?', 'Authorized subgraph, capability, Gateway, private release', 'CL-12: −2.1 ± 0.8 points'],
+		['Derive', 'What may it conclude?', 'Metric contracts, composition checks, release ledger', '"strongest at one clinic"'],
+		['Retain', 'What may it keep?', 'Agent layer, against the answer\'s labels', 'kept until the label\'s expiry'],
+		['Share', 'Whom may it tell?', 'Agent layer: a release guard on every message and handoff', 'Priya ✓   vendor email ✕'],
+		['Act', 'What may it do next?', 'Agent layer: action authorization, separate from read', 'Expand callbacks: a person approves'],
+	];
+	// brackets
+	const by = 96;
+	const bracket = (x1, x2, text, color) => {
+		d.line({ pts: [[x1, by + 10], [x1, by], [x2, by], [x2, by + 10]], color, sw: 1.5 });
+		d.label({ x: (x1 + x2) / 2, y: by + 4, text, color, size: 11, bg: 'bg' });
+	};
+	bracket(xs[0] + 6, xs[1] + bw - 6, 'Built in this post', 'accent');
+	bracket(xs[2] + 6, xs[4] + bw - 6, 'Agent layer: judged against the answer\'s labels', 'amber');
+	stages.forEach(([t, q, g, ex], i) => {
+		const tone = i < 2 ? 'accent' : 'amber';
+		const x = xs[i];
+		d.box({ x, y: 122, w: bw, h: 66, tone, title: t, body: q, badge: i + 1, ts: 14, bs: 11.5, pad: 8 });
+		if (i < 4) d.arrow({ pts: [[x + bw + 2, 155], [x + bw + gap - 2, 155]], color: i < 1 ? 'accent' : 'amber', sw: 1.5 });
+		d.eyebrow({ x: x + 4, y: 214, text: 'Governed by' });
+		d.box({ x, y: 222, w: bw, h: 76, tone: 'card', body: g, bs: 11.5, pad: 9, align: 'left', valign: 'top' });
+		d.eyebrow({ x: x + 4, y: 322, text: 'On Priya\'s answer' });
+		d.box({ x, y: 330, w: bw, h: 52, tone: i >= 2 ? 'amber' : 'code', body: ex, bs: 11, pad: 9, align: 'left', valign: 'top', shadow: false });
+	});
+	d.rect({ x: L, y: 398, w: CW, h: 42, fill: 'accent', stroke: 'accent', rx: 10 });
+	d.text({ x: L + CW / 2, y: 424, text: 'Permission to read is not permission to act. Every outbound step is a governed release.', size: 13.5, weight: 700, color: 'onStrong', anchor: 'middle' });
+	return d;
+}
+
+// ---------------------------------------------------------------------------
+// 30 · Two gateways, one policy engine
+// ---------------------------------------------------------------------------
+function dTwoGateways() {
+	const d = new Diagram('30-two-gateways', W, 716,
+		'Two gateways, one policy engine',
+		'The Context Broker faces the agent. The Data Access Gateway faces the data. Both ask the same policy engine.');
+	const bx = L, pw = 300, dx = R - pw, py = 150, ph = 444;
+	// agent
+	d.box({ x: bx, y: 84, w: pw, h: 44, tone: 'card', title: 'AI agent', body: 'decides what to call: catalog, quality or data', ts: 12.5, bs: 11, pad: 5 });
+	d.arrow({ pts: [[bx + pw / 2, 128], [bx + pw / 2, py - 2]], color: 'accent' });
+	const panel = (x, tone, title, eyebrow, sub, steps, foot, gap) => {
+		d.rect({ x, y: py, w: pw, h: ph, fill: tone === 'strong' ? 'accentBand' : 'accentSoft', stroke: 'accent', rx: 14, sw: tone === 'strong' ? 2 : 1.25, shadow: true });
+		d.text({ x: x + 18, y: py + 28, text: title, size: 16, weight: 700, color: 'text' });
+		d.eyebrow({ x: x + 18, y: py + 48, text: eyebrow, color: 'accent' });
+		const sh = d.text({ x: x + 18, y: py + 66, text: sub, size: 11.5, color: 'muted', maxW: pw - 36 });
+		let y = py + 66 + sh + 22;
+		steps.forEach(([t, b, chips], i) => {
+			d.badge({ cx: x + 28, cy: y - 4, n: i + 1, tone: 'accent' });
+			d.text({ x: x + 46, y, text: t, size: 13, weight: 700, color: 'text' });
+			let h = 4;
+			if (b) h = d.text({ x: x + 46, y: y + 17, text: b, size: 11.5, color: 'body', maxW: pw - 62 });
+			if (chips) h += d.chips({ x: x + 46, y: y + 8 + h, maxW: pw - 62, items: chips, size: 10.5, h: 20, mono: false }) + 6;
+			y += 20 + h + gap;
+		});
+		const fl = wrap(foot, pw - 36, 11.5, 700).length;
+		d.text({ x: x + 18, y: py + ph - 14 - (fl - 1) * 16, text: foot, size: 11.5, weight: 700, color: 'accent', maxW: pw - 36 });
+	};
+	panel(bx, 'accent', 'Context Broker', "Faces the agent · pass-through", 'A stateless API gateway, like Azure APIM, AWS API Gateway or Apigee', [
+		['Authenticate', "the agent's token and the user it acts for"],
+		['Authorize', 'ask policy: this agent, user, purpose and call, now?'],
+		['Pass through', 'to whichever service the agent addressed', [{ text: 'Knowledge Catalog', tone: 'accent' }, { text: 'Quality System', tone: 'accent' }, { text: 'Data Access Gateway', tone: 'accent' }]],
+		['Pass back', "the service's response, unchanged"],
+	], 'Chooses nothing, keeps nothing. The agent decides what to call.', 10);
+	panel(dx, 'strong', 'Data Access Gateway', "Faces the data · the only door", 'The only component that can execute against the data plane', [
+		['Verify', 'the package signature; trust nothing upstream'],
+		['Stand in as the caller', 'execute as Priya via the agent, never a service account'],
+		['Authorize again', 'standing grant and current policy, via the policy engine'],
+		['Run the capability', null, [{ text: 'Verified SQL', tone: 'green' }, { text: 'Composed NLQ', tone: 'amber' }, { text: 'Live API', tone: 'accent' }]],
+		['Release privately', 'noise · held back · margin · ledger · receipt'],
+	], 'Touches data only here, and only as the caller.', 8);
+	// policy engine in the middle
+	const mx = bx + pw + 36, mw = dx - mx - 36;
+	d.box({ x: mx, y: 300, w: mw, h: 92, tone: 'card', title: 'Policy engine', body: 'one decision point', ts: 13, bs: 11, pad: 8 });
+	d.arrow({ pts: [[bx + pw + 2, 330], [mx - 2, 330]], color: 'muted', tail: true });
+	d.arrow({ pts: [[dx - 2, 362], [mx + mw + 2, 362]], color: 'muted', tail: true });
+	d.label({ x: mx + mw / 2, y: 420, text: 'asked on every call', color: 'muted', size: 10.5 });
+	// broker -> gateway and back
+	d.arrow({ pts: [[bx + pw + 2, 206], [dx - 2, 206]], color: 'accent', sw: 1.75 });
+	d.label({ x: (bx + pw + dx) / 2, y: 200, text: 'call, passed through', color: 'accent', size: 11 });
+	d.arrow({ pts: [[dx - 2, 246], [bx + pw + 2, 246]], color: 'muted', dash: '5 4' });
+	d.label({ x: (bx + pw + dx) / 2, y: 240, text: 'private answer', color: 'muted', size: 11 });
+	// services below the broker, data plane below the gateway
+	const sy = py + ph + 22;
+	d.box({ x: bx, y: sy, w: 144, h: 46, tone: 'accent', title: 'Knowledge Catalog', body: 'meaning, never data', ts: 12, bs: 10.5, pad: 5 });
+	d.box({ x: bx + 156, y: sy, w: 144, h: 46, tone: 'accent', title: 'Quality System', body: 'trust signals', ts: 12, bs: 10.5, pad: 5 });
+	d.arrow({ pts: [[bx + 72, py + ph + 2], [bx + 72, sy - 2]], color: 'muted', tail: true });
+	d.arrow({ pts: [[bx + 228, py + ph + 2], [bx + 228, sy - 2]], color: 'muted', tail: true });
+	d.box({ x: dx, y: sy, w: pw, h: 46, tone: 'card', title: 'Data plane', body: 'patient data stays here', ts: 12, bs: 10.5, pad: 5 });
+	d.arrow({ pts: [[dx + pw / 2, py + ph + 2], [dx + pw / 2, sy - 2]], color: 'accent', tail: true });
+	d.text({ x: W / 2, y: 698, text: 'Neither gateway makes policy; both enforce it. Two doors, checked independently, one rulebook.', size: 13, weight: 700, color: 'accent', anchor: 'middle' });
+	return d;
+}
+
+// ---------------------------------------------------------------------------
+const diagrams = [dQuestion, dCollapse, dGaps, dCombination, dBoundary, dTrace, dTables, dTwoSpaces, dEmbedding, dSpace, dBuild, dThemes, dClassifier, dGold, dNoise, dMath, dKinds, dContract, dAnswer, dCard, dRuntime, dScope, dMatch, dMemory, dRouter, dSystem, dClosed, dSubgraph, dFiveQuestions, dTwoGateways];
 
 mkdirSync(PUBLIC_DIR, { recursive: true });
 [dHero, ...diagrams].forEach((make, idx) => {
