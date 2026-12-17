@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 486" width="860" height="486" role="img" aria-label="The noise is the same size; the group is not" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#64748b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#2563eb"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#15803d"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#c62828"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b45309"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#0f172a"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b6c1cf"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.07"/></filter></defs>
+<rect width="860" height="486" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">The noise is the same size; the group is not</text><text x="28" y="62" font-size="13" fill="#64748b">Relative noise on a quarterly total (13 weekly cells), by group size. Both axes are logarithmic.</text>
+<rect x="92" y="104" width="114.73420861912712" height="280" rx="0" fill="#fdf3e1" stroke="none" stroke-width="1.25"/>
+<text x="100" y="358.0" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">usually held back</text>
+<text x="100" y="373.0" font-size="11" font-weight="400" fill="#b45309" text-anchor="start">rule uses the noisy total</text>
+<path d="M149.36710430956353,104 L149.36710430956353,384" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="149.36710430956353" y="402.0" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">10</text>
+<path d="M339.9364998378366,104 L339.9364998378366,384" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="339.9364998378366" y="402.0" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">100</text>
+<path d="M530.5058953661096,104 L530.5058953661096,384" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="530.5058953661096" y="402.0" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">1,000</text>
+<path d="M721.0752908943826,104 L721.0752908943826,384" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="721.0752908943826" y="402.0" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">10,000</text>
+<path d="M92,137.39848783037638 L812,137.39848783037638" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="84" y="141.4" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">100%</text>
+<path d="M92,207.39848783037638 L812,207.39848783037638" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="84" y="211.4" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">10%</text>
+<path d="M92,277.3984878303764 L812,277.3984878303764" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="84" y="281.4" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">1%</text>
+<path d="M92,347.3984878303764 L812,347.3984878303764" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-dasharray="2 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="84" y="351.4" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">0.1%</text>
+<path d="M92,384 L812,384" fill="none" stroke="#b6c1cf" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M92,104 L92,384" fill="none" stroke="#b6c1cf" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="452" y="422.0" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="middle">count in the group, last quarter</text>
+<text x="28" y="94.0" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">noise ÷ count</text>
+<path d="M92.0,115.7 L99.9,118.6 L107.8,121.5 L115.7,124.4 L123.6,127.3 L131.4,130.2 L139.3,133.1 L147.2,136.0 L155.1,138.9 L163.0,141.8 L170.9,144.7 L178.8,147.6 L186.7,150.5 L194.5,153.4 L202.4,156.3 L210.3,159.2 L218.2,162.1 L226.1,165.0 L234.0,167.9 L241.9,170.8 L249.8,173.7 L257.7,176.6 L265.5,179.5 L273.4,182.4 L281.3,185.3 L289.2,188.2 L297.1,191.1 L305.0,194.0 L312.9,196.9 L320.8,199.8 L328.6,202.7 L336.5,205.6 L344.4,208.4 L352.3,211.3 L360.2,214.2 L368.1,217.1 L376.0,220.0 L383.9,222.9 L391.8,225.8 L399.6,228.7 L407.5,231.6 L415.4,234.5 L423.3,237.4 L431.2,240.3 L439.1,243.2 L447.0,246.1 L454.9,249.0 L462.7,251.9 L470.6,254.8 L478.5,257.7 L486.4,260.6 L494.3,263.5 L502.2,266.4 L510.1,269.3 L518.0,272.2 L525.8,275.1 L533.7,278.0 L541.6,280.9 L549.5,283.8 L557.4,286.7 L565.3,289.6 L573.2,292.5 L581.1,295.4 L589.0,298.3 L596.8,301.2 L604.7,304.1 L612.6,307.0 L620.5,309.9 L628.4,312.8 L636.3,315.7 L644.2,318.6 L652.1,321.5 L659.9,324.3 L667.8,327.2 L675.7,330.1 L683.6,333.0 L691.5,335.9 L699.4,338.8 L707.3,341.7 L715.2,344.6 L723.1,347.5 L730.9,350.4 L738.8,353.3 L746.7,356.2 L754.6,359.1 L762.5,362.0 L770.4,364.9 L778.3,367.8 L786.2,370.7 L794.0,373.6 L801.9,376.5 L809.8,379.4" fill="none" stroke="#2563eb" stroke-width="2.25" stroke-linejoin="round"/>
+<circle cx="140.64712699252502" cy="133.59929661567182" r="5" fill="#b45309" stroke="none" stroke-width="1.25"/>
+<rect x="152.6" y="112.6" width="157.3" height="19.5" rx="9.75" fill="#ffffff"/>
+<text x="231.3" y="127.59929661567182" font-size="11.5" font-weight="600" fill="#b45309" text-anchor="middle">CL-47 · 9 threads · ±113%</text>
+<circle cx="206.73420861912712" cy="157.87442065139774" r="5" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<rect x="218.7" y="138.9" width="87.2" height="19.5" rx="9.75" fill="#ffffff"/>
+<text x="262.3" y="153.87442065139774" font-size="11.5" font-weight="600" fill="#64748b" text-anchor="middle">τ = 20 · ±51%</text>
+<circle cx="531.3294169557196" cy="277.104817119704" r="5" fill="#0f172a" stroke="none" stroke-width="1.25"/>
+<rect x="543.3" y="256.1" width="198.9" height="19.5" rx="9.75" fill="#ffffff"/>
+<text x="642.8" y="271.104817119704" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">CL-12 standard ER visits · ±1.0%</text>
+<circle cx="754.6328956904364" cy="359.1287090888168" r="5" fill="#15803d" stroke="none" stroke-width="1.25"/>
+<rect x="549.7" y="330.1" width="194.9" height="19.5" rx="9.75" fill="#ffffff"/>
+<text x="647.2" y="345.1287090888168" font-size="11.5" font-weight="600" fill="#15803d" text-anchor="middle">CL-12 callback threads · ±0.07%</text>
+<text x="28" y="452.0" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">Every quarterly total carries noise of about ±10.2 threads (one standard deviation: √13 × √2 × b), whatever the group size.</text>
+<text x="28" y="472.0" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">On a large group that is invisible. On a small group it is the whole number, which is exactly where re-identification risk lives.</text>
+</svg>

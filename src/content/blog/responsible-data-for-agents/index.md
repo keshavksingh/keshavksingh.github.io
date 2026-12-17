@@ -107,7 +107,7 @@ The four gaps are also the design test: **a component is built only if it closes
 
 Four things never cross, whatever grant exists: **a row, raw message text, vectors of patient text, and a per-patient value.** The most important consequence: **a grant widens what a capability may compute over. It never widens what leaves.** A more privileged agent may ask questions over more data; what comes back is still a private aggregate.
 
-The privacy team sets every parameter of the treatment (contribution limits, minimum crowd, noise, budget). The architecture names the treatment. It specifies no values, and neither does this post.
+The privacy team sets every parameter of the treatment (contribution limits, minimum crowd, noise, budget). The architecture names the treatment. It specifies no values; the ones in this post are illustrative.
 
 ## The Data Today
 
@@ -294,24 +294,110 @@ Priya's answer is already in these cells: 8.0% against 10.1% at CL-12 (**−2.1 
 
 This is differential privacy in one picture. Each patient's contribution is bounded first, then noise scaled to that bound is added, so every published number is almost equally likely whether or not any one patient took part: no output can shift the odds that a given patient is in the data by more than a fixed, small factor. Large cells barely notice the noise. Small cells are swamped by it, which is why CL-47, with nine threads across the quarter, is **held back**: the decision is made on the noisy total, so the decision itself is differentially private, not just the numbers. And because the noise scale is published with the counts, every answer carries an honest margin.
 
-That is the whole idea for leaders: **on large groups, differential privacy costs almost nothing in accuracy; it bites on small groups, which is exactly where re-identification risk lives.** Rates, changes, margins and repeated requests computed from the noisy table spend no additional privacy budget.
+That is the whole idea for leaders: **on large groups, differential privacy costs almost nothing in accuracy; it bites on small groups, which is exactly where re-identification risk lives.** Rates, changes, margins and repeated requests computed from the noisy table spend no additional privacy budget. The engineering detail follows the next paragraph.
 
-<details>
-<summary><strong>The math, for the privacy-minded</strong>: four formulas, illustrative values; the privacy team sets the real ones.</summary>
+**Where to add noise.** At build time, the budget is spent once and a repeated question gets an _identical_ answer, so an agent cannot average the noise away by asking a thousand times. But a pre-noised table cannot anticipate _the last 30 days across these three clinics_, so production runs a hybrid: **pre-noised gold tables** for predictable questions, a **managed DP query service** for novel ones (only through a composed capability), and **one privacy accountant** across both, per patient, across every caller. Each rebuild is a new release, charged to that budget cumulatively. Retiring an old version stops new reads, but it cannot retract what an agent already saw: if version 1 included a patient and version 2 does not, the difference between them is information. **The accountant, not retirement, is what makes two versions safe to compare.**
+
+### Differential privacy, worked through
+
+> **For engineers.** This section is for the people who will build, review or attack the release path. Leaders can skip to brick 8 without losing the thread. Every value is illustrative; the privacy team sets the real ones and publishes them.
+
+Four formulas carry the whole treatment:
 
 <div class="themed-svg">
 <img class="svg-light" src="/images/blog/responsible-data-for-agents/16-dp-math.svg" alt="The math behind the differential privacy guardrail">
 <img class="svg-dark" src="/images/blog/responsible-data-for-agents/16-dp-math-dark.svg" alt="The math behind the differential privacy guardrail">
 </div>
 
-1. **The promise.** A release mechanism _M_ is ε-differentially private if, for any two datasets _D_ and _D′_ that differ by one patient, and any set of outputs _S_: **Pr[M(D) ∈ S] ≤ e<sup>ε</sup> · Pr[M(D′) ∈ S]**. With ε = 1 per weekly release, e<sup>1</sup> ≈ 2.7: no weekly release can shift the odds about any single patient by more than 2.7×. Smaller ε means stronger protection and more noise. A patient can appear every week, so ε adds up: by simple composition, thirteen weekly releases cost ε = 13 a quarter. The privacy team therefore budgets per patient per period, with tighter accounting (such as zero-concentrated DP) than simple addition.
-2. **Bound, then add noise.** Each patient contributes at most one thread per week, across the whole weekly release, not per cell. That one thread adds to two published counts, threads and ER visits, so the most one patient can change the release, its **sensitivity Δ**, is 2. Each count gets **c̃ = c + Lap(Δ/ε)**: Laplace noise with scale b = 2, a typical swing of about ±2.8 per weekly cell. Bounding comes first because without it Δ is unknown, and no amount of noise is provably enough.
-3. **The cohort rule.** The gold table keeps every noisy weekly cell, small ones included, so quarterly totals are not biased by cells dropped along the way. The Gateway applies the rule at release: an aggregate goes out only if its noisy total **ñ ≥ τ** (τ = 20 here). Because it is computed from noisy cells, the rule is post-processing and spends no extra budget, and even "this group is small" is a private statement. CL-47's nine threads across the quarter summed to a noisy 12.4: held back.
-4. **The margin.** Priya's change is **d̂ = r̂<sub>callback</sub> − r̂<sub>standard</sub>**, where each rate is noisy ER visits over noisy threads. Its 95% margin is approximately **±1.96 · √Σ[ r(1−r)/n + k·2b²/n² ]**, computed from the noisy rates and counts. It adds two different uncertainties: **sampling error** and **privacy noise** from the k = 13 weekly cells. At CL-12 they are ±0.73 and ±0.24, ±0.77 combined. It is a first-order approximation that treats threads as independent (denominator noise adds under 1% here). They are not: one patient can contribute a thread in each of the thirteen weeks, so production widens the sampling term with a patient-clustered variance or a bootstrap over patients, itself a release, noised and charged like one. The margin also excludes classifier error, held-back cells and confounding; small cells need an exact or simulated interval. **The privacy team validates the interval's coverage under the actual release process before it ships; the architecture only guarantees that one ships.**
+The rest of this section takes them one at a time, with the numbers from Priya's question.
 
-</details>
+#### 1. The promise, as two curves
 
-**Where to add noise.** At build time, the budget is spent once and a repeated question gets an _identical_ answer, so an agent cannot average the noise away by asking a thousand times. But a pre-noised table cannot anticipate _the last 30 days across these three clinics_, so production runs a hybrid: **pre-noised gold tables** for predictable questions, a **managed DP query service** for novel ones (only through a composed capability), and **one privacy accountant** across both, per patient, across every caller. Each rebuild is a new release, charged to that budget cumulatively. Retiring an old version stops new reads, but it cannot retract what an agent already saw: if version 1 included a patient and version 2 does not, the difference between them is information. **The accountant, not retirement, is what makes two versions safe to compare.**
+A release mechanism _M_ is **ε-differentially private** if, for any two datasets _D_ and _D′_ that differ by one patient, and any set of outputs _S_:
+
+**Pr[M(D) ∈ S] ≤ e<sup>ε</sup> · Pr[M(D′) ∈ S]**
+
+Read it as a statement about distributions, not about any single number. Take a count whose sensitivity is 2, putting the patient's whole bound on one number for the picture: 77 without a given patient, 79 with them. Add Laplace noise with scale b = 2 and each dataset produces a curve of possible outputs:
+
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/responsible-data-for-agents/31-two-curves.svg" alt="Two Laplace curves for one count with and without one patient, overlapping almost everywhere, with the ratio of their heights capped at e to the epsilon">
+<img class="svg-dark" src="/images/blog/responsible-data-for-agents/31-two-curves-dark.svg" alt="Two Laplace curves for one count with and without one patient, overlapping almost everywhere, with the ratio of their heights capped at e to the epsilon">
+</div>
+
+The curves overlap almost everywhere, so any output an attacker sees is plausible under both. At every output, the ratio of the two heights is at most e<sup>ε</sup> = e<sup>1</sup> ≈ 2.7: it falls toward 1 between the two centers and reaches the cap beyond them. In the real release that bound is split, at most 1 on threads and 1 on ER visits; each count's ratio is then at most e<sup>0.5</sup>, and the release as a whole at most e. That cap is the whole guarantee. It holds whatever else the attacker knows: it bounds what this release adds to their beliefs, not what population trends reveal, and it assumes records are not correlated across patients. It says nothing about how far any single draw lands from the truth. A 2.7× bound on the odds is meaningful, not absolute, which is why **ε is a policy decision, not an engineering default.**
+
+#### 2. Bound first: sensitivity is a design decision
+
+Noise is calibrated to how much one patient can move the release, its **sensitivity Δ**, so Δ must be known before any noise is added. Three design choices fix it here:
+
+- **The privacy unit is the patient**, not the message or the thread. A patient with three portal accounts, or a caregiver writing for two parents, has to resolve to the right unit first (see Tradeoffs).
+- **At most one thread per patient per week, across the whole weekly release**, not per cell. Bounding per cell is the classic mistake: a patient who appears in several cells moves the release by the sum, and Δ quietly grows. Extra threads are clipped, which undercounts the heaviest users; the privacy team weighs that bias against the noise it saves.
+- **Each thread takes one category**, its primary intent (brick 6), so it lands in exactly one cell.
+
+That one thread adds to two published counts, threads and ER visits (at most one per thread, within 14 days), so Δ = 2. Each count gets **c̃ = c + Lap(Δ/ε)**, Laplace noise with scale b = 2: a standard deviation of √2 · b ≈ 2.8 per weekly cell. Without the bound, Δ is unknown, and no amount of noise is provably enough.
+
+#### 3. The noise is fixed; the group is not
+
+The noise does not grow with the data. A quarterly total sums thirteen noisy weekly cells, so it carries about ±10 threads of noise whether the group is nine threads or fifteen thousand:
+
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/responsible-data-for-agents/32-noise-is-fixed.svg" alt="Relative noise falls from over 100 percent at nine threads to 0.07 percent at fifteen thousand, with groups below the threshold of twenty held back">
+<img class="svg-dark" src="/images/blog/responsible-data-for-agents/32-noise-is-fixed-dark.svg" alt="Relative noise falls from over 100 percent at nine threads to 0.07 percent at fifteen thousand, with groups below the threshold of twenty held back">
+</div>
+
+That one chart is the accuracy story. At CL-12's 15,000 callback threads the noise is 0.07% of the count; at CL-47's nine threads it is larger than the count itself. **Differential privacy is nearly free on large groups and blinding on small ones, and small groups are exactly where re-identification risk lives.**
+
+#### 4. The minimum crowd, applied at release
+
+The gold table keeps every noisy weekly cell, small ones included, so quarterly totals are not biased by cells dropped along the way. The Gateway applies the rule at release: an aggregate goes out only if its noisy total **ñ ≥ τ** (τ = 20 here). CL-47's nine threads summed to a noisy 12.4: held back.
+
+Two properties make this safe. The **post-processing** property says anything computed only from differentially private outputs is itself differentially private, at no extra budget, which is why the rule, and every rate, difference and margin, costs nothing. And the decision is made on the noisy total, never the true one: suppressing a row because its _true_ count is small would leak that count through the row's absence. A held-back group is reported as held back, never rounded to zero.
+
+#### 5. The margin, honestly
+
+Priya's change is **d̂ = r̂<sub>callback</sub> − r̂<sub>standard</sub>**, where each rate is noisy ER visits over noisy threads. Its 95% margin is approximately:
+
+**±1.96 · √Σ[ r(1−r)/n + k·2b²/n² ]**
+
+Three different uncertainties sit behind any answer like this one, and only two are in that formula:
+
+| Uncertainty         | At CL-12           | What it is                                                         |
+| ------------------- | ------------------ | ------------------------------------------------------------------ |
+| Sampling            | ±0.73 points       | Which threads happened to occur; first-order, threads treated as independent |
+| Privacy noise       | ±0.24 points       | The Laplace draws in the k = 13 weekly cells; exact variance for independent noise |
+| Observational design | not in the interval | Clinics chose callbacks; their patients may differ in ways no margin captures |
+
+Combined, the first two give ±0.77. The formula is a first-order approximation: noise in the denominators adds under 1% at this size, but threads are not independent, because one patient can contribute a thread in each of the thirteen weeks. Production widens the sampling term with a patient-clustered variance or a bootstrap over patients, itself a release, noised and charged like one. The margin also excludes classifier error and held-back cells, and small cells need an exact or simulated interval. **The privacy team validates the interval's coverage under the actual release process before it ships; the architecture only guarantees that one ships.** The third row is why every answer says _observational, never causal_.
+
+#### 6. Composition: every release spends
+
+ε adds up. A patient can appear every week, so by simple composition thirteen weekly releases at ε = 1 cost ε = 13 a quarter. Taken alone, that is a weak guarantee; the values here show the mechanics, not a recommended setting. Tighter accounting, such as zero-concentrated or Rényi differential privacy at a small δ, pays off when many small releases compose; for a few large ones, simple addition can already be the tightest bound. The accountant uses whichever bound is tightest, and because agents choose releases after seeing earlier ones, that bound must hold under adaptive composition (a privacy filter). The privacy team sets one budget per patient per period. A per-period budget bounds each period, not a lifetime, and re-releasing a past period is charged against that period's guarantee. **Every release charges its full ε to every patient it could include, present or not**, so an empty account reveals nothing about participation:
+
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/responsible-data-for-agents/33-one-account.svg" alt="An illustrative quarter: thirteen weekly builds, four DP-service queries and a rebuild of history spend 28 of a budget of 30; reads cost nothing, a rebuild costs as much as the quarter, and retiring a version refunds nothing">
+<img class="svg-dark" src="/images/blog/responsible-data-for-agents/33-one-account-dark.svg" alt="An illustrative quarter: thirteen weekly builds, four DP-service queries and a rebuild of history spend 28 of a budget of 30; reads cost nothing, a rebuild costs as much as the quarter, and retiring a version refunds nothing">
+</div>
+
+Three engineering consequences follow. Reads of the gold table, and anything computed from them, cost nothing. **Rebuilding history costs as much as the history it rebuilds**, so shipping a new classifier version is a budget decision, not only a quality one. And retiring an old version refunds nothing: what was released from version 1 stays counted, because an agent that saw both versions can difference them.
+
+#### 7. Spending safely: a transaction, not a counter
+
+A shared counter is not an atomic one. Two agents that each see enough budget can both run and overspend together, so every spend is a transaction:
+
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/responsible-data-for-agents/34-budget-transaction.svg" alt="Reserve, execute, commit and reconcile: an atomic reservation prevents two agents from overspending; retries never spend twice; failures are refunded only if no noise was drawn">
+<img class="svg-dark" src="/images/blog/responsible-data-for-agents/34-budget-transaction-dark.svg" alt="Reserve, execute, commit and reconcile: an atomic reservation prevents two agents from overspending; retries never spend twice; failures are refunded only if no noise was drawn">
+</div>
+
+The reservation is keyed by the request id: a retry returns the stored result of the first execution, never fresh noise, and never spends twice. Fresh noise on a free retry would let an agent average the noise away. A failure is refunded only if no noise was drawn; once a noisy result exists, its cost is spent, because nobody can prove it was never seen. This applies wherever budget is actually spent, gold-table builds and DP-service queries, and a region that cannot reach the accountant cannot reserve, so it releases nothing that needs budget.
+
+#### 8. What differential privacy does not do
+
+- **It does not make a number correct.** A biased classifier produces a perfectly private, quietly wrong aggregate (brick 5).
+- **It does not erase participation.** It bounds a patient's influence; consent withdrawal is a separate, four-part obligation (see Revocation, precisely).
+- **It does not make a difference causal.** That is the third row of the margin table.
+- **It does not make every conclusion harmless.** _"The effect is strongest at CL-12"_ can be sensitive with no patient in it, which is why a derived conclusion can carry a stricter label than its numbers.
+- **It does not choose ε.** The privacy unit, ε, the period and the budget are policy, owned by the privacy team and published, not tuned by whoever builds the pipeline.
 
 ### Brick 8 (Expose): capabilities, the agent's only door to data
 
@@ -532,7 +618,7 @@ The Gateway verifies the package, **stands in as the caller**, and asks the poli
 
 **Two doors, not two bottlenecks.** Both doors are stateless and scale out, the Gateway as enforcement points beside each engine and region. The service to engineer hardest is the replicated policy decision point and the shared services behind it: accountant, ledger, receipts, policy versions. Subgraphs are precomputed per agent, purpose and policy version, so a decision is a lookup, not a search. A stale or expired package is reissued on the next authorized call.
 
-**A global privacy budget is a consistency problem, not just an accounting problem.** Two agents ask at once, both see enough budget, and together they overspend. So every spend is a transaction: atomically **reserve** the cost, **execute**, **commit** the actual spend with the receipt or build record, and **reconcile** retries, failures and abandoned requests. Each reservation is keyed by its request id, so a retry never spends twice. A failure is refunded only if no noise was drawn: once a noisy result exists, its cost is spent, because nobody can prove it was never seen. It applies to builds and DP-service queries; gold-table reads spend nothing, because their cost was charged at build. A region that cannot reach the accountant cannot reserve, so it releases nothing that needs budget; gold-table reads continue.
+**A global privacy budget is a consistency problem, not just an accounting problem.** Two agents ask at once, both see enough budget, and together they overspend. So every spend is a transaction: atomically **reserve** the cost, **execute**, **commit** the actual spend with the receipt or build record, and **reconcile** retries, failures and abandoned requests. Each reservation is keyed by its request id, so a retry returns the first result and never spends twice. A failure is refunded only if no noise was drawn: once a noisy result exists, its cost is spent, because nobody can prove it was never seen. It applies to builds and DP-service queries; gold-table reads spend nothing, because their cost was charged at build. A region that cannot reach the accountant cannot reserve, so it releases nothing that needs budget; gold-table reads continue.
 
 **Revocation, precisely.** An agent holds a package, Priya's grant is withdrawn, and the agent submits a request that was allowed a moment ago. The design defines:
 

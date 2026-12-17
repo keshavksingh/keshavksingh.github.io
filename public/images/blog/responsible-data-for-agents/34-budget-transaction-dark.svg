@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520" role="img" aria-label="Spending budget safely: a transaction, not a counter" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter></defs>
+<rect width="860" height="520" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">Spending budget safely: a transaction, not a counter</text><text x="28" y="62" font-size="13" fill="#9b9b9b">A shared counter lets two agents overspend together. A reservation cannot.</text>
+<rect x="28" y="92" width="181.5" height="104" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="52.5" cy="113.83" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="52.5" y="117.8" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="70" y="118.4" font-size="13.5" font-weight="700" fill="#f2f2f2" text-anchor="start">Reserve</text>
+<text x="42" y="140.5" font-size="11.5" fill="#d4d4d4" text-anchor="start">Atomically hold the cost,</text>
+<text x="42" y="157.1" font-size="11.5" fill="#d4d4d4" text-anchor="start">keyed by the request id.</text>
+<text x="42" y="173.8" font-size="11.5" fill="#d4d4d4" text-anchor="start">Refuse if the account cannot</text>
+<text x="42" y="190.5" font-size="11.5" fill="#d4d4d4" text-anchor="start">cover it.</text>
+<path d="M212.5,144 L232.5,144" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="235.5" y="92" width="181.5" height="104" rx="10" fill="#352a12" stroke="#f5b942" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="260" cy="113.83" r="10.5" fill="#f5b942" stroke="none" stroke-width="1.25"/>
+<text x="260" y="117.8" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="277.5" y="118.4" font-size="13.5" font-weight="700" fill="#f2f2f2" text-anchor="start">Execute</text>
+<text x="249.5" y="140.5" font-size="11.5" fill="#d4d4d4" text-anchor="start">Run the approved</text>
+<text x="249.5" y="157.1" font-size="11.5" fill="#d4d4d4" text-anchor="start">mechanism. Noise is drawn</text>
+<text x="249.5" y="173.8" font-size="11.5" fill="#d4d4d4" text-anchor="start">here.</text>
+<path d="M420,144 L440,144" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="443" y="92" width="181.5" height="104" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="467.5" cy="113.83" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="467.5" y="117.8" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="485" y="118.4" font-size="13.5" font-weight="700" fill="#f2f2f2" text-anchor="start">Commit</text>
+<text x="457" y="140.5" font-size="11.5" fill="#d4d4d4" text-anchor="start">Record the actual spend</text>
+<text x="457" y="157.1" font-size="11.5" fill="#d4d4d4" text-anchor="start">with the receipt or build</text>
+<text x="457" y="173.8" font-size="11.5" fill="#d4d4d4" text-anchor="start">record.</text>
+<path d="M627.5,144 L647.5,144" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="650.5" y="92" width="181.5" height="104" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="675" cy="113.83" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="675" y="117.8" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="692.5" y="118.4" font-size="13.5" font-weight="700" fill="#f2f2f2" text-anchor="start">Reconcile</text>
+<text x="664.5" y="140.5" font-size="11.5" fill="#d4d4d4" text-anchor="start">Settle retries, failures and</text>
+<text x="664.5" y="157.1" font-size="11.5" fill="#d4d4d4" text-anchor="start">abandoned requests.</text>
+<rect x="28" y="222" width="388" height="228" rx="12" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="44" y="246.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">THE RACE, WITH AND WITHOUT A RESERVATION</text>
+<text x="44" y="270.0" font-size="12" font-weight="600" fill="#f2f2f2" text-anchor="start">Budget left: ε = 0.5. Agents A and B each need 0.4, at once.</text>
+<rect x="44" y="288" width="356" height="62" rx="10" fill="#3a1c1c" stroke="#ff7b7b" stroke-width="1.25" filter="url(#sh)"/>
+<text x="58" y="310.9" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="start">Shared counter</text>
+<text x="58" y="332.6" font-size="11.5" fill="#d4d4d4" text-anchor="start">Both read 0.5, both run, 0.8 is spent. Overspent.</text>
+<rect x="44" y="362" width="356" height="72" rx="10" fill="#16301f" stroke="#5ad98a" stroke-width="1.25" filter="url(#sh)"/>
+<text x="58" y="381.5" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="start">Atomic reservation</text>
+<text x="58" y="403.2" font-size="11.5" fill="#d4d4d4" text-anchor="start">A reserves 0.4, leaving 0.1. B's reservation is refused; B</text>
+<text x="58" y="419.9" font-size="11.5" fill="#d4d4d4" text-anchor="start">waits for the next period.</text>
+<text x="434" y="246.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">THREE RULES THE ACCOUNTANT ENFORCES</text>
+<rect x="434" y="260" width="398" height="56" rx="10" fill="#16301f" stroke="#5ad98a" stroke-width="1.25" filter="url(#sh)"/>
+<text x="446" y="279.9" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="start">A retry with the same request id</text>
+<text x="446" y="301.6" font-size="11.5" fill="#d4d4d4" text-anchor="start">returns the first result; it never draws new noise or spends twice.</text>
+<rect x="434" y="324" width="398" height="56" rx="10" fill="#16301f" stroke="#5ad98a" stroke-width="1.25" filter="url(#sh)"/>
+<text x="446" y="343.9" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="start">A failure before noise is drawn</text>
+<text x="446" y="365.6" font-size="11.5" fill="#d4d4d4" text-anchor="start">is refunded: nothing was released, nothing was learned.</text>
+<rect x="434" y="388" width="398" height="56" rx="10" fill="#3a1c1c" stroke="#ff7b7b" stroke-width="1.25" filter="url(#sh)"/>
+<text x="446" y="407.9" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="start">A failure after noise is drawn</text>
+<text x="446" y="429.6" font-size="11.5" fill="#d4d4d4" text-anchor="start">is charged. Nobody can prove the noisy result was never seen.</text>
+<text x="28" y="480.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">Applies wherever budget is actually spent: gold-table builds and managed DP-service queries. Gold-table reads spend nothing.</text>
+<text x="28" y="500.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">A region that cannot reach the accountant cannot reserve, so it releases nothing that needs budget.</text>
+</svg>

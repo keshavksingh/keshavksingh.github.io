@@ -233,6 +233,11 @@ class Diagram {
 		return this.push((t) => `<path d="${d}" fill="none" stroke="${t[color]}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ''} stroke-linejoin="round" stroke-linecap="round"${head ? ` marker-end="url(#ah-${color})"` : ''}${tail ? ` marker-start="url(#ah-${color})"` : ''}/>`);
 	}
 
+	// A raw SVG path (curves, filled areas).
+	path({ d, fill = 'none', stroke = 'accent', sw = 1.5, opacity, dash }) {
+		return this.push((t) => `<path d="${d}" fill="${fill === 'none' ? 'none' : t[fill]}"${opacity != null ? ` fill-opacity="${opacity}"` : ''} stroke="${stroke === 'none' ? 'none' : t[stroke]}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ''} stroke-linejoin="round"/>`);
+	}
+
 	line({ pts, color = 'border', dash, sw = 1.25 }) {
 		return this.arrow({ pts, color, dash, sw, head: false });
 	}
@@ -1637,8 +1642,182 @@ function dTwoGateways() {
 	return d;
 }
 
+
 // ---------------------------------------------------------------------------
-const diagrams = [dQuestion, dCollapse, dGaps, dCombination, dBoundary, dTrace, dTables, dTwoSpaces, dEmbedding, dSpace, dBuild, dThemes, dClassifier, dGold, dNoise, dMath, dKinds, dContract, dAnswer, dCard, dRuntime, dScope, dMatch, dMemory, dRouter, dSystem, dClosed, dSubgraph, dFiveQuestions, dTwoGateways];
+// 31 · The promise, as two curves (Laplace densities on neighbouring datasets)
+// ---------------------------------------------------------------------------
+function dLaplace() {
+	const d = new Diagram('31-two-curves', W, 540,
+		'The promise, as two curves',
+		'One count, with and without one patient. Laplace noise with b = Δ / ε = 2, so ε = 1.');
+	const px0 = L + 30, px1 = L + 470, py0 = 140, py1 = 410, x0 = 66, x1 = 90, fmax = 0.27, b = 2;
+	const X = (v) => px0 + ((v - x0) / (x1 - x0)) * (px1 - px0);
+	const Y = (f) => py1 - (f / fmax) * (py1 - py0);
+	const lap = (v, mu) => Math.exp(-Math.abs(v - mu) / b) / (2 * b);
+	const curve = (mu) => { const pts = []; for (let v = x0; v <= x1 + 1e-9; v += 0.1) pts.push([X(v), Y(lap(v, mu))]); return pts; };
+	const area = (mu) => `M${X(x0).toFixed(1)},${py1} ` + curve(mu).map(([x, y]) => `L${x.toFixed(1)},${y.toFixed(1)}`).join(' ') + ` L${X(x1).toFixed(1)},${py1} Z`;
+	const stroke = (mu) => curve(mu).map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+	d.rect({ x: L, y: 92, w: 500, h: 380, fill: 'surface', stroke: 'border', rx: 12 });
+	d.path({ d: area(77), fill: 'accent', stroke: 'none', opacity: 0.14 });
+	d.path({ d: area(79), fill: 'amber', stroke: 'none', opacity: 0.14 });
+	d.path({ d: stroke(77), stroke: 'accent', sw: 2 });
+	d.path({ d: stroke(79), stroke: 'amber', sw: 2 });
+	d.line({ pts: [[px0, py1], [px1, py1]], color: 'borderStrong' });
+	[70, 74, 77, 79, 82, 86, 90].forEach((v) => {
+		d.line({ pts: [[X(v), py1], [X(v), py1 + 5]], color: 'borderStrong' });
+		d.text({ x: X(v), y: py1 + 19, text: String(v), size: 11, color: 'muted', anchor: 'middle' });
+	});
+	d.text({ x: (px0 + px1) / 2, y: py1 + 38, text: 'published count', size: 11.5, color: 'muted', anchor: 'middle' });
+	d.label({ x: X(72.6), y: Y(0.23), text: 'D: without, c = 77', color: 'accent', bg: 'surface' });
+	d.label({ x: X(83.6), y: Y(0.23), text: 'D′: with, c = 79', color: 'amber', bg: 'surface' });
+	// markers
+	const mark = (v, txt, color) => {
+		d.line({ pts: [[X(v), py1], [X(v), Y(Math.max(lap(v, 77), lap(v, 79))) - 4]], color, dash: '3 3', sw: 1.25 });
+		d.circle({ cx: X(v), cy: Y(lap(v, 77)), r: 3.5, fill: 'accent' });
+		d.circle({ cx: X(v), cy: Y(lap(v, 79)), r: 3.5, fill: 'amber' });
+		d.label({ x: X(v), y: Y(Math.max(lap(v, 77), lap(v, 79))) - 12, text: txt, color, bg: 'surface' });
+	};
+	mark(78, 'ratio 1.0', 'text');
+	mark(83, 'ratio e¹ ≈ 2.7', 'red');
+	d.text({ x: L + 16, y: 116, text: 'probability of each output', size: 11, color: 'muted' });
+	// right panel
+	const rx = L + 524, rw = R - rx;
+	d.rect({ x: rx, y: 92, w: rw, h: 380, fill: 'card', stroke: 'border', rx: 12, shadow: true });
+	d.eyebrow({ x: rx + 16, y: 116, text: 'Read it as an engineer' });
+	const items = [
+		['The curves overlap almost everywhere', 'Any single output is plausible under both datasets, so seeing it reveals little about the patient.'],
+		['The ratio is capped, everywhere', 'Between the centers it falls toward 1. Beyond them it reaches e^ε, here 2.7. That cap is the definition.'],
+		['Noise is set by the bound, not the data', 'b = Δ / ε. A larger group gets no more noise; a larger bound gets more.'],
+		['ε is a policy choice', 'A 2.7× cap on the odds is meaningful, not absolute. The privacy team sets ε and publishes it.'],
+	];
+	let iy = 136;
+	items.forEach(([h, b2], i) => {
+		d.badge({ cx: rx + 26, cy: iy + 6, n: i + 1, tone: 'accent', r: 9 });
+		const th = d.text({ x: rx + 42, y: iy + 10, text: h, size: 12, weight: 700, color: 'text', maxW: rw - 56, lh: 1.3 });
+		const used = d.text({ x: rx + 42, y: iy + 10 + th + 2, text: b2, size: 11.5, color: 'body', maxW: rw - 56 });
+		iy += 10 + th + used + 8;
+	});
+	d.text({ x: L, y: 500, text: 'For the picture, the patient\'s whole bound Δ = 2 sits on one count. In the real release it is split across threads and ER visits, with at most the same total effect.', size: 11.5, color: 'muted', maxW: CW });
+	return d;
+}
+
+// ---------------------------------------------------------------------------
+// 32 · Noise is fixed; the group is not
+// ---------------------------------------------------------------------------
+function dNoiseScale() {
+	const d = new Diagram('32-noise-is-fixed', W, 486,
+		'The noise is the same size; the group is not',
+		'Relative noise on a quarterly total (13 weekly cells), by group size. Both axes are logarithmic.');
+	const px0 = L + 64, px1 = R - 20, py0 = 104, py1 = 384;
+	const lx0 = Math.log10(5), lx1 = Math.log10(30000), ly0 = Math.log10(0.0003), ly1 = Math.log10(3);
+	const X = (n) => px0 + ((Math.log10(n) - lx0) / (lx1 - lx0)) * (px1 - px0);
+	const Y = (r) => py1 - ((Math.log10(r) - ly0) / (ly1 - ly0)) * (py1 - py0);
+	const sd = Math.sqrt(13) * Math.SQRT2 * 2; // ≈ 10.2 threads
+	d.rect({ x: px0, y: py0, w: X(20) - px0, h: py1 - py0, fill: 'amberSoft', stroke: 'none', rx: 0 });
+	d.text({ x: px0 + 8, y: py1 - 26, text: 'usually held back', size: 11, weight: 700, color: 'amber' });
+	d.text({ x: px0 + 8, y: py1 - 11, text: 'rule uses the noisy total', size: 11, color: 'amber' });
+	[10, 100, 1000, 10000].forEach((n) => {
+		d.line({ pts: [[X(n), py0], [X(n), py1]], color: 'border', dash: '2 4' });
+		d.text({ x: X(n), y: py1 + 18, text: n.toLocaleString('en-US'), size: 11, color: 'muted', anchor: 'middle' });
+	});
+	[[1, '100%'], [0.1, '10%'], [0.01, '1%'], [0.001, '0.1%']].forEach(([r, t]) => {
+		d.line({ pts: [[px0, Y(r)], [px1, Y(r)]], color: 'border', dash: '2 4' });
+		d.text({ x: px0 - 8, y: Y(r) + 4, text: t, size: 11, color: 'muted', anchor: 'end' });
+	});
+	d.line({ pts: [[px0, py1], [px1, py1]], color: 'borderStrong' });
+	d.line({ pts: [[px0, py0], [px0, py1]], color: 'borderStrong' });
+	d.text({ x: (px0 + px1) / 2, y: py1 + 38, text: 'count in the group, last quarter', size: 11.5, color: 'muted', anchor: 'middle' });
+	d.text({ x: L, y: py0 - 10, text: 'noise ÷ count', size: 11, color: 'muted' });
+	const pts = []; for (let n = 5; n <= 30000; n *= 1.1) pts.push([X(n), Y(sd / n)]);
+	d.path({ d: pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' '), stroke: 'accent', sw: 2.25 });
+	const pt = (n, txt, color, dx = 10, dy = -10, anchor = 'start') => {
+		d.circle({ cx: X(n), cy: Y(sd / n), r: 5, fill: color });
+		d.label({ x: X(n) + dx, y: Y(sd / n) + dy, text: txt, color, anchor, bg: 'bg' });
+	};
+	pt(9, 'CL-47 · 9 threads · ±113%', 'amber', 12, -6);
+	pt(20, 'τ = 20 · ±51%', 'muted', 12, -4);
+	pt(1010, 'CL-12 standard ER visits · ±1.0%', 'text', 12, -6);
+	pt(15000, 'CL-12 callback threads · ±0.07%', 'green', -10, -14, 'end');
+	d.text({ x: L, y: 452, text: `Every quarterly total carries noise of about ±${sd.toFixed(1)} threads (one standard deviation: √13 × √2 × b), whatever the group size.`, size: 12, weight: 600, color: 'text', maxW: CW });
+	d.text({ x: L, y: 472, text: 'On a large group that is invisible. On a small group it is the whole number, which is exactly where re-identification risk lives.', size: 11.5, color: 'muted', maxW: CW });
+	return d;
+}
+
+// ---------------------------------------------------------------------------
+// 33 · One account per patient: what a quarter spends
+// ---------------------------------------------------------------------------
+function dBudget() {
+	const d = new Diagram('33-one-account', W, 430,
+		'One privacy account per patient, many ways to spend it',
+		'An illustrative quarter. Every release charges every patient it could include, present or not.');
+	const cap = 30, bx0 = L + 4, bx1 = R - 4, by = 118, bh = 46;
+	const X = (e) => bx0 + (e / cap) * (bx1 - bx0);
+	d.rect({ x: bx0, y: by, w: bx1 - bx0, h: bh, fill: 'surface', stroke: 'borderStrong', rx: 8, dash: '4 4' });
+	let e = 0;
+	const seg = (w, fill, op) => { d.rect({ x: X(e) + 1, y: by + 3, w: X(e + w) - X(e) - 2, h: bh - 6, fill, stroke: 'none', rx: 4, opacity: op }); e += w; };
+	for (let i = 0; i < 13; i++) seg(1, 'accent', 0.85);
+	const s1 = e; for (let i = 0; i < 4; i++) seg(0.5, 'purple', 0.8);
+	const s2 = e; seg(13, 'amber', 0.75);
+	const used = e;
+	[[0, 13, 'accent', '13 weekly builds · ε = 1 each'], [s1, s2, 'purple', '4 DP-service queries'], [s2, used, 'amber', 'Rebuild of history after classifier v2 · 13']].forEach(([a, b2, c, t], i) => {
+		d.line({ pts: [[X(a) + 2, by + bh + 8], [X(b2) - 2, by + bh + 8]], color: c, sw: 2 });
+		d.text({ x: (X(a) + X(b2)) / 2, y: by + bh + 26 + (i === 1 ? 16 : 0), text: t, size: 11.5, weight: 600, color: c, anchor: 'middle' });
+	});
+	d.line({ pts: [[X(cap), by - 14], [X(cap), by + bh + 4]], color: 'red', sw: 2 });
+	d.label({ x: X(cap) - 6, y: by - 18, text: `spent ${used} of a budget of ${cap} for the period`, color: 'red', anchor: 'end' });
+	const cy = 236, cw = (CW - 2 * 14) / 3;
+	const cards = [
+		['green', 'Costs nothing', 'Reading the gold table, computing rates, margins and differences, and asking the same question again. Post-processing of noisy output spends no budget.'],
+		['amber', 'Costs as much as the quarter', 'Rebuilding history re-releases every week it touches. Reclassifying thirteen weeks spends thirteen, so a new classifier version is a budget decision.'],
+		['red', 'Refunds nothing', 'Retiring version 1 stops new reads, but what was released from it stays counted. The accountant composes every version ever released.'],
+	];
+	cards.forEach(([tone, t, b2], i) => d.box({ x: L + i * (cw + 14), y: cy, w: cw, h: 128, tone, title: t, body: b2, align: 'left', valign: 'top', ts: 13, bs: 11.5 }));
+	d.text({ x: L, y: 398, text: 'When the account is empty, fine-grained releases pause until the next period. Simple addition is shown; the accountant uses the tightest valid bound.', size: 11.5, color: 'muted', maxW: CW });
+	return d;
+}
+
+// ---------------------------------------------------------------------------
+// 34 · Spending budget safely: a transaction, not a counter
+// ---------------------------------------------------------------------------
+function dTxn() {
+	const d = new Diagram('34-budget-transaction', W, 520,
+		'Spending budget safely: a transaction, not a counter',
+		'A shared counter lets two agents overspend together. A reservation cannot.');
+	const steps = [
+		['Reserve', 'Atomically hold the cost, keyed by the request id. Refuse if the account cannot cover it.'],
+		['Execute', 'Run the approved mechanism. Noise is drawn here.'],
+		['Commit', 'Record the actual spend with the receipt or build record.'],
+		['Reconcile', 'Settle retries, failures and abandoned requests.'],
+	];
+	const sw = (CW - 3 * 26) / 4;
+	steps.forEach(([t, b2], i) => {
+		const x = L + i * (sw + 26);
+		d.box({ x, y: 92, w: sw, h: 104, tone: i === 1 ? 'amber' : 'accent', title: t, body: b2, badge: i + 1, align: 'left', valign: 'top', ts: 13.5, bs: 11.5 });
+		if (i < 3) d.arrow({ pts: [[x + sw + 3, 144], [x + sw + 23, 144]], color: 'accent' });
+	});
+	// race panel
+	const ry = 222, rw = 388;
+	d.rect({ x: L, y: ry, w: rw, h: 228, fill: 'surface', stroke: 'border', rx: 12 });
+	d.eyebrow({ x: L + 16, y: ry + 24, text: 'The race, with and without a reservation' });
+	d.text({ x: L + 16, y: ry + 48, text: 'Budget left: ε = 0.5. Agents A and B each need 0.4, at once.', size: 12, weight: 600, color: 'text', maxW: rw - 32 });
+	d.box({ x: L + 16, y: ry + 66, w: rw - 32, h: 62, tone: 'red', title: 'Shared counter', body: 'Both read 0.5, both run, 0.8 is spent. Overspent.', align: 'left', ts: 12.5, bs: 11.5 });
+	d.box({ x: L + 16, y: ry + 140, w: rw - 32, h: 72, tone: 'green', title: 'Atomic reservation', body: 'A reserves 0.4, leaving 0.1. B\'s reservation is refused; B waits for the next period.', align: 'left', ts: 12.5, bs: 11.5 });
+	// rules
+	const rx = L + rw + 18, rrw = R - rx;
+	d.eyebrow({ x: rx, y: ry + 24, text: 'Three rules the accountant enforces' });
+	const rules = [
+		['green', 'A retry with the same request id', 'returns the first result; it never draws new noise or spends twice.'],
+		['green', 'A failure before noise is drawn', 'is refunded: nothing was released, nothing was learned.'],
+		['red', 'A failure after noise is drawn', 'is charged. Nobody can prove the noisy result was never seen.'],
+	];
+	rules.forEach(([tone, t, b2], i) => d.box({ x: rx, y: ry + 38 + i * 64, w: rrw, h: 56, tone, title: t, body: b2, align: 'left', ts: 12.5, bs: 11.5, pad: 12 }));
+	d.text({ x: L, y: 480, text: 'Applies wherever budget is actually spent: gold-table builds and managed DP-service queries. Gold-table reads spend nothing.', size: 11.5, color: 'muted', maxW: CW });
+	d.text({ x: L, y: 500, text: 'A region that cannot reach the accountant cannot reserve, so it releases nothing that needs budget.', size: 11.5, color: 'muted', maxW: CW });
+	return d;
+}
+
+// ---------------------------------------------------------------------------
+const diagrams = [dQuestion, dCollapse, dGaps, dCombination, dBoundary, dTrace, dTables, dTwoSpaces, dEmbedding, dSpace, dBuild, dThemes, dClassifier, dGold, dNoise, dMath, dKinds, dContract, dAnswer, dCard, dRuntime, dScope, dMatch, dMemory, dRouter, dSystem, dClosed, dSubgraph, dFiveQuestions, dTwoGateways, dLaplace, dNoiseScale, dBudget, dTxn];
 
 mkdirSync(PUBLIC_DIR, { recursive: true });
 [dHero, ...diagrams].forEach((make, idx) => {

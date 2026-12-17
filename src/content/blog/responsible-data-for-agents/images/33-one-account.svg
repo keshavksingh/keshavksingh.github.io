@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" width="860" height="430" role="img" aria-label="One privacy account per patient, many ways to spend it" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#64748b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#2563eb"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#15803d"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#c62828"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b45309"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#0f172a"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b6c1cf"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.07"/></filter></defs>
+<rect width="860" height="430" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">One privacy account per patient, many ways to spend it</text><text x="28" y="62" font-size="13" fill="#64748b">An illustrative quarter. Every release charges every patient it could include, present or not.</text>
+<rect x="32" y="118" width="796" height="46" rx="8" fill="#f8fafc" stroke="#b6c1cf" stroke-width="1.25" stroke-dasharray="4 4"/>
+<rect x="33" y="121" width="24.53333333333333" height="40" rx="4" fill="#2563eb" stroke="none" stroke-width="1.25" fill-opacity="0.85"/>
+<rect x="59.53333333333333" y="121" width="24.53333333333333" height="40" rx="4" fill="#2563eb" stroke="none" stroke-width="1.25" fill-opacity="0.85"/>
+<rect x="86.06666666666666" y="121" width="24.533333333333346" height="40" rx="4" fill="#2563eb" stroke="none" stroke-width="1.25" fill-opacity="0.85"/>
+<rect x="112.60000000000001" y="121" width="24.533333333333317" height="40" rx="4" fill="#2563eb" stroke="none" stroke-width="1.25" fill-opacity="0.85"/>
+<rect x="139.13333333333333" y="121" width="24.53333333333333" height="40" rx="4" fill="#2563eb" stroke="none" stroke-width="1.25" fill-opacity="0.85"/>
+<rect x="165.66666666666666" y="121" width="24.53333333333336" height="40" rx="4" fill="#2563eb" stroke="none" stroke-width="1.25" fill-opacity="0.85"/>
+<rect x="192.20000000000002" y="121" width="24.53333333333333" height="40" rx="4" fill="#2563eb" stroke="none" stroke-width="1.25" fill-opacity="0.85"/>
+<rect x="218.73333333333335" y="121" width="24.533333333333303" height="40" rx="4" fill="#2563eb" stroke="none" stroke-width="1.25" fill-opacity="0.85"/>
+<rect x="245.26666666666665" y="121" width="24.533333333333303" height="40" rx="4" fill="#2563eb" stroke="none" stroke-width="1.25" fill-opacity="0.85"/>
+<rect x="271.79999999999995" y="121" width="24.53333333333336" height="40" rx="4" fill="#2563eb" stroke="none" stroke-width="1.25" fill-opacity="0.85"/>
+<rect x="298.3333333333333" y="121" width="24.53333333333336" height="40" rx="4" fill="#2563eb" stroke="none" stroke-width="1.25" fill-opacity="0.85"/>
+<rect x="324.8666666666667" y="121" width="24.53333333333336" height="40" rx="4" fill="#2563eb" stroke="none" stroke-width="1.25" fill-opacity="0.85"/>
+<rect x="351.40000000000003" y="121" width="24.533333333333303" height="40" rx="4" fill="#2563eb" stroke="none" stroke-width="1.25" fill-opacity="0.85"/>
+<rect x="377.93333333333334" y="121" width="11.266666666666652" height="40" rx="4" fill="#6d28d9" stroke="none" stroke-width="1.25" fill-opacity="0.8"/>
+<rect x="391.2" y="121" width="11.266666666666708" height="40" rx="4" fill="#6d28d9" stroke="none" stroke-width="1.25" fill-opacity="0.8"/>
+<rect x="404.4666666666667" y="121" width="11.266666666666652" height="40" rx="4" fill="#6d28d9" stroke="none" stroke-width="1.25" fill-opacity="0.8"/>
+<rect x="417.73333333333335" y="121" width="11.266666666666652" height="40" rx="4" fill="#6d28d9" stroke="none" stroke-width="1.25" fill-opacity="0.8"/>
+<rect x="431" y="121" width="342.9333333333334" height="40" rx="4" fill="#b45309" stroke="none" stroke-width="1.25" fill-opacity="0.75"/>
+<path d="M34,172 L374.93333333333334,172" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="204.46666666666667" y="190.0" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle">13 weekly builds · ε = 1 each</text>
+<path d="M378.93333333333334,172 L428,172" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="403.4666666666667" y="206.0" font-size="11.5" font-weight="600" fill="#6d28d9" text-anchor="middle">4 DP-service queries</text>
+<path d="M432,172 L772.9333333333334,172" fill="none" stroke="#b45309" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="602.4666666666667" y="190.0" font-size="11.5" font-weight="600" fill="#b45309" text-anchor="middle">Rebuild of history after classifier v2 · 13</text>
+<path d="M828,104 L828,168" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="579.9" y="85.0" width="242.1" height="19.5" rx="9.75" fill="#ffffff"/>
+<text x="700.9" y="100" font-size="11.5" font-weight="600" fill="#c62828" text-anchor="middle">spent 28 of a budget of 30 for the period</text>
+<rect x="28" y="236" width="258.6666666666667" height="128" rx="10" fill="#e7f7ec" stroke="#15803d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="42" y="262.0" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">Costs nothing</text>
+<text x="42" y="283.8" font-size="11.5" fill="#334155" text-anchor="start">Reading the gold table, computing rates,</text>
+<text x="42" y="300.5" font-size="11.5" fill="#334155" text-anchor="start">margins and differences, and asking the</text>
+<text x="42" y="317.2" font-size="11.5" fill="#334155" text-anchor="start">same question again. Post-processing of</text>
+<text x="42" y="333.9" font-size="11.5" fill="#334155" text-anchor="start">noisy output spends no budget.</text>
+<rect x="300.6666666666667" y="236" width="258.6666666666667" height="128" rx="10" fill="#fdf3e1" stroke="#b45309" stroke-width="1.25" filter="url(#sh)"/>
+<text x="314.6666666666667" y="262.0" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">Costs as much as the quarter</text>
+<text x="314.6666666666667" y="283.8" font-size="11.5" fill="#334155" text-anchor="start">Rebuilding history re-releases every week</text>
+<text x="314.6666666666667" y="300.5" font-size="11.5" fill="#334155" text-anchor="start">it touches. Reclassifying thirteen weeks</text>
+<text x="314.6666666666667" y="317.2" font-size="11.5" fill="#334155" text-anchor="start">spends thirteen, so a new classifier version</text>
+<text x="314.6666666666667" y="333.9" font-size="11.5" fill="#334155" text-anchor="start">is a budget decision.</text>
+<rect x="573.3333333333334" y="236" width="258.6666666666667" height="128" rx="10" fill="#fdecec" stroke="#c62828" stroke-width="1.25" filter="url(#sh)"/>
+<text x="587.3333333333334" y="262.0" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">Refunds nothing</text>
+<text x="587.3333333333334" y="283.8" font-size="11.5" fill="#334155" text-anchor="start">Retiring version 1 stops new reads, but</text>
+<text x="587.3333333333334" y="300.5" font-size="11.5" fill="#334155" text-anchor="start">what was released from it stays counted.</text>
+<text x="587.3333333333334" y="317.2" font-size="11.5" fill="#334155" text-anchor="start">The accountant composes every version</text>
+<text x="587.3333333333334" y="333.9" font-size="11.5" fill="#334155" text-anchor="start">ever released.</text>
+<text x="28" y="398.0" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">When the account is empty, fine-grained releases pause until the next period. Simple addition is shown; the accountant uses the tightest valid bound.</text>
+</svg>
