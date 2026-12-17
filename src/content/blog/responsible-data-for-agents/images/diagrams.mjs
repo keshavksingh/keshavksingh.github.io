@@ -658,7 +658,7 @@ function dMemory() {
 	[['Retain', 'memory, on the label\'s expiry'], ['Share', 'only where purpose and class allow'], ['Act', 'decided separately from the read']].forEach(([t, b], i) => {
 		d.box({ x: rx + 14, y: 142 + i * 78, w: rw - 28, h: 66, tone: 'card', title: t, body: b, ts: 13, bs: 11.5, pad: 8 });
 	});
-	d.text({ x: W / 2, y: 446, text: 'Labels are set at release. Anything derived inherits the strictest released label.', size: 13, weight: 700, color: 'accent', anchor: 'middle' });
+	d.text({ x: W / 2, y: 446, text: 'Labels are set at release. Anything derived inherits at least the strictest released label.', size: 13, weight: 700, color: 'accent', anchor: 'middle' });
 	d.text({ x: W / 2, y: 468, text: 'Revoking a source cannot retract a derivative that already left, but its receipt can find it.', size: 12, color: 'muted', anchor: 'middle' });
 	return d;
 }
@@ -1122,7 +1122,7 @@ function dNoise() {
 	const by = 318;
 	const bh = 100;
 	const bw = (CW - 16) / 2;
-	d.box({ x: L, y: by, w: bw, h: bh, tone: 'card', title: 'Why noise protects a patient', body: "Adding or removing any one patient moves a published number by less than the noise does, so no output can shift the odds about that patient by more than a small, fixed factor.", align: 'left', valign: 'top', ts: 13.5, bs: 11.5 });
+	d.box({ x: L, y: by, w: bw, h: bh, tone: 'card', title: 'Why noise protects a patient', body: "Each patient's contribution is bounded, then noise scaled to that bound is added, so any output is almost equally likely with or without that patient.", align: 'left', valign: 'top', ts: 13.5, bs: 11.5 });
 	d.box({ x: L + bw + 16, y: by, w: bw, h: bh, tone: 'card', title: 'Where the margin comes from', body: 'The margin combines sampling error with the published noise scale: −2.1 ± 0.8 at CL-12. At this size, sampling error dominates; noise matters most for small cells.', align: 'left', valign: 'top', ts: 13.5, bs: 11.5 });
 	return d;
 }
@@ -1393,7 +1393,7 @@ function dMath() {
 	panel(3, 'The margin Priya sees', (x, y) => {
 		eq(x + 30, y + 80, 'r̂ = ẽ / ñ ,      d̂ = r̂_{callback} − r̂_{standard}', 15);
 		eq(x + 30, y + 114, 'margin ≈ ± 1.96 · √( Σ [ r(1−r)/n  +  k·2b^{2}/n^{2} ] )', 14.5);
-		d.text({ x: x + 30, y: y + 134, text: 'sampling error + noise from k summed weekly cells', size: 11.5, color: 'muted' });
+		d.text({ x: x + 30, y: y + 134, text: 'sampling (threads as independent) + noise from k weekly cells', size: 11.5, color: 'muted' });
 		d.text({ x: x + 16, y: y + 168, text: 'CL-12, last quarter: rates 8.0% vs 10.1%, n = 15,000 and 10,000, k = 13 weeks.', size: 12, color: 'body', maxW: cw - 32 });
 		d.text({ x: x + 16, y: y + 214, text: 'd̂ = −2.1 points: sampling ± 0.73, noise ± 0.24, combined ± 0.77.', size: 12, weight: 600, color: 'green', maxW: cw - 32 });
 	});
@@ -1520,7 +1520,7 @@ function dSubgraph() {
 	node(2, 3, 'pharmacy_claims', 'new');
 	d.label({ x: (c[0] + nw + c[1]) / 2, y: (ry[1] + nh + ry[2]) / 2 + 4, text: '✕ not composable', color: 'red', bg: 'redSoft', size: 10.5 });
 	d.label({ x: c[1] + nw / 2, y: ry[3] + nh / 2 + 4.5, text: 'new edge: impact check', color: 'amber', bg: 'amberSoft', size: 10.5 });
-	d.text({ x: c[2] + nw / 2, y: 160, text: 'outside: never scored or named', size: 10.5, color: 'muted', anchor: 'middle', weight: 600 });
+	d.text({ x: c[2] + nw / 2, y: 160, text: 'outside: not shown, not counted', size: 10.5, color: 'muted', anchor: 'middle', weight: 600 });
 
 	// rules panel
 	const px = c[2] + nw + 22, pw = R - px;

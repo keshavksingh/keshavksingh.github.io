@@ -41,9 +41,9 @@
 <text x="678" y="284.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="start">below the threshold of 20</text>
 <rect x="28" y="318" width="394" height="100" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
 <text x="42" y="344.4" font-size="13.5" font-weight="700" fill="#f2f2f2" text-anchor="start">Why noise protects a patient</text>
-<text x="42" y="366.5" font-size="11.5" fill="#d4d4d4" text-anchor="start">Adding or removing any one patient moves a published number by</text>
-<text x="42" y="383.1" font-size="11.5" fill="#d4d4d4" text-anchor="start">less than the noise does, so no output can shift the odds about that</text>
-<text x="42" y="399.8" font-size="11.5" fill="#d4d4d4" text-anchor="start">patient by more than a small, fixed factor.</text>
+<text x="42" y="366.5" font-size="11.5" fill="#d4d4d4" text-anchor="start">Each patient's contribution is bounded, then noise scaled to that</text>
+<text x="42" y="383.1" font-size="11.5" fill="#d4d4d4" text-anchor="start">bound is added, so any output is almost equally likely with or without</text>
+<text x="42" y="399.8" font-size="11.5" fill="#d4d4d4" text-anchor="start">that patient.</text>
 <rect x="438" y="318" width="394" height="100" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
 <text x="452" y="344.4" font-size="13.5" font-weight="700" fill="#f2f2f2" text-anchor="start">Where the margin comes from</text>
 <text x="452" y="366.5" font-size="11.5" fill="#d4d4d4" text-anchor="start">The margin combines sampling error with the published noise scale:</text>
