@@ -1,29 +1,482 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/BlogPost.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+
+// Three essays chosen by hand, with blurbs written for this page.
+const PICKS: [string, string, string][] = [
+	['knowledge-transformation', 'From Data Catalogs to Context Control Planes', 'A white paper on the layer that governs what agents understand, not only what they can access.'],
+	['responsible-data-for-agents', 'Responsible Data for Agentic Systems', 'One question about patient data, followed end to end: how an agent answers it without ever receiving a row.'],
+	['evals-without-goodhart', 'Evals Without Goodhart', 'Four production AI systems, four eval disciplines, and how to measure without turning metrics into targets.'],
+];
+const posts = await getCollection('blog');
+const essays = PICKS.map(([id, title, blurb]) => {
+	const post = posts.find((x) => x.id === id);
+	if (!post) throw new Error(`About page: no blog post with id ${id}`);
+	return { id, title, blurb, date: post.data.pubDate };
+});
+
+// ---------------------------------------------------------------------------
+// The executable architecture stack: three isometric layers, drawn here so the
+// geometry stays exact. Colours are fixed: the figure is a dark blueprint panel
+// in both themes.
+// ---------------------------------------------------------------------------
+const K = { slate: '#86a6d4', amber: '#f2b84b', green: '#4fd1a1', blue: '#5b9cff', ink: '#e6edf3', muted: '#8b98a9' };
+const CX = 560, A = 236, B = 118, T = 9;
+const LAYERS = [
+	{ n: 1, cy: 476, col: K.slate, name: '1 · DATA FOUNDATION', sub: 'data products · Lakehouse · quality gates' },
+	{ n: 2, cy: 308, col: K.amber, name: '2 · GOVERNED CONTEXT RUNTIME', sub: 'policy, privacy and evidence on every call' },
+	{ n: 3, cy: 140, col: K.green, name: '3 · AGENTIC HARNESS', sub: 'agents · tool contracts · guardrails' },
+];
+const f = (v: number) => v.toFixed(1);
+const P = (cy: number, p: number, q: number): [number, number] => [CX + (p - q) * A, cy + (p + q) * B];
+
+const GLYPH: Record<string, string> = {
+	person: '<circle cx="0" cy="-3" r="3"/><path d="M-6 6 q6 -7 12 0"/>',
+	robot: '<rect x="-6" y="-4" width="12" height="9" rx="2"/><circle cx="-2.5" cy="0.5" r="1"/><circle cx="2.5" cy="0.5" r="1"/><path d="M0 -4 v-3"/>',
+	loop: '<path d="M5 -1 a5 5 0 1 1 -2 -4"/><path d="M3 -8 l0.5 3.5 l-3.5 0.5"/>',
+	search: '<circle cx="-1" cy="-1" r="4.5"/><path d="M2.5 2.5 l4 4"/>',
+	chip: '<rect x="-5" y="-5" width="10" height="10" rx="1.5"/><path d="M-2 -5 v-3 M2 -5 v-3 M-2 5 v3 M2 5 v3 M-5 -2 h-3 M-5 2 h-3 M5 -2 h3 M5 2 h3"/>',
+	code: '<path d="M-2 -5 l-5 5 l5 5 M2 -5 l5 5 l-5 5"/>',
+	doc: '<rect x="-5" y="-6" width="10" height="12" rx="1.5"/><path d="M-2.5 -2 h5 M-2.5 1 h5 M-2.5 4 h3"/>',
+	wrench: '<path d="M-6 6 l7 -7"/><circle cx="3" cy="-3" r="3.2"/>',
+	layers: '<path d="M0 -6 l7 3.5 l-7 3.5 l-7 -3.5 z"/><path d="M-7 1.5 l7 3.5 l7 -3.5"/>',
+	lock: '<rect x="-5" y="-1" width="10" height="8" rx="1.5"/><path d="M-3 -1 v-3 a3 3 0 0 1 6 0 v3"/>',
+	binary: '<path d="M-6 -4 v8 M-2 -4 h3 v8 h-3 z M4 -4 v8"/>',
+	evidence: '<rect x="-5" y="-6" width="10" height="12" rx="1.5"/><path d="M-2.5 0.5 l2 2 l3.5 -4"/>',
+	check: '<path d="M-5 0 l3.5 3.5 l6.5 -7"/>',
+	db: '<ellipse cx="0" cy="-5" rx="6" ry="2.4"/><path d="M-6 -5 v10 a6 2.4 0 0 0 12 0 v-10 M-6 0 a6 2.4 0 0 0 12 0"/>',
+	net: '<circle cx="0" cy="0" r="2"/><circle cx="8" cy="0" r="2"/><circle cx="-8" cy="0" r="2"/><circle cx="4" cy="-7" r="2"/><circle cx="-4" cy="-7" r="2"/><circle cx="4" cy="7" r="2"/><circle cx="-4" cy="7" r="2"/><path d="M2 0 h4 M-2 0 h-4 M1 -1.7 l2 -3.6 M-1 -1.7 l-2 -3.6 M1 1.7 l2 3.6 M-1 1.7 l-2 3.6 M-2 -7 h4 M-2 7 h4 M6 -1.7 l-1 -3.6 M-6 -1.7 l1 -3.6 M6 1.7 l-1 3.6 M-6 1.7 l1 3.6"/>',
+};
+const glyph = (name: string, x: number, y: number, col: string, s = 1) =>
+	`<g class="gl" transform="translate(${f(x)} ${f(y)}) scale(${s})" stroke="${col}">${GLYPH[name]}</g>`;
+const rhomb = (x: number, y: number, a: number, b: number, t: number) => ({
+	top: `M${f(x)} ${f(y - b)} L${f(x + a)} ${f(y)} L${f(x)} ${f(y + b)} L${f(x - a)} ${f(y)} Z`,
+	left: `M${f(x - a)} ${f(y)} L${f(x)} ${f(y + b)} L${f(x)} ${f(y + b + t)} L${f(x - a)} ${f(y + t)} Z`,
+	right: `M${f(x)} ${f(y + b)} L${f(x + a)} ${f(y)} L${f(x + a)} ${f(y + t)} L${f(x)} ${f(y + b + t)} Z`,
+});
+const tile = (cy: number, p: number, q: number, col: string, g: string) => {
+	const [x, y] = P(cy, p, q), r = rhomb(x, y - 4, 26, 13, 6);
+	return `<g class="tile"><path d="${r.left}" fill="${col}" fill-opacity=".28" stroke="${col}" stroke-opacity=".6"/><path d="${r.right}" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-opacity=".6"/><path d="${r.top}" fill="${col}" fill-opacity=".14" stroke="${col}"/>${glyph(g, x, y - 5, col, 0.95)}</g>`;
+};
+const line = (a: [number, number], b: [number, number], col: string, cls = '', op = 0.7) =>
+	`<line class="${cls}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${col}" stroke-opacity="${op}"/>`;
+const packet = (a: [number, number], b: [number, number], col: string, delay: number, dur = 3.2, r = 3) =>
+	`<circle class="pk" cx="${f(a[0])}" cy="${f(a[1])}" r="${r}" fill="${col}" style="--dx:${f(b[0] - a[0])}px;--dy:${f(b[1] - a[1])}px;animation-duration:${dur}s;animation-delay:${delay}s"/>`;
+const plane = (L: (typeof LAYERS)[number]) => {
+	const r = rhomb(CX, L.cy, A, B, T);
+	let g = '';
+	for (const v of [-0.25, 0, 0.25]) {
+		g += line(P(L.cy, v, -0.5), P(L.cy, v, 0.5), L.col, 'pg', 0.1) + line(P(L.cy, -0.5, v), P(L.cy, 0.5, v), L.col, 'pg', 0.1);
+	}
+	return `<path d="${r.left}" fill="${L.col}" fill-opacity=".16" stroke="${L.col}" stroke-opacity=".55"/><path d="${r.right}" fill="${L.col}" fill-opacity=".09" stroke="${L.col}" stroke-opacity=".55"/><path class="face" d="${r.top}" fill="#131a24" fill-opacity=".92" stroke="${L.col}" stroke-width="1.6"/>${g}`;
+};
+
+// Layer 1: data foundation
+const L1 = LAYERS[0], L2 = LAYERS[1], L3 = LAYERS[2];
+const net = P(L1.cy, -0.27, 0.1), lake = P(L1.cy, -0.02, -0.02), gate = P(L1.cy, 0.17, 0.17);
+const dbR = P(L1.cy, 0.34, 0.02), dbB = P(L1.cy, 0.03, 0.34), dbT = P(L1.cy, -0.03, -0.33);
+let lakeGrid = '';
+for (let v = -0.12; v <= 0.121; v += 0.06) {
+	lakeGrid += line(P(L1.cy, v - 0.02, -0.14), P(L1.cy, v - 0.02, 0.1), L1.col, '', 0.55) + line(P(L1.cy, -0.14, v - 0.02), P(L1.cy, 0.1, v - 0.02), L1.col, '', 0.55);
+}
+const layer1 = `<g class="lyr" data-layer="1">${plane(L1)}${lakeGrid}
+	${line(net, lake, L1.col, 'flow')}${line(lake, gate, L1.col, 'flow')}${line(gate, dbR, K.green, 'flow')}${line(gate, dbB, K.green, 'flow')}${line(dbT, lake, L1.col, 'flow')}
+	${glyph('net', net[0], net[1], L1.col, 1.5)}${glyph('db', dbR[0], dbR[1] - 6, L1.col, 1.5)}${glyph('db', dbB[0], dbB[1] - 6, L1.col, 1.5)}${glyph('db', dbT[0], dbT[1] - 6, L1.col, 1.5)}
+	${tile(L1.cy, 0.17, 0.17, K.green, 'check')}
+	${packet(net, lake, L1.col, 0)}${packet(dbT, lake, L1.col, -1.2)}${packet(lake, gate, L1.col, -0.6)}${packet(gate, dbR, K.green, -1.6)}${packet(gate, dbB, K.green, -2.4)}
+</g>`;
+
+// connectors 1 -> 2
+const up = (from: number, to: number, x: number, col: string, delay: number) =>
+	`<line class="rise" x1="${f(x)}" y1="${f(from)}" x2="${f(x)}" y2="${f(to)}" stroke="${col}" stroke-opacity=".45"/>${packet([x, from], [x, to], col, delay, 2.6, 2.6)}`;
+const conn12 = up(L1.cy, L2.cy, CX, L1.col, 0) + up(L1.cy, L2.cy, CX - 0.6 * A, L1.col, -1.3) + up(L1.cy, L2.cy, CX + 0.6 * A, L1.col, -0.7);
+
+// Layer 2: governed context runtime
+const ctx = P(L2.cy, -0.33, -0.02), perm = P(L2.cy, -0.02, -0.33), cls = P(L2.cy, 0.33, 0.02), evd = P(L2.cy, 0.02, 0.33);
+const sh1 = P(L2.cy, -0.11, 0.13), sh2 = P(L2.cy, 0.13, -0.11);
+const shield = (x: number, y: number, d: number) =>
+	`<g class="shield" style="animation-delay:${d}s" transform="translate(${f(x)} ${f(y - 14)}) scale(1.9)"><path d="M0 -9 L-8 -5 V1 C-8 6 -4 9 0 10 Z" fill="${K.blue}" fill-opacity=".35" stroke="${K.blue}" stroke-width="1"/><path d="M0 -9 L8 -5 V1 C8 6 4 9 0 10 Z" fill="${K.amber}" fill-opacity=".35" stroke="${K.amber}" stroke-width="1"/><path d="M-3.2 0.5 l2.2 2.2 l4 -4.5" fill="none" stroke="${K.ink}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const layer2 = `<g class="lyr" data-layer="2">${plane(L2)}
+	${line(ctx, sh1, L2.col, 'flow')}${line(sh1, evd, L2.col, 'flow')}${line(perm, sh2, L2.col, 'flow')}${line(sh2, cls, L2.col, 'flow')}${line(sh1, sh2, L2.col, 'flow', 0.4)}
+	${tile(L2.cy, -0.33, -0.02, L2.col, 'layers')}${tile(L2.cy, -0.02, -0.33, L2.col, 'lock')}${tile(L2.cy, 0.33, 0.02, L2.col, 'binary')}${tile(L2.cy, 0.02, 0.33, L2.col, 'evidence')}
+	${packet(ctx, sh1, L2.col, 0)}${packet(sh1, evd, L2.col, -1.6)}${packet(perm, sh2, L2.col, -0.8)}${packet(sh2, cls, L2.col, -2.4)}
+	${shield(sh1[0], sh1[1], 0)}${shield(sh2[0], sh2[1], -1.4)}
+</g>`;
+
+const conn23 = up(L2.cy, L3.cy, CX, L2.col, -0.4) + up(L2.cy, L3.cy, CX - 0.6 * A, L2.col, -1.7) + up(L2.cy, L3.cy, CX + 0.6 * A, L2.col, -1.0);
+
+// Layer 3: agentic harness
+const ring: [number, string][] = [[225, 'person'], [270, 'loop'], [315, 'search'], [0, 'code'], [45, 'evidence'], [90, 'wrench'], [135, 'robot'], [180, 'robot']];
+const core = P(L3.cy, 0, 0);
+const nodes = ring.map(([deg, g]) => {
+	const t = (deg * Math.PI) / 180;
+	return { g, p: 0.31 * Math.cos(t), q: 0.31 * Math.sin(t), xy: P(L3.cy, 0.31 * Math.cos(t), 0.31 * Math.sin(t)) };
+});
+let edges = '', ringEdges = '', pk3 = '';
+nodes.forEach((nd, i) => {
+	edges += line(core, nd.xy, L3.col, 'flow', 0.55);
+	const nx = nodes[(i + 1) % nodes.length];
+	ringEdges += line(nd.xy, nx.xy, L3.col, '', 0.22);
+	if (i % 2 === 0) pk3 += packet(core, nd.xy, L3.col, -i * 0.5, 2.8);
+	else pk3 += packet(nd.xy, core, K.ink, -i * 0.45, 2.8, 2.4);
+});
+const layer3 = `<g class="lyr" data-layer="3">${plane(L3)}${ringEdges}${edges}${pk3}
+	${nodes.map((nd) => tile(L3.cy, nd.p, nd.q, L3.col, nd.g)).join('')}
+	<g class="core">${tile(L3.cy, 0, 0, L3.col, 'chip')}</g>
+</g>`;
+
+// labels, left of each plane
+const labels = LAYERS.map((L) => {
+	const y = L.cy;
+	return `<g class="lb" data-layer="${L.n}"><line x1="300" y1="${y}" x2="${CX - A - 8}" y2="${y}" stroke="${L.col}" stroke-opacity=".6"/><text class="lb-name" x="292" y="${y + 1}" fill="${L.col}" text-anchor="end">${L.name}</text><text class="lb-sub" x="292" y="${y + 20}" fill="${K.muted}" text-anchor="end">${L.sub}</text></g>`;
+}).join('');
+
+const W = 860, H = 620;
+let bgGrid = '';
+for (let x = 20; x < W; x += 40) bgGrid += `<line x1="${x}" y1="0" x2="${x}" y2="${H}"/>`;
+for (let y = 20; y < H; y += 40) bgGrid += `<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`;
+const stackSvg = `<defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect class="panel" x="0" y="0" width="${W}" height="${H}" rx="16" fill="#0d1117"/><g class="bg-grid" stroke="#1b2330">${bgGrid}</g>${layer1}${conn12}${layer2}${conn23}${layer3}${labels}`;
 ---
 
 <Layout
 	title="About"
-	description="About Keshav Singh"
+	description="Keshav Singh, Staff Data & AI Architect. 19 years building data foundations, governance and governed agentic AI. Responsible AI, engineered."
 	pubDate={new Date('2026-06-01')}
+	page
 >
-	<p>
-		I'm a Staff Data & AI Engineer working at the intersection of distributed systems, data platforms, generative AI, regulatory compliance, and governance. I architect and build the platforms that make Data & AI trustworthy at enterprise scale — context governance, data classification, anonymization, and policy enforcement data systems operating across the enterprise.
-	</p>
+	<div class="about">
+		<p class="hero-line">Models create possibilities. <span>Engineering</span> determines what survives reality.</p>
 
-	<p>
-		I established an enterprise-wide data platform, built and shipped an ML/AI platform from the ground up, and led the development of a SaaS data governance product on Azure — data quality, data estate health, and compliance capabilities used by enterprises worldwide.
-	</p>
+		<p class="lead">
+			I architect the data, distributed systems and governance foundations that make AI trustworthy in production. For 19 years, I have built enterprise-scale platforms where correctness, resilience, privacy and trust are engineering requirements, because being right most of the time is not a passing grade.
+		</p>
 
-	<p>
-		I envision, architect, and ship data + AI systems, platforms, and products.
-	</p>
+		<figure class="stack" data-active="">
+			<svg viewBox="0 0 860 620" role="img" aria-labelledby="stack-title stack-desc">
+				<title id="stack-title">The executable architecture stack</title>
+				<desc id="stack-desc">Three stacked isometric layers. At the bottom, the data foundation: domain-owned data products and a Lakehouse, with a quality gate that passes only verified data onward. In the middle, the governed context runtime: context assembly, permission checks, classification and an evidence trail, with policy and privacy shields on every path. At the top, the agentic harness: agents, tools and reviewers wired through a controlled core, each acting only through contracts. Data rises from each layer to the one above it.</desc>
+				<Fragment set:html={stackSvg} />
+			</svg>
+			<figcaption>Each layer is the one the next stands on.</figcaption>
+		</figure>
 
-	<p><em>Build | Teach | Lead</em></p>
+		<h2>One problem, three layers</h2>
 
-	<p>
-		Find me on <a href="https://github.com/keshavksingh">GitHub</a>,
-		<a href="https://www.linkedin.com/in/keshavksingh">LinkedIn</a>, and
-		<a href="https://medium.com/@masterkeshav">Medium</a>.
-	</p>
+		<p>
+			My career has been one problem worked from the ground up: what it takes for a system to be trusted with data. Eleven years at Microsoft, rising to Director of Data &amp; AI Architecture, built the foundation and the gates that decide what may be relied on. At Apple I build the runtime that executes policy and privacy on every call. The harness on top is where agents meet both, and I have built that too.
+		</p>
+
+		<div class="layers">
+			<section class="layer" data-layer="1" tabindex="0">
+				<p class="layer-eyebrow">Layer 01 · Data Foundation</p>
+				<h3>Data an enterprise can depend on</h3>
+				<dl>
+					<dt>Impact</dt>
+					<dd>Architected Microsoft's internal Enterprise Data Lake as a decentralized, federated platform before Data Mesh had a name, and built Galaxy OneML, an enterprise ML platform. As a Principal Founding Engineer on Microsoft Purview, architected two of its three core pillars, Data Estate Health and Data Quality, from 0→1 to global enterprise production, and drove usage-based monetization around governed assets and queries.</dd>
+					<dt>Architecture</dt>
+					<dd>Domain-owned data products and a Lakehouse, with quality and estate-health gates that decide what systems may rely on.</dd>
+				</dl>
+				<ul class="chips">
+					<li>Data products</li><li>Lakehouse</li><li>Spark</li><li>Flink</li><li>Delta</li><li>Data Quality</li><li>Data Estate Health</li><li>Federated governance</li>
+				</ul>
+			</section>
+
+			<section class="layer" data-layer="2" tabindex="0">
+				<p class="layer-eyebrow">Layer 02 · Governed Context Runtime</p>
+				<h3>Policy and privacy, executed on every call</h3>
+				<dl>
+					<dt>Impact</dt>
+					<dd>At Apple, as Staff Data &amp; AI Distributed Systems Architect for App Store Data, turning complex regulatory and privacy mandates into deterministic runtime controls.</dd>
+					<dt>Architecture</dt>
+					<dd>Context assembly, classification, anonymization, purpose and permission checks on every call, and immutable evidence trails.</dd>
+				</dl>
+				<ul class="chips">
+					<li>Context assembly</li><li>Privacy-preserving classification</li><li>Anonymization</li><li>Purpose &amp; permission checks</li><li>Immutable evidence</li>
+				</ul>
+			</section>
+
+			<section class="layer" data-layer="3" tabindex="0">
+				<p class="layer-eyebrow">Layer 03 · Agentic Harness</p>
+				<h3>Agents that act only within contracts</h3>
+				<dl>
+					<dt>Impact</dt>
+					<dd>Built the NLQ agent behind Purview's natural-language Governance AI Assistant, and now architect governed agentic AI in which every agent runs inside the controls of the layers beneath it.</dd>
+					<dt>Architecture</dt>
+					<dd>Controlled agent execution, tool contracts and runtime guardrails.</dd>
+				</dl>
+				<ul class="chips">
+					<li>NLQ agent</li><li>Controlled execution</li><li>Tool contracts</li><li>Runtime guardrails</li><li>Evals</li>
+				</ul>
+				<p class="signature">Not governance as documentation. Governance as executable architecture.</p>
+			</section>
+		</div>
+
+		<h2>What I have come to believe</h2>
+
+		<div class="conviction">
+			<p class="kicker">The conviction</p>
+			<p class="conv-head">The agentic era runs on Responsible AI and evals.<span>Evals, evals, evals.</span></p>
+			<p class="conv-body">If you cannot measure it, you cannot ship it, govern it or trust it. Every agent earns its place through evals, and a system that was right yesterday has to prove it again today.</p>
+			<ol class="stages" aria-label="When an agent is evaluated">
+				<li><i aria-hidden="true"></i>Before launch</li>
+				<li><i aria-hidden="true"></i>On every change</li>
+				<li><i aria-hidden="true"></i>In production</li>
+				<li class="again" aria-label="and again, continuously">↻ and again</li>
+			</ol>
+		</div>
+
+		<ol class="beliefs">
+			<li><strong>Responsible AI is engineered, not published.</strong><p>It lives in the data an agent sees, the controls it runs under, and the evidence it leaves behind.</p></li>
+			<li><strong>A policy not enforced at runtime is a suggestion.</strong><p>Context, permission and purpose must hold on every call, not only at design review.</p></li>
+			<li><strong>Data quality is a release decision, not a dashboard.</strong><p>It decides what AI may rely on, before anyone relies on it.</p></li>
+			<li><strong>Privacy belongs in the architecture.</strong><p>An obligation becomes a guarantee only when the system enforces it.</p></li>
+			<li><strong>Design for the morning data quietly goes wrong.</strong><p>Failure modes, SLOs, unit economics and resilience are the design, not its appendix.</p></li>
+			<li><strong>Strategy needs teeth, and architects still write code.</strong><p>Turn ambiguity into multi-year direction, write the papers that move organizations, and build the first MVP when that is what unblocks the team.</p></li>
+		</ol>
+
+		<blockquote class="lead-quote">
+			<p>Leadership is measured by what runs without you.</p>
+			<footer>Build teams that challenge assumptions, exercise judgment, own outcomes and grow into leaders.</footer>
+		</blockquote>
+
+		<h2>Why I write</h2>
+
+		<p>
+			I am deeply optimistic about AI, but intelligence without governed context, measurable evaluation, privacy boundaries and enforceable controls is potential, not trustworthy progress. This blog is where I work that out in the open, as architecture rather than opinion.
+		</p>
+
+		<div class="essays">
+			{essays.map((e) => (
+				<a class="essay" href={`/blog/${e.id}/`}>
+					<span class="essay-date"><FormattedDate date={e.date} /></span>
+					<strong>{e.title}</strong>
+					<span class="essay-desc">{e.blurb}</span>
+				</a>
+			))}
+		</div>
+
+		<p>
+			I am a first-principles thinker, an avid reader and a teacher. I value technical conviction without engineering ego, intellectual humility, and the courage to be corrected. I believe God is in the details, and that lifelong learning is a compounding advantage.
+		</p>
+
+		<div class="signoff">
+			<p class="triad"><span>Build systems that scale.</span> <span>Build trust that lasts.</span> <span>Build people who lead.</span></p>
+			<p class="motto">BUILD <i>|</i> TEACH <i>|</i> LEAD</p>
+			<p class="invite">If something here challenges your thinking, or you are wrestling with how to make production AI trustworthy at scale, I would love to connect.</p>
+			<div class="cta">
+				<a class="btn btn-primary" href="https://www.linkedin.com/in/keshavksingh">Connect on LinkedIn</a>
+				<a class="btn" href="https://github.com/keshavksingh">GitHub</a>
+				<a class="btn" href="https://medium.com/@masterkeshav">Medium</a>
+			</div>
+		</div>
+
+		<p class="disclaimer">Personal views only. I write this blog in a personal capacity; the designs and opinions here are my own and do not represent any past or present employer.</p>
+	</div>
 </Layout>
+
+<script>
+	// Link each layer card to its plane in the stack: hover or focus one, the other lights up.
+	const stack = document.querySelector<HTMLElement>('.stack');
+	const layers = document.querySelector<HTMLElement>('.layers');
+	if (stack && layers) {
+		const set = (n: string) => { stack.dataset.active = n; layers.dataset.active = n; };
+		document.querySelectorAll<HTMLElement | SVGElement>('.about [data-layer]').forEach((el) => {
+			const n = el.getAttribute('data-layer') || '';
+			el.addEventListener('mouseenter', () => set(n));
+			el.addEventListener('mouseleave', () => set(''));
+			el.addEventListener('focus', () => set(n));
+			el.addEventListener('blur', () => set(''));
+		});
+	}
+</script>
+
+<style>
+	/* The About page has no table of contents: mirror the share column so the content sits centred. */
+	@media (min-width: 1100px) {
+		:global(.post-grid.post-grid.post-grid) { grid-template-columns: 60px minmax(0, 860px) 60px; max-width: 1044px; }
+	}
+
+	/* ---------- opening ---------- */
+	.hero-line {
+		font-size: 2.1em; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em;
+		color: var(--text-heading); margin: 0.2em 0 0.6em; text-wrap: balance;
+	}
+	.hero-line span {
+		background: linear-gradient(90deg, var(--accent), #10b981);
+		-webkit-background-clip: text; background-clip: text; color: transparent;
+	}
+	.lead { font-size: 1.12em; }
+	@media (max-width: 560px) { .hero-line { font-size: 1.6em; } }
+
+	/* ---------- the stack (its SVG is generated, so its rules live in the global block below) ---------- */
+	.stack { margin: 1.5em 0; padding: 0; }
+	.stack svg { width: 100%; height: auto; display: block; border-radius: 16px; box-shadow: var(--shadow-md); }
+	.stack figcaption { text-align: center; color: var(--text-muted); font-size: 0.9em; margin-top: 0.6em; }
+
+	/* ---------- the three layers ---------- */
+	.layers { display: flex; flex-direction: column; gap: 1em; margin: 1em 0 2.25em; }
+	.layer {
+		border: 1px solid var(--border); border-left: 4px solid var(--border-strong);
+		border-radius: 12px; padding: 1em 1.25em; background: var(--card-bg);
+		transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s; outline: none;
+	}
+	.layer[data-layer="1"] { --lc: #6b8cc0; } .layer[data-layer="2"] { --lc: #d99a1e; } .layer[data-layer="3"] { --lc: #23a97a; }
+	:global([data-theme="dark"]) .layer[data-layer="1"] { --lc: #86a6d4; } :global([data-theme="dark"]) .layer[data-layer="2"] { --lc: #f2b84b; } :global([data-theme="dark"]) .layer[data-layer="3"] { --lc: #4fd1a1; }
+	.layer { border-left-color: var(--lc); }
+	.layers[data-active="1"] .layer[data-layer="1"], .layers[data-active="2"] .layer[data-layer="2"], .layers[data-active="3"] .layer[data-layer="3"],
+	.layer:focus-visible {
+		border-color: var(--lc); box-shadow: var(--shadow-md); transform: translateY(-1px);
+	}
+	.layer-eyebrow {
+		margin: 0 0 0.2em; font-size: 0.75em; font-weight: 700; letter-spacing: 0.08em;
+		text-transform: uppercase; color: var(--lc);
+	}
+	.layer h3 { margin: 0 0 0.5em; }
+	.layer dl { display: grid; grid-template-columns: 7.5em 1fr; gap: 0.35em 1em; margin: 0; }
+	.layer dt { font-weight: 700; color: var(--text-muted); font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 0.25em; }
+	.layer dd { margin: 0; }
+	.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4em; margin: 0.8em 0 0; padding: 0; }
+	.chips li {
+		margin: 0; padding: 0.15em 0.7em; font-size: 0.8em; line-height: 1.6;
+		border: 1px solid var(--border-strong); border-radius: 999px; color: var(--text-body); background: var(--surface-2);
+	}
+	.layer .chips li { border-color: color-mix(in srgb, var(--lc) 45%, var(--border-strong)); }
+	.signature { margin: 0.9em 0 0; font-weight: 700; color: var(--text-heading); }
+	@media (max-width: 560px) {
+		.layer dl { grid-template-columns: 1fr; }
+		.layer dt { padding-top: 0.4em; }
+	}
+
+	/* ---------- beliefs ---------- */
+	.conviction {
+		position: relative; overflow: hidden; margin: 1.2em 0 2em; padding: 1.8em 1.9em 1.6em;
+		border-radius: 16px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+		background:
+			radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, #10b981 14%, transparent), transparent 60%),
+			radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+			var(--surface-1);
+	}
+	.kicker { margin: 0 0 0.6em; font-size: 0.72em; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+	.conv-head { margin: 0; font-size: 1.45em; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; color: var(--text-heading); text-wrap: balance; }
+	.conv-head span {
+		display: block; width: fit-content; margin-top: 0.15em; font-size: 1.45em; letter-spacing: -0.02em;
+		background: linear-gradient(90deg, var(--accent), #10b981); -webkit-background-clip: text; background-clip: text; color: transparent;
+	}
+	.conv-body { margin: 0.9em 0 1.3em; max-width: 40em; color: var(--text-body); }
+	.stages { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin: 0; padding: 0; }
+	.stages li {
+		position: relative; display: inline-flex; align-items: center; gap: 0.45em; margin: 0.2em 0; padding: 0.3em 0.8em 0.3em 0.45em;
+		font-size: 0.82em; font-weight: 700; color: var(--text-heading);
+		border: 1px solid color-mix(in srgb, #10b981 50%, var(--border)); border-radius: 999px; background: var(--surface-0);
+	}
+	.stages li + li { margin-left: 1.6em; }
+	.stages li + li::before {
+		content: ''; position: absolute; left: -1.6em; top: 50%; width: 1.6em; height: 1px;
+		background: color-mix(in srgb, #10b981 60%, var(--border));
+	}
+	.stages i {
+		width: 1.25em; height: 1.25em; border-radius: 50%; background: #10b981; flex: none;
+		-webkit-mask: none; position: relative;
+	}
+	.stages i::after {
+		content: ''; position: absolute; left: 0.42em; top: 0.22em; width: 0.3em; height: 0.58em;
+		border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+	}
+	.stages .again { border-style: dashed; color: var(--text-muted); font-weight: 600; padding-left: 0.8em; }
+
+	.beliefs {
+		list-style: none; counter-reset: belief; margin: 0 0 1.5em; padding: 0;
+		display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 2.4em;
+	}
+	.beliefs li {
+		counter-increment: belief; position: relative; margin: 0; padding: 1.1em 0 1.2em 3.1em;
+		border-top: 1px solid var(--border);
+	}
+	.beliefs li::before {
+		content: counter(belief, decimal-leading-zero); position: absolute; left: 0; top: 1.05em;
+		font-size: 1.35em; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+		color: color-mix(in srgb, var(--accent) 70%, var(--text-muted)); font-variant-numeric: tabular-nums;
+	}
+	.beliefs strong { display: block; color: var(--text-heading); font-size: 1.02em; line-height: 1.35; margin-bottom: 0.3em; }
+	.beliefs p { margin: 0; font-size: 0.93em; line-height: 1.55; color: var(--text-muted); }
+
+	.lead-quote {
+		margin: 0.5em 0 2.4em; padding: 1.4em 0 0; border: 0; border-top: 1px solid var(--border);
+		background: none; border-radius: 0; text-align: center;
+	}
+	.lead-quote p { margin: 0; font-size: 1.5em; line-height: 1.3; font-weight: 800; letter-spacing: -0.01em; color: var(--text-heading); font-style: normal; }
+	.lead-quote footer { margin-top: 0.5em; color: var(--text-muted); font-size: 0.95em; }
+	@media (max-width: 640px) {
+		.beliefs { grid-template-columns: 1fr; }
+		.conviction { padding: 1.4em 1.2em; }
+		.conv-head { font-size: 1.25em; }
+		.stages li + li { margin-left: 0.6em; }
+		.stages li + li::before { display: none; }
+	}
+
+	/* ---------- essays ---------- */
+	.essays { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8em; margin: 1.2em 0 1.6em; }
+	.essay {
+		display: flex; flex-direction: column; gap: 0.35em; padding: 0.9em 1em;
+		border: 1px solid var(--border); border-radius: 12px; background: var(--card-bg);
+		text-decoration: none; line-height: 1.4; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+	}
+	.essay:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+	.essay strong { color: var(--text-heading); font-size: 0.98em; }
+	.essay-date { color: var(--accent); font-size: 0.72em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+	.essay-desc { color: var(--text-muted); font-size: 0.84em; }
+	@media (max-width: 720px) { .essays { grid-template-columns: 1fr; } }
+
+	/* ---------- sign-off ---------- */
+	.signoff {
+		margin: 2.5em 0 1.5em; padding: 2em 1.5em; text-align: center;
+		border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+	}
+	.triad { margin: 0; font-size: 1.25em; font-weight: 700; color: var(--text-heading); line-height: 1.5; }
+	.triad span { white-space: nowrap; }
+	.motto { margin: 0.6em 0 1em; font-size: 0.95em; font-weight: 800; letter-spacing: 0.35em; color: var(--accent); }
+	.motto i { font-style: normal; color: var(--border-strong); margin: 0 0.4em; }
+	.invite { margin: 0 auto 1.2em; max-width: 34em; color: var(--text-body); }
+	.cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6em; }
+	.btn {
+		display: inline-block; padding: 0.5em 1.1em; border-radius: 999px; font-weight: 600; font-size: 0.92em;
+		border: 1px solid var(--border-strong); color: var(--text-heading); text-decoration: none;
+		transition: background 0.2s, border-color 0.2s, transform 0.2s;
+	}
+	.btn:hover { border-color: var(--accent); color: var(--text-heading); transform: translateY(-1px); }
+	.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+	.btn-primary:hover { background: var(--accent-dark); color: #fff; }
+	:global([data-theme="dark"]) .btn-primary, :global([data-theme="dark"]) .btn-primary:hover { color: #0b1220; }
+
+	.disclaimer { font-size: 0.85em; color: var(--text-muted); margin-top: 1.5em; text-align: center; }
+</style>
+
+<style is:global>
+	.stack .gl { fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+	.stack .tile, .stack .shield { filter: url(#glow); }
+	.stack .face { filter: url(#glow); }
+	.stack .lb-name { font-size: 15px; font-weight: 700; letter-spacing: 0.06em; font-family: inherit; }
+	.stack .lb-sub { font-size: 12px; font-family: inherit; }
+	.stack .lyr, .stack .lb { transition: opacity 0.25s; }
+	.stack:not([data-active=""]) .lyr, .stack:not([data-active=""]) .lb { opacity: 0.28; }
+	.stack[data-active="1"] [data-layer="1"], .stack[data-active="2"] [data-layer="2"], .stack[data-active="3"] [data-layer="3"] { opacity: 1; }
+	.stack .pk { animation: stack-pk 3s linear infinite; }
+	.stack .shield { animation: stack-shield 2.8s ease-in-out infinite; }
+	.stack .core .tile path:last-of-type { animation: stack-core 2.8s ease-in-out infinite; }
+	@keyframes stack-pk {
+		0% { transform: translate(0, 0); opacity: 0; }
+		12% { opacity: 1; }
+		88% { opacity: 1; }
+		100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+	}
+	@keyframes stack-shield { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+	@keyframes stack-core { 0%, 100% { fill-opacity: 0.14; } 50% { fill-opacity: 0.4; } }
+	@media (prefers-reduced-motion: reduce) {
+		.stack .pk { animation: none; opacity: 0; }
+		.stack .shield, .stack .core .tile path { animation: none; }
+	}
+	@media (max-width: 640px) {
+		.stack .lb-sub { display: none; }
+	}
+</style>
