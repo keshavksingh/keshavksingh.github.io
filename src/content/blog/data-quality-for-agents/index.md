@@ -42,9 +42,9 @@ In [Responsible Data for Agentic Systems](/blog/responsible-data-for-agents/) I 
 <img class="svg-dark" src="/images/blog/data-quality-for-agents/01-where-quality-sits-dark.svg" alt="The Quality System from the whole-system picture, opened up into four steps: measure at the data, judge in one place, issue a lease, answer every reader">
 </div>
 
-The Quality System sits alongside the Context Broker in the runtime enforcement plane. It connects to the wider data estate at three points:
+The Quality System sits behind the Context Broker in the runtime enforcement plane. It connects to the wider data estate at three points:
 
-- **The policy engine asks before it issues context.** When it builds the signed context package, a capability whose data is denied is marked denied in the package, and one whose data is caveated carries the caveat sealed into it; the subgraph itself does not change. The Context Broker, the runtime enforcement front door, authenticates the call, authorizes it and verifies its purpose, then passes it through; it never consults the Quality System itself.
+- **The policy engine asks before it issues context.** When it builds the signed context package, a capability whose data is denied is marked denied in the package, and one whose data is caveated carries the caveat sealed into it; the subgraph itself does not change. The Context Broker, the runtime enforcement front door, authenticates the call, has the policy engine authorize it and verify its purpose, then forwards it with the package; it never calls the Quality System on its own initiative.
 - **The Data Access Gateway asks again before it releases an answer.** If a lease ends between packaging and release, the Gateway sees it, just as policy is re-checked on every call.
 - **The data plane sends measures, never rows.** This keeps the boundary rule from the previous post intact: quality is judged on aggregates, so the Quality System never needs to see a patient.
 
@@ -224,7 +224,7 @@ The nightly load of `portal_threads` starts at 22:00 on December 10, and the ups
 
 **Today.** At 22:07 the check logs an error and the job carries on. Nothing marks the table as unchecked. At 09:00, the weekly report and Priya's agent read it as if it were sound. The answer about nurse callbacks is computed on a table that silently stopped updating, and nobody finds out until someone happens to look.
 
-**With the control.** At 22:07 the gate in the job stops the run, so no new evidence arrives and the December 9 lease is not renewed. At 00:40, when the 26-hour lease ends, `portal_threads` reads as unverified. At 09:00, Priya asks her question. The policy engine returns **allow with a caveat**, seals the caveat into the context package it issues, and gives the package a short caveat window, since the lease has already ended; the broker passes it through. The Gateway re-checks before release, and her answer arrives carrying its duties:
+**With the control.** At 22:07 the gate in the job stops the run, so no new evidence arrives and the December 9 lease is not renewed. At 00:40, when the 26-hour lease ends, `portal_threads` reads as unverified. At 09:00, Priya asks her question. The policy engine returns **allow with a caveat**, seals the caveat into the context package it issues, and gives the package a short caveat window, since the lease has already ended; the broker forwards the agent's call with that package attached. The Gateway re-checks before release, and her answer arrives carrying its duties:
 
 > Yes, clearly at one clinic: at CL-12, ER visits within 14 days are 2.1 points lower with callbacks (± 0.8). **Caveat:** the quality lease on the underlying portal data ended at 00:40, after last night's load was stopped by its quality gate. These figures reflect data last verified on December 9 at 22:40. Owner: clinical data owner; the reload is pending.
 
