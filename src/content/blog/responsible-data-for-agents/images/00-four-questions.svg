@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 626" width="860" height="626" role="img" aria-label="Agents change the question governance must answer" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#64748b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#2563eb"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#15803d"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#c62828"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b45309"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#0f172a"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b6c1cf"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.07"/></filter></defs>
+<rect width="860" height="626" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">Agents change the question governance must answer</text><text x="28" y="62" font-size="13" fill="#64748b">Access, reason, act, remember: four pillars, one policy engine, one rule beneath them all.</text>
+<text x="28" y="92.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">TODAY · BUILT FOR PEOPLE</text>
+<text x="372" y="92.0" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="start" letter-spacing="0.8">NEXT · BUILT FOR AGENTS</text>
+<rect x="28" y="100" width="300" height="76" rx="10" fill="#f8fafc" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="178" y="122.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Can this user access this table?</text>
+<text x="178" y="144.2" font-size="11.5" fill="#334155" text-anchor="middle">A person or service account with a grant on a</text>
+<text x="178" y="160.8" font-size="11.5" fill="#334155" text-anchor="middle">dataset, checked when a query starts</text>
+<path d="M336,138 L364,138" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="372" y="100" width="460" height="76" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.25" filter="url(#sh)"/>
+<text x="602" y="121.5" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">What context may an agent access, reason over, act on and</text>
+<text x="602" y="139.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">remember?</text>
+<text x="602" y="161.2" font-size="11.5" fill="#334155" text-anchor="middle">An agent acting as a user: grants plus runtime controls on every call</text>
+<path d="M602,176 L602,196" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M124,196 L736,196" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M124,196 L124,212" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M328,196 L328,212" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M532,196 L532,212" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M736,196 L736,212" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-amber)"/>
+<rect x="28" y="214" width="192" height="30" rx="8" fill="#2563eb" stroke="#2563eb" stroke-width="1.25"/>
+<text x="124" y="232.7" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">ACCESS</text>
+<rect x="28" y="252" width="192" height="62" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="48.5" cy="262.92" r="10.5" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="48.5" y="266.9" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="66" y="267.7" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">Purpose</text>
+<text x="38" y="289.4" font-size="11" fill="#334155" text-anchor="start">What it asks for · intent-bound</text>
+<text x="38" y="305.4" font-size="11" fill="#334155" text-anchor="start">access</text>
+<rect x="28" y="322" width="192" height="108" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="40" y="345.0" font-size="12" fill="#334155" text-anchor="start">Is this access justified for this</text>
+<text x="40" y="362.4" font-size="12" fill="#334155" text-anchor="start">task, this agent and the user</text>
+<text x="40" y="379.8" font-size="12" fill="#334155" text-anchor="start">it acts for, right now?</text>
+<text x="30" y="452.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">BUILT WITH</text>
+<rect x="28" y="460" width="89.5" height="20" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="72.8" y="473.78" font-size="10.5" font-weight="500" fill="#2563eb" text-anchor="middle">Context Broker</text>
+<rect x="123.525725" y="460" width="93.2" height="20" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="170.1" y="473.78" font-size="10.5" font-weight="500" fill="#2563eb" text-anchor="middle">signed package</text>
+<rect x="28" y="486" width="62.0" height="20" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="59.0" y="499.78" font-size="10.5" font-weight="500" fill="#2563eb" text-anchor="middle">subgraph</text>
+<rect x="232" y="214" width="192" height="30" rx="8" fill="#2563eb" stroke="#2563eb" stroke-width="1.25"/>
+<text x="328" y="232.7" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">REASON</text>
+<rect x="232" y="252" width="192" height="62" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="252.5" cy="262.92" r="10.5" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="252.5" y="266.9" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="270" y="267.7" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">Trust</text>
+<text x="242" y="289.4" font-size="11" fill="#334155" text-anchor="start">What it relies on · fit data, honest</text>
+<text x="242" y="305.4" font-size="11" fill="#334155" text-anchor="start">answers</text>
+<rect x="232" y="322" width="192" height="108" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="244" y="345.0" font-size="12" fill="#334155" text-anchor="start">Is the data behind the answer</text>
+<text x="244" y="362.4" font-size="12" fill="#334155" text-anchor="start">fit to rely on today, and does</text>
+<text x="244" y="379.8" font-size="12" fill="#334155" text-anchor="start">the answer say how far?</text>
+<text x="234" y="452.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">BUILT WITH</text>
+<rect x="232" y="460" width="87.4" height="20" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="275.7" y="473.78" font-size="10.5" font-weight="500" fill="#2563eb" text-anchor="middle">verdict + lease</text>
+<rect x="325.38687500000003" y="460" width="72.4" height="20" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="361.6" y="473.78" font-size="10.5" font-weight="500" fill="#2563eb" text-anchor="middle">quality floor</text>
+<rect x="232" y="486" width="77.6" height="20" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="270.8" y="499.78" font-size="10.5" font-weight="500" fill="#2563eb" text-anchor="middle">margin + tier</text>
+<rect x="436" y="214" width="192" height="30" rx="8" fill="#2563eb" stroke="#2563eb" stroke-width="1.25"/>
+<text x="532" y="232.7" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">ACT</text>
+<rect x="436" y="252" width="192" height="62" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="456.5" cy="262.92" r="10.5" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="456.5" y="266.9" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="474" y="267.7" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">Capabilities</text>
+<text x="446" y="289.4" font-size="11" fill="#334155" text-anchor="start">How it interacts · bounded tools,</text>
+<text x="446" y="305.4" font-size="11" fill="#334155" text-anchor="start">not raw data</text>
+<rect x="436" y="322" width="192" height="108" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="448" y="345.0" font-size="12" fill="#334155" text-anchor="start">Does it reach data only</text>
+<text x="448" y="362.4" font-size="12" fill="#334155" text-anchor="start">through bounded,</text>
+<text x="448" y="379.8" font-size="12" fill="#334155" text-anchor="start">owner-approved tools? Here,</text>
+<text x="448" y="397.2" font-size="12" fill="#334155" text-anchor="start">every tool reads.</text>
+<text x="438" y="452.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">BUILT WITH</text>
+<rect x="436" y="460" width="60.7" height="20" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="466.4" y="473.78" font-size="10.5" font-weight="500" fill="#2563eb" text-anchor="middle">contracts</text>
+<rect x="502.728425" y="460" width="43.0" height="20" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="524.2" y="473.78" font-size="10.5" font-weight="500" fill="#2563eb" text-anchor="middle">cards</text>
+<rect x="551.6845500000001" y="460" width="59.5" height="20" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="581.4" y="473.78" font-size="10.5" font-weight="500" fill="#2563eb" text-anchor="middle">Gateway</text>
+<rect x="640" y="214" width="192" height="30" rx="8" fill="#fdf3e1" stroke="#b45309" stroke-width="1.25" stroke-dasharray="4 3"/>
+<text x="736" y="232.7" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">REMEMBER</text>
+<rect x="640" y="252" width="192" height="62" rx="10" fill="#f8fafc" stroke="#d5dce6" stroke-width="1.25" stroke-dasharray="4 3"/>
+<circle cx="660.5" cy="262.92" r="10.5" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="660.5" y="266.9" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="678" y="267.7" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">Memory</text>
+<text x="650" y="289.4" font-size="11" fill="#334155" text-anchor="start">What it retains · time-bounded</text>
+<text x="650" y="305.4" font-size="11" fill="#334155" text-anchor="start">recall</text>
+<rect x="640" y="322" width="192" height="108" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" stroke-dasharray="4 3"/>
+<text x="652" y="345.0" font-size="12" fill="#334155" text-anchor="start">Can it keep references</text>
+<text x="652" y="362.4" font-size="12" fill="#334155" text-anchor="start">without leaking data, and</text>
+<text x="652" y="379.8" font-size="12" fill="#334155" text-anchor="start">check permission again on</text>
+<text x="652" y="397.2" font-size="12" fill="#334155" text-anchor="start">recall?</text>
+<text x="642" y="452.0" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="start" letter-spacing="0.8">OUT OF SCOPE HERE</text>
+<rect x="640" y="460" width="141.0" height="20" rx="10" fill="#fdf3e1" stroke="#b45309" stroke-width="1"/>
+<text x="710.5" y="473.78" font-size="10.5" font-weight="500" fill="#b45309" text-anchor="middle">agent stack · future paper</text>
+<rect x="28" y="526" width="606" height="32" rx="8" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<rect x="640" y="526" width="192" height="32" rx="8" fill="none" stroke="#b45309" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="331" y="546.5" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">Built here for all three: identity and delegation · one policy engine · broker and Gateway enforce · receipts</text>
+<text x="736" y="546.5" font-size="11.5" font-weight="600" fill="#b45309" text-anchor="middle">agent stack</text>
+<rect x="28" y="568" width="804" height="40" rx="10" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<text x="430" y="593.0" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">Boundary rule: data stays in the data plane. Only knowledge about the data and differentially private answers cross.</text>
+</svg>

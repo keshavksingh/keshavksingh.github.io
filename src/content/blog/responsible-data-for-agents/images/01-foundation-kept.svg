@@ -11,14 +11,15 @@
 <text x="28" y="171.5" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="start">Reader</text>
 <text x="166" y="171.5" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">A person who interprets and decides</text>
 <path d="M428,167 L450,167" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
-<text x="478" y="171.5" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">An agent that reasons, acts and remembers</text>
+<text x="478" y="162.8" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">An agent acting as a user: it reasons, acts and</text>
+<text x="478" y="180.3" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">remembers</text>
 <path d="M166,194 L402,194" fill="none" stroke="#d5dce6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M478,194 L814,194" fill="none" stroke="#2563eb" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="28" y="225.5" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="start">Question</text>
-<text x="166" y="225.5" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">Can this user read this table?</text>
+<text x="166" y="225.5" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">Can this user access this table?</text>
 <path d="M428,221 L450,221" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
-<text x="478" y="216.8" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">What may it understand and act on, for this purpose,</text>
-<text x="478" y="234.3" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">right now?</text>
+<text x="478" y="216.8" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">What context may it access, reason over, act on and</text>
+<text x="478" y="234.3" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">remember?</text>
 <path d="M166,248 L402,248" fill="none" stroke="#d5dce6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M478,248 L814,248" fill="none" stroke="#2563eb" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="28" y="279.5" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="start">Interface</text>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 626" width="860" height="626" role="img" aria-label="The four questions, answered for Priya" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter></defs>
+<rect width="860" height="626" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">The four questions, answered for Priya</text><text x="28" y="62" font-size="13" fill="#9b9b9b">Three pillars built, one left open on purpose. The same rule held beneath all of them.</text>
+<rect x="28" y="96" width="804" height="56" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
+<text x="430" y="116.3" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">What context may an agent access, reason over, act on and remember?</text>
+<text x="430" y="138.5" font-size="11.5" fill="#d4d4d4" text-anchor="middle">Priya's answer: two private numbers, an honest margin, one held-back clinic and a receipt</text>
+<path d="M430,152 L430,196" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M124,196 L736,196" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M124,196 L124,212" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M328,196 L328,212" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M532,196 L532,212" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M736,196 L736,212" fill="none" stroke="#f5b942" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-amber)"/>
+<rect x="28" y="214" width="192" height="30" rx="8" fill="#6aa8ff" stroke="#6aa8ff" stroke-width="1.25"/>
+<text x="124" y="232.7" font-size="12.5" font-weight="700" fill="#0b1220" text-anchor="middle">ACCESS</text>
+<rect x="28" y="252" width="192" height="62" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="48.5" cy="262.92" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="48.5" y="266.9" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="66" y="267.7" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="start">Purpose</text>
+<text x="38" y="289.4" font-size="11" fill="#d4d4d4" text-anchor="start">What it asks for · intent-bound</text>
+<text x="38" y="305.4" font-size="11" fill="#d4d4d4" text-anchor="start">access</text>
+<rect x="28" y="322" width="192" height="108" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="40" y="344.6" font-size="11.5" fill="#d4d4d4" text-anchor="start">Context Broker checks identity,</text>
+<text x="40" y="361.3" font-size="11.5" fill="#d4d4d4" text-anchor="start">authorization and purpose ·</text>
+<text x="40" y="377.9" font-size="11.5" fill="#d4d4d4" text-anchor="start">signed package · authorized</text>
+<text x="40" y="394.6" font-size="11.5" fill="#d4d4d4" text-anchor="start">subgraph · only a human</text>
+<text x="40" y="411.3" font-size="11.5" fill="#d4d4d4" text-anchor="start">widens a purpose</text>
+<text x="30" y="452.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">STATUS</text>
+<rect x="28" y="460" width="62.6" height="20" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="59.3" y="473.78" font-size="10.5" font-weight="500" fill="#6aa8ff" text-anchor="middle">Built here</text>
+<rect x="232" y="214" width="192" height="30" rx="8" fill="#6aa8ff" stroke="#6aa8ff" stroke-width="1.25"/>
+<text x="328" y="232.7" font-size="12.5" font-weight="700" fill="#0b1220" text-anchor="middle">REASON</text>
+<rect x="232" y="252" width="192" height="62" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="252.5" cy="262.92" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="252.5" y="266.9" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="270" y="267.7" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="start">Trust</text>
+<text x="242" y="289.4" font-size="11" fill="#d4d4d4" text-anchor="start">What it relies on · fit data, honest</text>
+<text x="242" y="305.4" font-size="11" fill="#d4d4d4" text-anchor="start">answers</text>
+<rect x="232" y="322" width="192" height="108" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="244" y="344.6" font-size="11.5" fill="#d4d4d4" text-anchor="start">Quality System verdict and</text>
+<text x="244" y="361.3" font-size="11.5" fill="#d4d4d4" text-anchor="start">lease · quality floor at release ·</text>
+<text x="244" y="377.9" font-size="11.5" fill="#d4d4d4" text-anchor="start">tier and margin · lineage on the</text>
+<text x="244" y="394.6" font-size="11.5" fill="#d4d4d4" text-anchor="start">receipt</text>
+<text x="234" y="452.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">STATUS</text>
+<rect x="232" y="460" width="153.0" height="20" rx="10" fill="#272042" stroke="#b39dff" stroke-width="1"/>
+<text x="308.5" y="473.78" font-size="10.5" font-weight="500" fill="#b39dff" text-anchor="middle">Built here + companion post</text>
+<rect x="436" y="214" width="192" height="30" rx="8" fill="#6aa8ff" stroke="#6aa8ff" stroke-width="1.25"/>
+<text x="532" y="232.7" font-size="12.5" font-weight="700" fill="#0b1220" text-anchor="middle">ACT</text>
+<rect x="436" y="252" width="192" height="62" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="456.5" cy="262.92" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="456.5" y="266.9" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="474" y="267.7" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="start">Capabilities</text>
+<text x="446" y="289.4" font-size="11" fill="#d4d4d4" text-anchor="start">How it interacts · bounded tools,</text>
+<text x="446" y="305.4" font-size="11" fill="#d4d4d4" text-anchor="start">not raw data</text>
+<rect x="436" y="322" width="192" height="108" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="448" y="344.6" font-size="11.5" fill="#d4d4d4" text-anchor="start">Capability contracts: verified,</text>
+<text x="448" y="361.3" font-size="11.5" fill="#d4d4d4" text-anchor="start">composed, live · cards in the</text>
+<text x="448" y="377.9" font-size="11.5" fill="#d4d4d4" text-anchor="start">graph · Data Access Gateway</text>
+<text x="448" y="394.6" font-size="11.5" fill="#d4d4d4" text-anchor="start">stands in as the caller</text>
+<text x="438" y="452.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">STATUS</text>
+<rect x="436" y="460" width="62.6" height="20" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="467.3" y="473.78" font-size="10.5" font-weight="500" fill="#6aa8ff" text-anchor="middle">Built here</text>
+<rect x="640" y="214" width="192" height="30" rx="8" fill="#352a12" stroke="#f5b942" stroke-width="1.25" stroke-dasharray="4 3"/>
+<text x="736" y="232.7" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">REMEMBER</text>
+<rect x="640" y="252" width="192" height="62" rx="10" fill="#222222" stroke="#3d3d3d" stroke-width="1.25" stroke-dasharray="4 3"/>
+<circle cx="660.5" cy="262.92" r="10.5" fill="#9b9b9b" stroke="none" stroke-width="1.25"/>
+<text x="660.5" y="266.9" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="678" y="267.7" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="start">Memory</text>
+<text x="650" y="289.4" font-size="11" fill="#d4d4d4" text-anchor="start">What it retains · time-bounded</text>
+<text x="650" y="305.4" font-size="11" fill="#d4d4d4" text-anchor="start">recall</text>
+<rect x="640" y="322" width="192" height="108" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" stroke-dasharray="4 3"/>
+<text x="652" y="344.6" font-size="11.5" fill="#d4d4d4" text-anchor="start">Handed on, not built: labels</text>
+<text x="652" y="361.3" font-size="11.5" fill="#d4d4d4" text-anchor="start">with purpose and expiry ·</text>
+<text x="652" y="377.9" font-size="11.5" fill="#d4d4d4" text-anchor="start">receipts · every memory write a</text>
+<text x="652" y="394.6" font-size="11.5" fill="#d4d4d4" text-anchor="start">governed release</text>
+<text x="642" y="452.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">STATUS</text>
+<rect x="640" y="460" width="111.6" height="20" rx="10" fill="#352a12" stroke="#f5b942" stroke-width="1"/>
+<text x="695.8" y="473.78" font-size="10.5" font-weight="500" fill="#f5b942" text-anchor="middle">Open · future paper</text>
+<rect x="28" y="526" width="606" height="32" rx="8" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="1"/>
+<rect x="640" y="526" width="192" height="32" rx="8" fill="none" stroke="#f5b942" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="331" y="546.5" font-size="11.5" font-weight="600" fill="#d4d4d4" text-anchor="middle">Built here for all three: identity and delegation · one policy engine · broker and Gateway enforce · receipts</text>
+<text x="736" y="546.5" font-size="11.5" font-weight="600" fill="#f5b942" text-anchor="middle">agent stack</text>
+<rect x="28" y="568" width="804" height="40" rx="10" fill="#6aa8ff" stroke="#6aa8ff" stroke-width="1"/>
+<text x="430" y="593.0" font-size="12.5" font-weight="700" fill="#0b1220" text-anchor="middle">Boundary rule: data stays in the data plane. Only knowledge about the data and differentially private answers cross.</text>
+</svg>

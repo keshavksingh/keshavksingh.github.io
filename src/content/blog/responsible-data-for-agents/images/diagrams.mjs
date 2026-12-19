@@ -289,77 +289,6 @@ class Diagram {
 const W = 860, L = 28, R = 832, CW = R - L; // canvas, left/right margins, content width
 
 // ---------------------------------------------------------------------------
-// 01 · The question changes
-// ---------------------------------------------------------------------------
-function dQuestion() {
-	const d = new Diagram('01-the-question-changes', W, 444,
-		'Agents change the question governance must answer',
-		'The new question has three parts, and each part needs its own control');
-	d.box({ x: L, y: 100, w: 360, h: 84, tone: 'neutral', title: 'Can this user access this table?', body: 'The question table controls answer today', ts: 14.5, bs: 12 });
-	d.eyebrow({ x: L + 14, y: 94, text: 'Yesterday' });
-	d.arrow({ pts: [[L + 366, 142], [L + 410, 142]], color: 'muted' });
-	d.box({ x: L + 416, y: 100, w: CW - 416, h: 84, tone: 'accent', title: 'What may this system understand, reason over and act upon, for this purpose, right now?', ts: 14.5 });
-	d.eyebrow({ x: L + 430, y: 94, text: 'With agents', color: 'accent' });
-	const colW = (CW - 2 * 16) / 3;
-	const cols = [
-		{ verb: 'Understand', ctl: 'Governed meaning', body: 'Which definitions, terms and schemas it may see', by: 'the Knowledge Catalog' },
-		{ verb: 'Reason over', ctl: 'Bounded facts', body: 'Which metrics and dimensions it may combine', by: 'capabilities' },
-		{ verb: 'Act upon', ctl: 'Permitted outcomes', body: 'Which capabilities it may call, under which purpose', by: 'contracts and labelled answers' },
-	];
-	const midX = L + 416 + (CW - 416) / 2;
-	d.line({ pts: [[midX, 184], [midX, 204]], color: 'accent', sw: 1.5 });
-	d.line({ pts: [[L + colW / 2, 204], [L + 2 * (colW + 16) + colW / 2, 204]], color: 'accent', sw: 1.5 });
-	cols.forEach((c, i) => {
-		const x = L + i * (colW + 16), cx = x + colW / 2;
-		d.arrow({ pts: [[cx, 204], [cx, 224]], color: 'accent' });
-		d.box({ x, y: 228, w: colW, h: 44, tone: 'strong', title: c.verb, ts: 15 });
-		d.box({ x, y: 284, w: colW, h: 132, tone: 'card', title: c.ctl, body: c.body, foot: `Controlled by: ${c.by}`, footColor: 'accent', valign: 'top', ts: 14, bs: 12.5 });
-	});
-	return d;
-}
-
-// ---------------------------------------------------------------------------
-// 02 · The boundary collapses
-// ---------------------------------------------------------------------------
-function dCollapse() {
-	const d = new Diagram('02-boundary-collapses', W, 372,
-		'The boundary between retrieval and judgment collapses',
-		'One door with a person in the loop becomes one autonomous loop');
-	const pw = (CW - 24) / 2;
-	// Before
-	d.rect({ x: L, y: 84, w: pw, h: 262, fill: 'surface', stroke: 'border' });
-	d.eyebrow({ x: L + 16, y: 108, text: 'Before' });
-	d.text({ x: L + 16, y: 128, text: 'One door, a person in the loop', size: 14, weight: 700, color: 'text' });
-	d.rect({ x: L + 16, y: 146, w: 168, h: 118, fill: 'accentBand', stroke: 'accent', dash: '4 3' });
-	d.eyebrow({ x: L + 26, y: 162, text: 'Governed', color: 'accent' });
-	d.box({ x: L + 30, y: 174, w: 140, h: 74, title: 'System', body: 'retrieves' });
-	d.line({ pts: [[L + 214, 142], [L + 214, 272]], color: 'red', dash: '6 4', sw: 2 });
-	d.label({ x: L + 214, y: 290, text: 'the boundary', color: 'red', bg: 'surface' });
-	d.box({ x: L + 240, y: 174, w: 146, h: 74, title: 'Person', body: 'interprets, decides, acts' });
-	d.arrow({ pts: [[L + 170, 211], [L + 238, 211]], color: 'muted' });
-	d.text({ x: L + 16, y: 320, text: 'Governance covers the system. Judgment sits outside it, with a person.', size: 12, color: 'muted', maxW: pw - 32 });
-	// After
-	const ax = L + pw + 24;
-	d.rect({ x: ax, y: 84, w: pw, h: 262, fill: 'surface', stroke: 'border' });
-	d.eyebrow({ x: ax + 16, y: 108, text: 'With an agent', color: 'accent' });
-	d.text({ x: ax + 16, y: 128, text: 'One loop, no boundary', size: 14, weight: 700, color: 'text' });
-	d.rect({ x: ax + 16, y: 146, w: pw - 32, h: 150, fill: 'accentBand', stroke: 'accent', dash: '4 3' });
-	d.eyebrow({ x: ax + 26, y: 162, text: 'Must be governed as one path', color: 'accent' });
-	const steps = [['Gets', 'searches, retrieves, queries'], ['Reasons', 'decides, calls tools, acts'], ['Keeps', 'remembers, shares onward']];
-	const sw = 108, sg = (pw - 32 - 20 - 3 * sw) / 2;
-	steps.forEach(([t, b], i) => {
-		const x = ax + 26 + i * (sw + sg);
-		d.box({ x, y: 174, w: sw, h: 80, title: t, body: b, ts: 13.5, bs: 11.5, pad: 9, tone: 'card' });
-		if (i < 2) d.arrow({ pts: [[x + sw + 2, 214], [x + sw + sg - 2, 214]], color: 'muted' });
-	});
-	const x0 = ax + 26 + sw / 2, x2 = ax + 26 + 2 * (sw + sg) + sw / 2;
-	d.arrow({ pts: [[x2, 254], [x2, 276], [x0, 276], [x0, 256]], color: 'accent' });
-	d.label({ x: (x0 + x2) / 2, y: 280, text: 'at machine speed', color: 'accent', bg: 'accentBand' });
-	d.text({ x: ax + 16, y: 320, text: 'Retrieval, reasoning, action and memory become one continuous path.', size: 12, color: 'muted', maxW: pw - 32 });
-	return d;
-}
-
-// ---------------------------------------------------------------------------
 // 03 · Four things table controls cannot decide
 // ---------------------------------------------------------------------------
 function dGaps() {
@@ -1408,16 +1337,101 @@ function dMath() {
 }
 
 // ---------------------------------------------------------------------------
-// 00 · Hero: the whole thesis in one picture (not renumbered)
+// 00 / 02 · The four questions: access, reason, act, remember
+// One layout for the opening (hero) and the closing reprise, so they never drift.
+// ---------------------------------------------------------------------------
+function dPillars(mode = 'open') {
+	const open = mode === 'open';
+	const d = open
+		? new Diagram('00-four-questions', W, 626,
+			'Agents change the question governance must answer',
+			'Access, reason, act, remember: four pillars, one policy engine, one rule beneath them all.')
+		: new Diagram('02-four-questions-answered', W, 626,
+			'The four questions, answered for Priya',
+			'Three pillars built, one left open on purpose. The same rule held beneath all of them.');
+	const gap = 12, colW = (CW - 3 * gap) / 4, xs = [0, 1, 2, 3].map((i) => L + i * (colW + gap));
+	const cxs = xs.map((x) => x + colW / 2);
+	// Row A
+	let fanY;
+	const lw = 300, rx = L + lw + 44;
+	if (open) {
+		const rw = R - rx;
+		d.eyebrow({ x: L, y: 92, text: 'Today · built for people' });
+		d.eyebrow({ x: rx, y: 92, text: 'Next · built for agents', color: 'accent' });
+		d.box({ x: L, y: 100, w: lw, h: 76, tone: 'neutral', title: 'Can this user access this table?', body: 'A person or service account with a grant on a dataset, checked when a query starts', ts: 14, bs: 11.5, pad: 12 });
+		d.arrow({ pts: [[L + lw + 8, 138], [rx - 8, 138]], color: 'accent', sw: 1.75 });
+		d.box({ x: rx, y: 100, w: rw, h: 76, tone: 'accent', title: 'What context may an agent access, reason over, act on and remember?', body: 'An agent acting as a user: grants plus runtime controls on every call', ts: 14, bs: 11.5, pad: 12 });
+		fanY = 176;
+	} else {
+		d.box({ x: L, y: 96, w: CW, h: 56, tone: 'accent', title: 'What context may an agent access, reason over, act on and remember?', body: "Priya's answer: two private numbers, an honest margin, one held-back clinic and a receipt", ts: 14, bs: 11.5, pad: 8 });
+		fanY = 152;
+	}
+	// fan-out
+	const busY = 196;
+	d.line({ pts: [[open ? (rx + R) / 2 : W / 2, fanY], [open ? (rx + R) / 2 : W / 2, busY]], color: 'accent', sw: 1.5 });
+	d.line({ pts: [[cxs[0], busY], [cxs[3], busY]], color: 'accent', sw: 1.5 });
+	cxs.forEach((cx, i) => d.arrow({ pts: [[cx, busY], [cx, 212]], color: i === 3 ? 'amber' : 'accent', sw: 1.5, dash: i === 3 ? '4 3' : undefined }));
+	// columns
+	const cols = [
+		{ verb: 'Access', pillar: 'Purpose', what: 'What it asks for · intent-bound access',
+			q: 'Is this access justified for this task, this agent and the user it acts for, right now?',
+			built: 'Context Broker checks identity, authorization and purpose · signed package · authorized subgraph · only a human widens a purpose',
+			chips: ['Context Broker', 'signed package', 'subgraph'], status: ['Built here', 'accent'] },
+		{ verb: 'Reason', pillar: 'Trust', what: 'What it relies on · fit data, honest answers',
+			q: 'Is the data behind the answer fit to rely on today, and does the answer say how far?',
+			built: 'Quality System verdict and lease · quality floor at release · tier and margin · lineage on the receipt',
+			chips: ['verdict + lease', 'quality floor', 'margin + tier'], status: ['Built here + companion post', 'purple'] },
+		{ verb: 'Act', pillar: 'Capabilities', what: 'How it interacts · bounded tools, not raw data',
+			q: 'Does it reach data only through bounded, owner-approved tools? Here, every tool reads.',
+			built: 'Capability contracts: verified, composed, live · cards in the graph · Data Access Gateway stands in as the caller',
+			chips: ['contracts', 'cards', 'Gateway'], status: ['Built here', 'accent'] },
+		{ verb: 'Remember', pillar: 'Memory', what: 'What it retains · time-bounded recall',
+			q: 'Can it keep references without leaking data, and check permission again on recall?',
+			built: 'Handed on, not built: labels with purpose and expiry · receipts · every memory write a governed release',
+			chips: [{ text: 'agent stack · future paper', tone: 'amber' }], status: ['Open · future paper', 'amber'] },
+	];
+	let chipBottom = 0;
+	cols.forEach((c, i) => {
+		const x = xs[i], mem = i === 3, dash = mem ? '4 3' : undefined;
+		// verb strip
+		d.box({ x, y: 214, w: colW, h: 30, tone: mem ? 'amber' : 'strong', title: c.verb.toUpperCase(), ts: 12.5, pad: 4, dash, rx: 8 });
+		// pillar
+		d.box({ x, y: 252, w: colW, h: 62, tone: mem ? 'neutral' : 'accent', title: c.pillar, body: c.what, badge: i + 1, align: 'left', ts: 14, bs: 11, pad: 10, dash });
+		// question or what was built
+		d.box({ x, y: 322, w: colW, h: 108, tone: 'card', body: open ? c.q : c.built, align: 'left', valign: 'top', bs: open ? 12 : 11.5, pad: 12, dash, shadow: !mem });
+		// mechanisms / status
+		if (open) {
+			d.eyebrow({ x: x + 2, y: 452, text: mem ? 'Out of scope here' : 'Built with', color: mem ? 'amber' : 'muted' });
+			chipBottom = Math.max(chipBottom, 460 + d.chips({ x, y: 460, maxW: colW, items: c.chips.map((t) => (typeof t === 'string' ? { text: t, tone: 'accent' } : t)), size: 10.5, h: 20, mono: false }));
+		} else {
+			d.eyebrow({ x: x + 2, y: 452, text: 'Status', color: 'muted' });
+			d.chips({ x, y: 460, maxW: colW, items: [{ text: c.status[0], tone: c.status[1] }], size: 10.5, h: 20, mono: false });
+		}
+	});
+	// cross-cutting band (pillars 1 to 3), dashed over memory
+	if (chipBottom > 514) throw new Error(`dPillars: chips end at ${chipBottom}, past the band`);
+	const by = 526, bh = 32, bEnd = xs[3] - gap / 2;
+	d.rect({ x: L, y: by, w: bEnd - L, h: bh, fill: 'surface2', stroke: 'border', rx: 8, sw: 1 });
+	d.rect({ x: xs[3], y: by, w: colW, h: bh, fill: 'none', stroke: 'amber', rx: 8, sw: 1, dash: '4 3' });
+	d.text({ x: (L + bEnd) / 2, y: by + 20.5, text: 'Built here for all three: identity and delegation · one policy engine · broker and Gateway enforce · receipts', size: 11.5, color: 'body', anchor: 'middle', weight: 600 });
+	d.text({ x: cxs[3], y: by + 20.5, text: 'agent stack', size: 11.5, color: 'amber', anchor: 'middle', weight: 600 });
+	// boundary rule
+	d.rect({ x: L, y: 568, w: CW, h: 40, fill: 'accent', stroke: 'accent', rx: 10, sw: 1 });
+	d.text({ x: W / 2, y: 593, text: 'Boundary rule: data stays in the data plane. Only knowledge about the data and differentially private answers cross.', size: 12.5, weight: 700, color: 'onStrong', anchor: 'middle' });
+	return d;
+}
+
+// ---------------------------------------------------------------------------
+// 01 · From a platform for people to an estate for agents (the foundation kept)
 // ---------------------------------------------------------------------------
 function dHero() {
-	const d = new Diagram('00-at-a-glance', W, 660,
+	const d = new Diagram('01-foundation-kept', W, 660,
 		'From a data platform for people to a data estate for agents',
 		'Every layer above the foundation changes. The foundation stays. That pivot is what this post builds.');
 	const lx = L, tx = L + 122, tw = 268, ax = tx + tw + 42, aw = R - ax;
 	const rows = [
-		['Reader', 'A person who interprets and decides', 'An agent that reasons, acts and remembers'],
-		['Question', 'Can this user read this table?', 'What may it understand and act on, for this purpose, right now?'],
+		['Reader', 'A person who interprets and decides', 'An agent acting as a user: it reasons, acts and remembers'],
+		['Question', 'Can this user access this table?', 'What context may it access, reason over, act on and remember?'],
 		['Interface', 'Tables and SQL', 'Capabilities: named, owner-approved contracts'],
 		['Meaning', 'A catalog people browse', 'Cards and a knowledge graph, scoped before search'],
 		['Control', 'Once, when a query starts', 'Policy enforced on every call, by purpose, run as the caller'],
@@ -1554,7 +1568,7 @@ function dFiveQuestions() {
 		['Derive', 'What may it conclude?', 'Metric contracts, composition checks, release ledger', '"strongest at one clinic"'],
 		['Retain', 'What may it keep?', 'Agent layer, against the answer\'s labels', 'kept until the label\'s expiry'],
 		['Share', 'Whom may it tell?', 'Agent layer: a release guard on every message and handoff', 'Priya ✓   vendor email ✕'],
-		['Act', 'What may it do next?', 'Agent layer: action authorization, separate from read', 'Expand callbacks: a person approves'],
+		['Act', 'What may it do in the world?', 'Agent layer: action authorization, separate from read', 'Expand callbacks: a person approves'],
 	];
 	// brackets
 	const by = 96;
@@ -1575,7 +1589,7 @@ function dFiveQuestions() {
 		d.box({ x, y: 330, w: bw, h: 52, tone: i >= 2 ? 'amber' : 'code', body: ex, bs: 11, pad: 9, align: 'left', valign: 'top', shadow: false });
 	});
 	d.rect({ x: L, y: 398, w: CW, h: 42, fill: 'accent', stroke: 'accent', rx: 10 });
-	d.text({ x: L + CW / 2, y: 424, text: 'Permission to read is not permission to act. Every outbound step is a governed release.', size: 13.5, weight: 700, color: 'onStrong', anchor: 'middle' });
+	d.text({ x: L + CW / 2, y: 424, text: 'Permission to read is not permission to act in the world. Every outbound step is a governed release.', size: 13, weight: 700, color: 'onStrong', anchor: 'middle' });
 	return d;
 }
 
@@ -1819,10 +1833,10 @@ function dTxn() {
 }
 
 // ---------------------------------------------------------------------------
-const diagrams = [dQuestion, dCollapse, dGaps, dCombination, dBoundary, dTrace, dTables, dTwoSpaces, dEmbedding, dSpace, dBuild, dThemes, dClassifier, dGold, dNoise, dMath, dKinds, dContract, dAnswer, dCard, dRuntime, dScope, dMatch, dMemory, dRouter, dSystem, dClosed, dSubgraph, dFiveQuestions, dTwoGateways, dLaplace, dNoiseScale, dBudget, dTxn];
+const diagrams = [dHero, () => dPillars('built'), dGaps, dCombination, dBoundary, dTrace, dTables, dTwoSpaces, dEmbedding, dSpace, dBuild, dThemes, dClassifier, dGold, dNoise, dMath, dKinds, dContract, dAnswer, dCard, dRuntime, dScope, dMatch, dMemory, dRouter, dSystem, dClosed, dSubgraph, dFiveQuestions, dTwoGateways, dLaplace, dNoiseScale, dBudget, dTxn];
 
 mkdirSync(PUBLIC_DIR, { recursive: true });
-[dHero, ...diagrams].forEach((make, idx) => {
+[() => dPillars('open'), ...diagrams].forEach((make, idx) => {
 	const d = make();
 	if (idx > 0) d.name = `${String(idx).padStart(2, '0')}-${d.name.replace(/^\d+-/, '')}`;
 	for (const [mode, theme] of Object.entries(THEMES)) {

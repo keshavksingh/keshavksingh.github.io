@@ -7,8 +7,8 @@ tags: ["Responsible AI", "Data Governance", "Agentic AI", "Differential Privacy"
 ---
 
 <div class="themed-svg">
-<img class="svg-light" src="/images/blog/responsible-data-for-agents/00-at-a-glance.svg" alt="From a data platform for people to a data estate for agents: seven layers change, from reader and question to interface, meaning, control, release and what follows release, while the foundation of data plane, registry, access approval, enforcement and audit is kept">
-<img class="svg-dark" src="/images/blog/responsible-data-for-agents/00-at-a-glance-dark.svg" alt="From a data platform for people to a data estate for agents: seven layers change, from reader and question to interface, meaning, control, release and what follows release, while the foundation of data plane, registry, access approval, enforcement and audit is kept">
+<img class="svg-light" src="/images/blog/responsible-data-for-agents/00-four-questions.svg" alt="Agents change the question governance must answer: from can this user access this table, to what context may an agent, acting as a user, access, reason over, act on and remember. Four pillars answer it: Purpose for access, Trust for reasoning, Capabilities for acting through bounded tools, and Memory for what it retains, which is out of scope here. Identity, one policy engine and receipts are built here for the first three, and the boundary rule beneath all four: data stays in the data plane, and only knowledge about the data and differentially private answers cross">
+<img class="svg-dark" src="/images/blog/responsible-data-for-agents/00-four-questions-dark.svg" alt="Agents change the question governance must answer: from can this user access this table, to what context may an agent, acting as a user, access, reason over, act on and remember. Four pillars answer it: Purpose for access, Trust for reasoning, Capabilities for acting through bounded tools, and Memory for what it retains, which is out of scope here. Identity, one policy engine and receipts are built here for the first three, and the boundary rule beneath all four: data stays in the data plane, and only knowledge about the data and differentially private answers cross">
 </div>
 
 ## When the Reader Is an Agent
@@ -35,8 +35,8 @@ In [From Data Catalogs to Context Control Planes](/blog/knowledge-transformation
 
 ## At a Glance
 
-- **The question has changed.** From _can this user read this table?_ to _what may this system understand, reason over and act upon, for this purpose, right now?_
-- **Scope: questions about populations, not about one patient.** Built here: what an agent may _acquire_ and _derive_. Handed off to the agent layer: what it _retains_, _shares_ and _acts_ on.
+- **The question has changed.** From _can this user access this table?_ to _what context may an agent, acting as a user, access, reason over, act on and remember?_ Four pillars answer it: **Purpose, Trust, Capabilities and Memory.**
+- **Scope: questions about populations, not about one patient.** Built here: Purpose, Trust (with its companion post) and Capabilities, where every capability reads. Handed to the agent stack: what an agent remembers, shares and does in the world.
 - **Today's controls stay, but four things sit beyond them:** purpose, combination, content that is not a table, and permissions that change mid-flight.
 - **One rule closes the gap.** Raw patient data never reaches an agent. Only two things cross: _knowledge about the data_ and _differentially private answers_.
 - **Agents call capabilities, not tables.** A capability is a named, owner-approved contract behind one logical Data Access Gateway. The agent supplies values; it never writes SQL or names a table.
@@ -44,34 +44,36 @@ In [From Data Catalogs to Context Control Planes](/blog/knowledge-transformation
 - **Each agent sees only its subgraph.** The Knowledge Catalog holds capabilities as nodes in a graph; identity, purpose and policy carve out the **authorized subgraph** each agent can discover. Owners approve reusable parts, not every question.
 - **Vectors propose; they never decide.** Policy, the graph and the contract decide, and patient-text vectors never leave the data plane.
 - **The first capability costs the full path. The second costs a fraction.** That repeatability is the business case.
-- **Every answer leaves labelled.** Purpose, classification, expiry, lineage and quality travel with it, so the agent layer can govern what it retains, shares and acts on. Reading an approved number never authorizes emailing it or acting on it.
+- **Every answer leaves labelled.** Purpose, classification, expiry, lineage and quality travel with it, so the agent stack can govern what it remembers, shares and does in the world. Reading an approved number never authorizes emailing it or acting on it.
 - **What leaders decide:** mandate the boundary rule, fund one capability end to end, name the owners, decide who approves a change of purpose, and accept the costs. See [What Leaders Should Decide](#what-leaders-should-decide).
-
-The whole argument, in one sentence: **the warehouse holds the data, the catalog holds what it means, the policy engine decides, the Context Broker enforces that decision on every call the agent makes, checking identity, authorization and purpose, and the Data Access Gateway stands in as the caller, decides again, and releases only private answers.**
 
 ---
 
 ## Agents Change the Question
 
-<div class="themed-svg">
-<img class="svg-light" src="/images/blog/responsible-data-for-agents/01-the-question-changes.svg" alt="Agents change the question governance must answer">
-<img class="svg-dark" src="/images/blog/responsible-data-for-agents/01-the-question-changes-dark.svg" alt="Agents change the question governance must answer">
-</div>
+Today's governance asks one question: **can this user access this table?** A person or a service account holds a grant on a dataset, the check runs when a query starts, and a person interprets what comes back. Judgment sits outside the system, with that person.
 
-A clinician who reads a report understands, reasons and acts, silently, and the organization trusts the clinician. An agent does all three in one loop, at machine speed, for a user who may never see the steps. The controls have to move from the door of the table to the whole path the agent travels.
+An agent erases that line: it does all of it in one loop, at machine speed, for a user who may never see the steps. So the question becomes: **what context may an agent, acting as a user, access, reason over, act on and remember?** Grants still matter; on their own they are no longer enough, and every step needs a runtime control. Each verb maps to a pillar, as in the opening figure:
+
+| Verb         | Pillar           | What it governs   | The question                                                                          |
+| ------------ | ---------------- | ----------------- | ------------------------------------------------------------------------------------- |
+| **Access**   | **Purpose**      | What it asks for  | Is this access justified for this task, this agent and the user it acts for, right now? |
+| **Reason**   | **Trust**        | What it relies on | Is the data behind the answer fit to rely on today, and does the answer say how far?  |
+| **Act**      | **Capabilities** | How it interacts  | Does it reach data only through bounded, owner-approved tools? Here, every tool reads. |
+| **Remember** | **Memory**       | What it retains   | Can it keep references without leaking data, and check permission again on recall?    |
+
+Two words need pinning down. **Act** means calling a capability; a tool that changes the world, such as emailing a vendor or switching a clinic's workflow, is a separate authorization in the agent stack. **Trust** is wider than data quality: a quality verdict with a lease, from [Data Quality for Agentic Systems](/blog/data-quality-for-agents/), but also each answer's tier, its margin and an honest _observational, not causal_. Identity and delegation, the one policy engine and the receipt run under the pillars rather than standing beside them; this post builds them for the first three.
+
+Underneath all four sits one rule: **data stays in the data plane; only knowledge about the data and differentially private answers cross.**
 
 ## What Already Works
 
-The design replaces nothing that works. Cedar Valley already has a privacy review before collection, a weekly differentially private gold table, a **registry** that classifies every table, an **access-approval workflow**, **per-query enforcement** against the grant, and **audit logs**. That is analytics for people, and it works. What follows is what those controls _cannot decide_ once the reader is an agent.
-
-## The Boundary Collapses
-
 <div class="themed-svg">
-<img class="svg-light" src="/images/blog/responsible-data-for-agents/02-boundary-collapses.svg" alt="The boundary between retrieval and judgment collapses">
-<img class="svg-dark" src="/images/blog/responsible-data-for-agents/02-boundary-collapses-dark.svg" alt="The boundary between retrieval and judgment collapses">
+<img class="svg-light" src="/images/blog/responsible-data-for-agents/01-foundation-kept.svg" alt="From a data platform for people to a data estate for agents: seven layers change, from reader and question to interface, meaning, control, release and what follows release, while the foundation of data plane, registry, access approval, enforcement and audit is kept">
+<img class="svg-dark" src="/images/blog/responsible-data-for-agents/01-foundation-kept-dark.svg" alt="From a data platform for people to a data estate for agents: seven layers change, from reader and question to interface, meaning, control, release and what follows release, while the foundation of data plane, registry, access approval, enforcement and audit is kept">
 </div>
 
-In the traditional model, the system retrieves and a person interprets. An agent erases that boundary: one loop **gets**, **reasons and acts**, and **keeps and shares**. Retrieval, reasoning, action and memory have to be governed as one continuous path. This post governs the first stretch of it, from retrieval to the released answer, and hands the rest to the agent layer with what it needs.
+The design replaces nothing that works. Cedar Valley already has a privacy review before collection, a weekly differentially private gold table, a **registry** that classifies every table, an **access-approval workflow**, **per-query enforcement** against the grant, and **audit logs**. That is analytics for people, and it works. What follows is what those controls _cannot decide_ once the reader is an agent.
 
 ## Four Things Table Controls Cannot Decide
 
@@ -94,7 +96,7 @@ Gap 2 is the one leaders underestimate, so here it is in numbers:
 
 Patients at CL-31: 18,400. Aged 80–89: 640. With myasthenia gravis: **one**. Every query passed the table check. Together they disclosed a diagnosis. The three defenses in that figure, plus a fourth, are built later in this post.
 
-The four gaps are also the design test: **a component is built only if it closes one of them.**
+The four questions say what must be governed; the four gaps say why today's controls cannot. The gaps are also the design test: **a component is built only if it closes one of them.**
 
 ## The Boundary Rule
 
@@ -106,6 +108,8 @@ The four gaps are also the design test: **a component is built only if it closes
 </div>
 
 Four things never cross, whatever grant exists: **a row, raw message text, vectors of patient text, and a per-patient value.** The most important consequence: **a grant widens what a capability may compute over. It never widens what leaves.** A more privileged agent may ask questions over more data; what comes back is still a private aggregate.
+
+Knowledge about the data is governed too: it is scoped by identity and purpose before anyone searches it, and everything attached to an answer (its margin, a held-back flag, its coverage) is computed from differentially private outputs or from policy, never from a true count.
 
 The privacy team sets every parameter of the treatment (contribution limits, minimum crowd, noise, budget). The architecture names the treatment. It specifies no values; the ones in this post are illustrative.
 
@@ -684,16 +688,16 @@ Once the Gateway releases Priya's answer, the agent can remember it, email it, h
 - **Lineage:** the receipt id, tying it to its capability, policy version and query.
 - **Quality:** the gold-table version and its check status, even if the agent never asked the Quality System.
 
-These labels belong to the **answer**, not to the tables it came from. The source data is restricted; policy assigns the released aggregate its own classification, which the Gateway stamps on it, backed by the receipt's proof of the approved privacy treatment. That is the design's one point of **controlled declassification**, and the privacy proof is evidence for that decision, not the decision itself; without it, an approved aggregate would inherit the classification of the rows it protects, and the architecture would be secure but unusable. From there, **lineage always propagates, but a label changes only through a governed step.** Anything derived inherits at least the strictest label of the answers it used, never the source table's, and may be raised: _"the effect is strongest at CL-12"_ can be more sensitive than either number behind it. Revoking a source cannot retract a derivative that already left, but the receipt can find it. The labels are what let the rest of the agent stack be governed at all, against five questions, not one:
+These labels belong to the **answer**, not to the tables it came from. The source data is restricted; policy assigns the released aggregate its own classification, which the Gateway stamps on it, backed by the receipt's proof of the approved privacy treatment. That is the design's one point of **controlled declassification**, and the privacy proof is evidence for that decision, not the decision itself; without it, an approved aggregate would inherit the classification of the rows it protects, and the architecture would be secure but unusable. From there, **lineage always propagates, but a label changes only through a governed step.** Anything derived inherits at least the strictest label of the answers it used, never the source table's, and may be raised: _"the effect is strongest at CL-12"_ can be more sensitive than either number behind it. Revoking a source cannot retract a derivative that already left, but the receipt can find it. The labels are what let the rest of the agent stack be governed at all, against five questions, not one. In the pillars' terms, acquire and derive are Purpose, Trust and Capabilities at work; retain is Memory; sharing and acting in the world sit beside it in the agent stack:
 
 <div class="themed-svg">
-<img class="svg-light" src="/images/blog/responsible-data-for-agents/29-five-questions.svg" alt="Five authorization questions followed on Priya's answer: acquire and derive are built in this post; retain, share and act belong to the agent layer and are judged against each answer's labels, because permission to read is not permission to act">
-<img class="svg-dark" src="/images/blog/responsible-data-for-agents/29-five-questions-dark.svg" alt="Five authorization questions followed on Priya's answer: acquire and derive are built in this post; retain, share and act belong to the agent layer and are judged against each answer's labels, because permission to read is not permission to act">
+<img class="svg-light" src="/images/blog/responsible-data-for-agents/29-five-questions.svg" alt="Five authorization questions followed on Priya's answer: acquire and derive are built in this post; retain, share and act belong to the agent layer and are judged against each answer's labels, because permission to read is not permission to act in the world">
+<img class="svg-dark" src="/images/blog/responsible-data-for-agents/29-five-questions-dark.svg" alt="Five authorization questions followed on Priya's answer: acquire and derive are built in this post; retain, share and act belong to the agent layer and are judged against each answer's labels, because permission to read is not permission to act in the world">
 </div>
 
-For the last three, **every outbound step is a governed release**: a tool call, message, artifact or memory write is decided against the labels, the destination, whether the _user_ may send it there, whether it can be undone, and whether a human must approve; for a clinical workflow change, one must. **Permission to read is not permission to act**: the agent may read the callback comparison; it may not, on that strength, email it to a vendor or switch CL-31 to callbacks.
+For the last three, **every outbound step is a governed release**: a tool call, message, artifact or memory write is decided against the labels, the destination, whether the _user_ may send it there, whether it can be undone, and whether a human must approve; for a clinical workflow change, one must. **Permission to read is not permission to act in the world**: the agent may read the callback comparison; it may not, on that strength, email it to a vendor or switch CL-31 to callbacks.
 
-Retaining, sharing and acting deserve a post of their own; the human approval step is sketched in [Aegis](/blog/aegis-durable-agent/). An architecture that protects the warehouse but not what happens after the answer has protected the warehouse, not the enterprise.
+Retaining, sharing and acting in the world deserve a paper of their own; the human approval step is sketched in [Aegis](/blog/aegis-durable-agent/). An architecture that protects the warehouse but not what happens after the answer has protected the warehouse, not the enterprise.
 
 ## The Whole System
 
@@ -704,7 +708,7 @@ Retaining, sharing and acting deserve a post of their own; the human approval st
 
 **New:** the Context Broker, the Knowledge Catalog and its authorized subgraphs, the Gateway's release treatment with its NLQ engine and API proxy, the category pipeline, the gold table, the privacy accountant and labelled releases. **Already there, some of it extended:** the agent, the policy engine, access approval and the existing tables, with the registry and audit kept underneath. Grants are still set up by people ahead of time; they are simply decided again at run time.
 
-The Quality System, built in [Data Quality for Agentic Systems](/blog/data-quality-for-agents/), is the one part outside the four-gap test: it says whether an answer is fit to rely on, not whether it may be released.
+The Quality System, built in [Data Quality for Agentic Systems](/blog/data-quality-for-agents/), is the core of the Trust pillar and the one part outside the four-gap test: it judges whether the data behind an answer is fit to rely on. It releases nothing itself; the policy engine weighs its verdict, and the Gateway enforces each capability's quality floor at release.
 
 <div class="themed-svg">
 <img class="svg-light" src="/images/blog/responsible-data-for-agents/27-gaps-closed.svg" alt="Every gap now has components that close it">
@@ -757,7 +761,7 @@ A violation of any of these is a regression, not a tradeoff.
 5. **The catalog never leads.** Cards follow approved objects, nodes do not imply edges, and no catalog change silently widens a subgraph.
 6. **A small group is held back, never rounded to zero**, every numeric answer states its margin, and every answer its tier and receipt.
 7. **Authority only shrinks.** Down a delegation chain, an agent gets the intersection of its authority and the user's, and only a human widens a purpose. Across time, every new purpose, graph version or policy version is decided again.
-8. **Every answer leaves labelled, and reading is not acting.** Anything derived inherits at least the strictest released label, never the source's, and only a governed release lowers a label; every share, handoff and action is its own decision.
+8. **Every answer leaves labelled, and reading is not acting in the world.** Anything derived inherits at least the strictest released label, never the source's, and only a governed release lowers a label; every share, handoff and action is its own decision.
 
 ## Tradeoffs and Open Questions
 
@@ -789,9 +793,24 @@ Then prove it repeats: ship the second capability on bricks 8–11 alone. Until 
 
 Priya did not need the messages. She needed the agent to understand what _medication side effects_ means, find the one capability that measures the change in ER visits, call it with a few values, and come back with two private numbers, an honest margin, a refusal for the clinic too small to report, and a receipt. Everything else stayed where it lives.
 
+Go back to the question this post began with: _what context may an agent access, reason over, act on and remember?_ For Priya's question, three of the four now have an answer that is built, not promised.
+
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/responsible-data-for-agents/02-four-questions-answered.svg" alt="The four questions answered for Priya: Purpose is built with the Context Broker, the signed package and the authorized subgraph; Trust with the Quality System's verdict and lease, the quality floor at release, tier and margin; Capabilities with capability contracts, cards and the Data Access Gateway standing in as the caller; Memory is left open for a future paper, handed labels and receipts. The boundary rule held beneath all of them">
+<img class="svg-dark" src="/images/blog/responsible-data-for-agents/02-four-questions-answered-dark.svg" alt="The four questions answered for Priya: Purpose is built with the Context Broker, the signed package and the authorized subgraph; Trust with the Quality System's verdict and lease, the quality floor at release, tier and margin; Capabilities with capability contracts, cards and the Data Access Gateway standing in as the caller; Memory is left open for a future paper, handed labels and receipts. The boundary rule held beneath all of them">
+</div>
+
+- **Access, governed by Purpose.** Every call the agent made was checked at the Context Broker against a signed package from the policy engine. It saw a quality-review subgraph and nothing else, and when it reached for an adherence capability, the request was refused as outside this purpose.
+- **Reason, governed by Trust.** The Gateway enforced the quality floor whether or not the agent asked, and the answer said how far to trust it: its tier, its margin and an honest _observational, not causal_.
+- **Act, governed by Capabilities.** One owner-approved contract, called through a Gateway that stood in as Priya via the agent and decided again; the agent supplied values and never named a table.
+
+Under all three, the boundary rule held: only knowledge about the data and differentially private answers crossed, each labelled, each with a receipt.
+
+**The fourth question stays open, on purpose.** What should an agent remember of an answer like Priya's? Perhaps a reference to the receipt rather than the numbers, with permission, purpose and expiry checked again at recall, not at storing. The hard parts are real. A re-run reference may come back as a newer version or with fresh noise, not what was remembered. A stored conclusion mixes the answer with the rest of the conversation and can carry more than its label says. A cached answer read by another user is a share. And memory builds up across sessions, beyond any release ledger and open to planted instructions. The labels on every answer are a down payment: purpose, classification, expiry and lineage are what a memory would have to honour. But memory belongs to the agent stack, not the data estate, and it deserves its own paper.
+
 This is a governed data-access architecture for agents: the foundation for governing them, not the whole of it.
 
-**We do not hand agents our tables. We build and expose the capabilities they can trust, and hand the agent layer what it needs to govern the rest.**
+**We do not hand agents our tables. We build and expose the capabilities they can trust, and hand the agent stack what it needs to govern the rest.**
 
 ---
 
