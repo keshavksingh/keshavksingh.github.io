@@ -1,39 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 716" width="860" height="716" role="img" aria-label="Two gateways, one policy engine" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 776" width="860" height="776" role="img" aria-label="The runtime enforcement front door, and the data's only door" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
 <defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter></defs>
-<rect width="860" height="716" rx="14" fill="#1a1a1a"/>
-<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">Two gateways, one policy engine</text><text x="28" y="62" font-size="13" fill="#9b9b9b">The Context Broker faces the agent. The Data Access Gateway faces the data. Both ask the same policy engine.</text>
+<rect width="860" height="776" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">The runtime enforcement front door, and the data's only door</text><text x="28" y="62" font-size="13" fill="#9b9b9b">Every agent call lands on the broker first: identity, authorization and purpose. The Gateway then decides again, authoritatively.</text>
 <rect x="28" y="84" width="300" height="44" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
 <text x="178" y="98.2" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">AI agent</text>
 <text x="178" y="119.5" font-size="11" fill="#d4d4d4" text-anchor="middle">decides what to call: catalog, quality or data</text>
 <path d="M178,128 L178,148" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
-<rect x="28" y="150" width="300" height="444" rx="14" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
+<rect x="28" y="150" width="300" height="504" rx="14" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
 <text x="46" y="178.0" font-size="16" font-weight="700" fill="#f2f2f2" text-anchor="start">Context Broker</text>
-<text x="46" y="198.0" font-size="10.5" font-weight="700" fill="#6aa8ff" text-anchor="start" letter-spacing="0.8">FACES THE AGENT · PASS-THROUGH</text>
-<text x="46" y="216.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">A stateless API gateway, like Azure APIM, AWS</text><text x="46" y="232.1" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">API Gateway or Apigee</text>
-<circle cx="56" cy="266.2" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
-<text x="56" y="270.2" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">1</text>
-<text x="74" y="270.2" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Authenticate</text>
-<text x="74" y="287.2" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">the agent's token and the user it acts for</text>
-<circle cx="56" cy="312.29999999999995" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
-<text x="56" y="316.3" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">2</text>
-<text x="74" y="316.3" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Authorize</text>
-<text x="74" y="333.3" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">ask policy: this agent, user, purpose and</text><text x="74" y="349.4" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">call, now?</text>
-<circle cx="56" cy="374.49999999999994" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
-<text x="56" y="378.5" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">3</text>
-<text x="74" y="378.5" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Pass through</text>
-<text x="74" y="395.5" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">to whichever service the agent addressed</text>
-<rect x="74" y="402.59999999999997" width="111.6" height="20" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
-<text x="129.8" y="416.37999999999994" font-size="10.5" font-weight="500" fill="#6aa8ff" text-anchor="middle">Knowledge Catalog</text>
-<rect x="191.597775" y="402.59999999999997" width="90.1" height="20" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
-<text x="236.7" y="416.37999999999994" font-size="10.5" font-weight="500" fill="#6aa8ff" text-anchor="middle">Quality System</text>
-<rect x="74" y="428.59999999999997" width="124.5" height="20" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
-<text x="136.2" y="442.37999999999994" font-size="10.5" font-weight="500" fill="#6aa8ff" text-anchor="middle">Data Access Gateway</text>
-<circle cx="56" cy="472.5999999999999" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
-<text x="56" y="476.6" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">4</text>
-<text x="74" y="476.6" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Pass back</text>
-<text x="74" y="493.6" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">the service's response, unchanged</text>
-<text x="46" y="564.0" font-size="11.5" font-weight="700" fill="#6aa8ff" text-anchor="start">Chooses nothing, keeps nothing. The agent</text><text x="46" y="580.1" font-size="11.5" font-weight="700" fill="#6aa8ff" text-anchor="start">decides what to call.</text>
-<rect x="532" y="150" width="300" height="444" rx="14" fill="#1d2330" stroke="#6aa8ff" stroke-width="2" filter="url(#sh)"/>
+<text x="46" y="198.0" font-size="10.5" font-weight="700" fill="#6aa8ff" text-anchor="start" letter-spacing="0.8">RUNTIME ENFORCEMENT FRONT DOOR</text>
+<text x="46" y="216.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">Every agent call lands here first. A stateless API</text><text x="46" y="232.1" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">gateway, like Azure APIM, AWS API Gateway or</text><text x="46" y="248.2" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">Apigee</text>
+<circle cx="56" cy="282.3" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="56" y="286.3" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="74" y="286.3" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Authenticate</text>
+<text x="74" y="303.3" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">the agent's token and the user it acts for</text>
+<circle cx="56" cy="324.4" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="56" y="328.4" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="74" y="328.4" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Authorize</text>
+<text x="74" y="345.4" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">ask policy: may it make this call, now?</text>
+<circle cx="56" cy="366.5" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="56" y="370.5" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="74" y="370.5" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Verify purpose</text>
+<text x="74" y="387.5" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">ask policy: is the call inside its declared</text><text x="74" y="403.6" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">purpose?</text>
+<circle cx="56" cy="424.7" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="56" y="428.7" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">4</text>
+<text x="74" y="428.7" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Pass through</text>
+<text x="74" y="445.7" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">to the service the agent addressed</text>
+<rect x="74" y="452.8" width="111.6" height="20" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="129.8" y="466.58" font-size="10.5" font-weight="500" fill="#6aa8ff" text-anchor="middle">Knowledge Catalog</text>
+<rect x="191.597775" y="452.8" width="90.1" height="20" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="236.7" y="466.58" font-size="10.5" font-weight="500" fill="#6aa8ff" text-anchor="middle">Quality System</text>
+<rect x="74" y="478.8" width="124.5" height="20" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="136.2" y="492.58" font-size="10.5" font-weight="500" fill="#6aa8ff" text-anchor="middle">Data Access Gateway</text>
+<circle cx="56" cy="518.8" r="10.5" fill="#6aa8ff" stroke="none" stroke-width="1.25"/>
+<text x="56" y="522.8" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">5</text>
+<text x="74" y="522.8" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Filter, pass back</text>
+<text x="74" y="539.8" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">catalog results checked against the</text><text x="74" y="555.9" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">subgraph; others unchanged</text>
+<text x="46" y="624.0" font-size="11.5" font-weight="700" fill="#6aa8ff" text-anchor="start">Chooses nothing, keeps nothing. The agent</text><text x="46" y="640.1" font-size="11.5" font-weight="700" fill="#6aa8ff" text-anchor="start">decides what to call.</text>
+<rect x="532" y="150" width="300" height="504" rx="14" fill="#1d2330" stroke="#6aa8ff" stroke-width="2" filter="url(#sh)"/>
 <text x="550" y="178.0" font-size="16" font-weight="700" fill="#f2f2f2" text-anchor="start">Data Access Gateway</text>
 <text x="550" y="198.0" font-size="10.5" font-weight="700" fill="#6aa8ff" text-anchor="start" letter-spacing="0.8">FACES THE DATA · THE ONLY DOOR</text>
 <text x="550" y="216.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">The only component that can execute against the</text><text x="550" y="232.1" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">data plane</text>
@@ -62,7 +66,7 @@
 <text x="560" y="518.7" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">5</text>
 <text x="578" y="518.7" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="start">Release privately</text>
 <text x="578" y="535.7" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">held back · margin · quality · label · receipt</text>
-<text x="550" y="564.0" font-size="11.5" font-weight="700" fill="#6aa8ff" text-anchor="start">Touches data only here, and only as the</text><text x="550" y="580.1" font-size="11.5" font-weight="700" fill="#6aa8ff" text-anchor="start">caller.</text>
+<text x="550" y="624.0" font-size="11.5" font-weight="700" fill="#6aa8ff" text-anchor="start">Touches data only here, and only as the</text><text x="550" y="640.1" font-size="11.5" font-weight="700" fill="#6aa8ff" text-anchor="start">caller.</text>
 <rect x="364" y="300" width="132" height="92" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
 <text x="430" y="338.4" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="middle">Policy engine</text>
 <text x="430" y="359.8" font-size="11" fill="#d4d4d4" text-anchor="middle">one decision point</text>
@@ -76,17 +80,17 @@
 <path d="M530,246 L330,246" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
 <rect x="383.6" y="225.5" width="92.9" height="19" rx="9.5" fill="#1a1a1a"/>
 <text x="430.0" y="240" font-size="11" font-weight="600" fill="#9b9b9b" text-anchor="middle">private answer</text>
-<rect x="28" y="616" width="144" height="46" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
-<text x="100" y="631.4" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle">Knowledge Catalog</text>
-<text x="100" y="652.0" font-size="10.5" fill="#d4d4d4" text-anchor="middle">meaning, never data</text>
-<rect x="184" y="616" width="144" height="46" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
-<text x="256" y="631.4" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle">Quality System</text>
-<text x="256" y="652.0" font-size="10.5" fill="#d4d4d4" text-anchor="middle">trust signals</text>
-<path d="M100,596 L100,614" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)" marker-start="url(#ah-muted)"/>
-<path d="M256,596 L256,614" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)" marker-start="url(#ah-muted)"/>
-<rect x="532" y="616" width="300" height="46" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
-<text x="682" y="631.4" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle">Data plane</text>
-<text x="682" y="652.0" font-size="10.5" fill="#d4d4d4" text-anchor="middle">patient data stays here</text>
-<path d="M682,596 L682,614" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)" marker-start="url(#ah-accent)"/>
-<text x="430" y="698.0" font-size="13" font-weight="700" fill="#6aa8ff" text-anchor="middle">Neither gateway makes policy; both enforce it. Two doors, checked independently, one rulebook.</text>
+<rect x="28" y="676" width="144" height="46" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
+<text x="100" y="691.4" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle">Knowledge Catalog</text>
+<text x="100" y="712.0" font-size="10.5" fill="#d4d4d4" text-anchor="middle">meaning, never data</text>
+<rect x="184" y="676" width="144" height="46" rx="10" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.25" filter="url(#sh)"/>
+<text x="256" y="691.4" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle">Quality System</text>
+<text x="256" y="712.0" font-size="10.5" fill="#d4d4d4" text-anchor="middle">quality and trust</text>
+<path d="M100,656 L100,674" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)" marker-start="url(#ah-muted)"/>
+<path d="M256,656 L256,674" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)" marker-start="url(#ah-muted)"/>
+<rect x="532" y="676" width="300" height="46" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="682" y="691.4" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle">Data plane</text>
+<text x="682" y="712.0" font-size="10.5" fill="#d4d4d4" text-anchor="middle">patient data stays here</text>
+<path d="M682,656 L682,674" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)" marker-start="url(#ah-accent)"/>
+<text x="430" y="758.0" font-size="13" font-weight="700" fill="#6aa8ff" text-anchor="middle">Neither gateway makes policy; both enforce it. Two doors, checked independently, one rulebook.</text>
 </svg>

@@ -570,7 +570,7 @@ function dContract() {
 function dRuntime() {
 	const d = new Diagram('14-runtime-path', W, 984,
 		'One ask at run time, governed at every step',
-		'The agent decides what to call. Every call passes through the Context Broker, which checks it and keeps nothing.');
+		'Every call lands on the Context Broker, the runtime enforcement front door: identity, authorization and purpose, then pass through.');
 	const P = [['Agent', 85, 'card'], ['Context Broker', 200, 'accent'], ['Knowledge Catalog', 315, 'accent'], ['Quality System', 430, 'accent'], ['Policy engine', 545, 'card'], ['Data Access Gateway', 660, 'strong'], ['Data plane', 775, 'card']];
 	const X = Object.fromEntries(P.map(([n, x]) => [n, x]));
 	const y0 = 196, step = 40;
@@ -588,14 +588,14 @@ function dRuntime() {
 	// [from, to, text, isReturn, passesThroughBroker]
 	const msgs = [
 		['Agent', 'Context Broker', 'search catalog: prompt + token (for Priya) + purpose', 0],
-		['Context Broker', 'Policy engine', 'may this agent make this call?', 0],
+		['Context Broker', 'Policy engine', 'authenticated; may it make this call, for this purpose?', 0],
 		['Policy engine', 'Context Broker', 'allow + signed package: subgraph, policy version, expiry', 1],
 		['Context Broker', 'Knowledge Catalog', 'pass through, decision id attached', 0],
-		['Knowledge Catalog', 'Agent', 'card ids + package, passed back', 1, 1],
+		['Knowledge Catalog', 'Agent', 'card ids, filtered to the subgraph at the broker', 1, 1],
 		['Agent', 'Quality System', 'is the gold table fit today?', 0, 1],
 		['Quality System', 'Agent', 'fresh, checks passing', 1, 1],
 		['Agent', 'Context Broker', 'call care.callback_er_change(CAT-07, by clinic) + package', 0],
-		['Context Broker', 'Policy engine', 'authorize this call now: scope, values, quota', 0],
+		['Context Broker', 'Policy engine', 'authorize + verify purpose: scope, values, quota', 0],
 		['Policy engine', 'Context Broker', 'allow', 1],
 		['Context Broker', 'Data Access Gateway', 'pass through, decision id attached', 0],
 		['Data Access Gateway', 'Policy engine', 'authoritative decision: this query, as Priya via the agent', 0],
@@ -623,7 +623,7 @@ function dRuntime() {
 		if (via) d.circle({ cx: X['Context Broker'], cy: y, r: 5, fill: 'accent', stroke: 'bg', sw: 2 });
 	});
 	d.circle({ cx: L + 8, cy: 946, r: 5, fill: 'accent' });
-	d.text({ x: L + 20, y: 950, text: 'checked by the broker (token, policy) and passed through; shown once in full at steps 1–4 and 8–11', size: 11.5, color: 'muted' });
+	d.text({ x: L + 20, y: 950, text: 'checked by the broker (identity, authorization, purpose) and passed through; shown in full at steps 1–4 and 8–11', size: 11.5, color: 'muted' });
 	d.text({ x: W / 2, y: 974, text: 'The agent never holds a row, a message, a vector, a SQL string or a patient.', size: 12.5, weight: 700, color: 'green', anchor: 'middle' });
 	return d;
 }
@@ -736,12 +736,12 @@ function dSystem() {
 	d.arrow({ pts: [[290, 152], [290, 206]], color: 'accent' });
 	d.label({ x: 330, y: 182, text: '1 every call', color: 'accent', bg: 'surface' });
 	// Context Broker, and the Quality System it consults for trust signals
-	d.box({ x: 110, y: 208, w: 620, h: 56, tone: 'accent', title: 'Context Broker: the agent\'s stateless front door', body: 'like APIM or Apigee · authenticate · authorize · pass through · chooses and keeps nothing', bs: 12 });
+	d.box({ x: 110, y: 208, w: 620, h: 56, tone: 'accent', title: 'Context Broker: the runtime enforcement front door', body: 'every agent call lands here · authenticate · authorize · verify purpose · pass through · keeps nothing', bs: 12 });
 	// consults
 	for (const x of [114, 300, 540]) d.arrow({ pts: [[x, 264], [x, 310]], color: 'muted' });
-	d.label({ x: 207, y: 292, text: '2 authorize, pass through', color: 'muted', bg: 'surface' });
+	d.label({ x: 207, y: 292, text: '2 identity · authorization · purpose', color: 'muted', bg: 'surface' });
 	d.box({ x: L, y: 312, w: 172, h: 64, tone: 'accent', title: 'Knowledge Catalog', body: 'graph + cards: meaning, never data', bs: 11 });
-	d.box({ x: 214, y: 312, w: 172, h: 64, tone: 'accent', title: 'Quality System', body: 'trust signals', bs: 11 });
+	d.box({ x: 214, y: 312, w: 172, h: 64, tone: 'accent', title: 'Quality System', body: 'quality and trust', bs: 11 });
 	d.box({ x: 454, y: 312, w: 172, h: 64, tone: 'card', title: 'Policy engine', body: 'one decision point for both gateways', bs: 11 });
 	d.box({ x: 646, y: 312, w: R - 646, h: 64, tone: 'card', title: 'Access approval', body: 'standing grants', bs: 11 });
 	d.arrow({ pts: [[645, 344], [628, 344]], color: 'muted' });
@@ -980,7 +980,7 @@ function dAnswer() {
 function dScope() {
 	const d = new Diagram('15-scope-before-search', W, 430,
 		'Gap 1 in practice: the same agent sees a different catalog for each purpose',
-		'Policy trims the catalog before any search runs. Held-back items are never ranked, followed or named.');
+		'Policy scopes the catalog before any search runs; the broker filters what comes back. Out-of-scope items are never ranked or named.');
 	const c1 = L + 470, c2 = L + 650, cw = 170;
 	d.box({ x: c1, y: 84, w: cw, h: 52, tone: 'accent', title: 'Care-program quality review', ts: 12.5, pad: 8 });
 	d.box({ x: c2, y: 84, w: cw, h: 52, tone: 'purple', title: 'Wellness marketing', ts: 12.5, pad: 8 });
@@ -1582,10 +1582,10 @@ function dFiveQuestions() {
 // 30 · Two gateways, one policy engine
 // ---------------------------------------------------------------------------
 function dTwoGateways() {
-	const d = new Diagram('30-two-gateways', W, 716,
-		'Two gateways, one policy engine',
-		'The Context Broker faces the agent. The Data Access Gateway faces the data. Both ask the same policy engine.');
-	const bx = L, pw = 300, dx = R - pw, py = 150, ph = 444;
+	const d = new Diagram('30-two-gateways', W, 776,
+		'The runtime enforcement front door, and the data\'s only door',
+		'Every agent call lands on the broker first: identity, authorization and purpose. The Gateway then decides again, authoritatively.');
+	const bx = L, pw = 300, dx = R - pw, py = 150, ph = 504;
 	// agent
 	d.box({ x: bx, y: 84, w: pw, h: 44, tone: 'card', title: 'AI agent', body: 'decides what to call: catalog, quality or data', ts: 12.5, bs: 11, pad: 5 });
 	d.arrow({ pts: [[bx + pw / 2, 128], [bx + pw / 2, py - 2]], color: 'accent' });
@@ -1606,12 +1606,13 @@ function dTwoGateways() {
 		const fl = wrap(foot, pw - 36, 11.5, 700).length;
 		d.text({ x: x + 18, y: py + ph - 14 - (fl - 1) * 16, text: foot, size: 11.5, weight: 700, color: 'accent', maxW: pw - 36 });
 	};
-	panel(bx, 'accent', 'Context Broker', "Faces the agent · pass-through", 'A stateless API gateway, like Azure APIM, AWS API Gateway or Apigee', [
+	panel(bx, 'accent', 'Context Broker', "Runtime enforcement front door", 'Every agent call lands here first. A stateless API gateway, like Azure APIM, AWS API Gateway or Apigee', [
 		['Authenticate', "the agent's token and the user it acts for"],
-		['Authorize', 'ask policy: this agent, user, purpose and call, now?'],
-		['Pass through', 'to whichever service the agent addressed', [{ text: 'Knowledge Catalog', tone: 'accent' }, { text: 'Quality System', tone: 'accent' }, { text: 'Data Access Gateway', tone: 'accent' }]],
-		['Pass back', "the service's response, unchanged"],
-	], 'Chooses nothing, keeps nothing. The agent decides what to call.', 10);
+		['Authorize', 'ask policy: may it make this call, now?'],
+		['Verify purpose', 'ask policy: is the call inside its declared purpose?'],
+		['Pass through', 'to the service the agent addressed', [{ text: 'Knowledge Catalog', tone: 'accent' }, { text: 'Quality System', tone: 'accent' }, { text: 'Data Access Gateway', tone: 'accent' }]],
+		['Filter, pass back', 'catalog results checked against the subgraph; others unchanged'],
+	], 'Chooses nothing, keeps nothing. The agent decides what to call.', 6);
 	panel(dx, 'strong', 'Data Access Gateway', "Faces the data · the only door", 'The only component that can execute against the data plane', [
 		['Verify', 'the package signature; trust nothing upstream'],
 		['Stand in as the caller', 'execute as Priya via the agent, never a service account'],
@@ -1633,12 +1634,12 @@ function dTwoGateways() {
 	// services below the broker, data plane below the gateway
 	const sy = py + ph + 22;
 	d.box({ x: bx, y: sy, w: 144, h: 46, tone: 'accent', title: 'Knowledge Catalog', body: 'meaning, never data', ts: 12, bs: 10.5, pad: 5 });
-	d.box({ x: bx + 156, y: sy, w: 144, h: 46, tone: 'accent', title: 'Quality System', body: 'trust signals', ts: 12, bs: 10.5, pad: 5 });
+	d.box({ x: bx + 156, y: sy, w: 144, h: 46, tone: 'accent', title: 'Quality System', body: 'quality and trust', ts: 12, bs: 10.5, pad: 5 });
 	d.arrow({ pts: [[bx + 72, py + ph + 2], [bx + 72, sy - 2]], color: 'muted', tail: true });
 	d.arrow({ pts: [[bx + 228, py + ph + 2], [bx + 228, sy - 2]], color: 'muted', tail: true });
 	d.box({ x: dx, y: sy, w: pw, h: 46, tone: 'card', title: 'Data plane', body: 'patient data stays here', ts: 12, bs: 10.5, pad: 5 });
 	d.arrow({ pts: [[dx + pw / 2, py + ph + 2], [dx + pw / 2, sy - 2]], color: 'accent', tail: true });
-	d.text({ x: W / 2, y: 698, text: 'Neither gateway makes policy; both enforce it. Two doors, checked independently, one rulebook.', size: 13, weight: 700, color: 'accent', anchor: 'middle' });
+	d.text({ x: W / 2, y: 758, text: 'Neither gateway makes policy; both enforce it. Two doors, checked independently, one rulebook.', size: 13, weight: 700, color: 'accent', anchor: 'middle' });
 	return d;
 }
 

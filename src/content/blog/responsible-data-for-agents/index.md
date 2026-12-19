@@ -40,14 +40,14 @@ In [From Data Catalogs to Context Control Planes](/blog/knowledge-transformation
 - **Today's controls stay, but four things sit beyond them:** purpose, combination, content that is not a table, and permissions that change mid-flight.
 - **One rule closes the gap.** Raw patient data never reaches an agent. Only two things cross: _knowledge about the data_ and _differentially private answers_.
 - **Agents call capabilities, not tables.** A capability is a named, owner-approved contract behind one logical Data Access Gateway. The agent supplies values; it never writes SQL or names a table.
-- **Two doors, one rulebook.** The **Context Broker** is the agent's stateless front door; the **Data Access Gateway** is the data's only door. Both ask the same policy engine, independently.
+- **Two doors, one rulebook.** The **Context Broker** is the **runtime enforcement front door**: every call the agent stack makes, to the Knowledge Catalog, the Quality System or the Data Access Gateway, lands there first and is checked for **identity, authorization and purpose** before it goes any further. The **Data Access Gateway** is the data's only door. Both ask the same policy engine, independently.
 - **Each agent sees only its subgraph.** The Knowledge Catalog holds capabilities as nodes in a graph; identity, purpose and policy carve out the **authorized subgraph** each agent can discover. Owners approve reusable parts, not every question.
 - **Vectors propose; they never decide.** Policy, the graph and the contract decide, and patient-text vectors never leave the data plane.
 - **The first capability costs the full path. The second costs a fraction.** That repeatability is the business case.
 - **Every answer leaves labelled.** Purpose, classification, expiry, lineage and quality travel with it, so the agent layer can govern what it retains, shares and acts on. Reading an approved number never authorizes emailing it or acting on it.
 - **What leaders decide:** mandate the boundary rule, fund one capability end to end, name the owners, decide who approves a change of purpose, and accept the costs. See [What Leaders Should Decide](#what-leaders-should-decide).
 
-The whole argument, in one sentence: **the warehouse holds the data, the catalog holds what it means, the policy engine decides, the Context Broker enforces that decision on every call the agent makes, and the Data Access Gateway stands in as the caller, decides again, and releases only private answers.**
+The whole argument, in one sentence: **the warehouse holds the data, the catalog holds what it means, the policy engine decides, the Context Broker enforces that decision, identity, authorization and purpose, on every call the agent makes, and the Data Access Gateway stands in as the caller, decides again, and releases only private answers.**
 
 ---
 
@@ -183,7 +183,7 @@ Flattened to two dimensions, on the left, inside the data plane, side-effect mes
 | Part                 | Role                                  | Status                                         |
 | -------------------- | ------------------------------------- | ---------------------------------------------- |
 | Agent                | Acts for a delegated user             | Exists                                         |
-| Context Broker       | The agent's front door: a stateless API gateway that authorizes every call and passes it through | New |
+| Context Broker       | The runtime enforcement front door: every agent call lands here and is authenticated, authorized and purpose-verified before it passes through | New |
 | Policy engine        | The one decision point both gateways consult | Exists; subgraphs and signed packages new |
 | Knowledge Catalog    | What the data means: cards and graph  | New                                            |
 | Quality System       | Whether the data behind an answer can be trusted right now | New; built in [the companion post](/blog/data-quality-for-agents/) |
@@ -485,7 +485,7 @@ Put together, they produce the construct the whole runtime rests on:
 
 The authorized subgraph is the agent's bounded world: the nodes it can discover, the edges it can traverse and the operations it can call. It is a security object, computed by the policy engine, versioned and written into every receipt, not a filtered search result. The quality agent's subgraph holds perhaps thirty nodes out of tens of thousands; a metric can be in it while the table behind it is not.
 
-The subgraph also bounds what an agent can **infer**. Results are filtered before ranking, counts and facets include only authorized nodes, traversal stops at its edge, and identifiers cannot be enumerated. A refusal reads the same whether an object is forbidden or does not exist, so a denial never confirms that a capability or a disease category is there. Edge kinds are disclosed separately: an agent may see a metric without seeing what it is calculated from.
+The subgraph also bounds what an agent can **infer**. Results are scoped before ranking and filtered again at the broker, counts and facets include only authorized nodes, traversal stops at its edge, and identifiers cannot be enumerated. A refusal reads the same whether an object is forbidden or does not exist, so a denial never confirms that a capability or a disease category is there. Edge kinds are disclosed separately: an agent may see a metric without seeing what it is calculated from.
 
 This is what keeps capability count from exploding. Owners approve **reusable parts** (a metric, a dimension, a join, an operation such as _compare_ or _trend_) and the **compositions permitted between them**. Path B composes inside those bounds, so a new question needs a new capability only when it needs a new part.
 
@@ -508,15 +508,23 @@ Everything above happens ahead of time. Now follow one ask: a _quality insights 
 ### Two doors, one rulebook
 
 <div class="themed-svg">
-<img class="svg-light" src="/images/blog/responsible-data-for-agents/30-two-gateways.svg" alt="Two gateways and one policy engine: the Context Broker is the agent-facing, stateless API gateway that authenticates and authorizes every call the agent makes to the Knowledge Catalog, the Quality System or the Data Access Gateway and passes it through, choosing nothing and keeping nothing; the Data Access Gateway is the data-facing door that stands in as the caller, authorizes again, runs verified, composed or live capabilities and releases only private answers">
-<img class="svg-dark" src="/images/blog/responsible-data-for-agents/30-two-gateways-dark.svg" alt="Two gateways and one policy engine: the Context Broker is the agent-facing, stateless API gateway that authenticates and authorizes every call the agent makes to the Knowledge Catalog, the Quality System or the Data Access Gateway and passes it through, choosing nothing and keeping nothing; the Data Access Gateway is the data-facing door that stands in as the caller, authorizes again, runs verified, composed or live capabilities and releases only private answers">
+<img class="svg-light" src="/images/blog/responsible-data-for-agents/30-two-gateways.svg" alt="Two gateways and one policy engine: the Context Broker is the runtime enforcement front door, a stateless API gateway that authenticates, authorizes and verifies the purpose of every call the agent makes to the Knowledge Catalog, the Quality System or the Data Access Gateway, filters catalog results to the authorized subgraph, and keeps nothing; the Data Access Gateway is the data-facing door that stands in as the caller, authorizes again, runs verified, composed or live capabilities and releases only private answers">
+<img class="svg-dark" src="/images/blog/responsible-data-for-agents/30-two-gateways-dark.svg" alt="Two gateways and one policy engine: the Context Broker is the runtime enforcement front door, a stateless API gateway that authenticates, authorizes and verifies the purpose of every call the agent makes to the Knowledge Catalog, the Quality System or the Data Access Gateway, filters catalog results to the authorized subgraph, and keeps nothing; the Data Access Gateway is the data-facing door that stands in as the caller, authorizes again, runs verified, composed or live capabilities and releases only private answers">
 </div>
 
 Every call the agent makes crosses up to two doors, and both ask the same policy engine.
 
-**The Context Broker is the agent's front door**: API management for agents, in the mold of Azure API Management, AWS API Gateway or Google Apigee. Behind it sit the **Knowledge Catalog** (meaning), the **Quality System** (whether the data is fit to use today) and the **Data Access Gateway** (the data). **The agent decides which of them to call, when, and in what order.** On every call the broker does the same four things: validate the agent's token and the user it acts for, ask the policy engine whether this call is allowed right now, pass it through to the service the agent named with a decision id attached for tracing, and pass the response back unchanged.
+**The Context Broker is the runtime enforcement front door**: API management for agents, in the mold of Azure API Management, AWS API Gateway or Google Apigee. Behind it sit every capability the agent stack can reach: the **Knowledge Catalog** (meaning), the **Quality System** (quality and trust: whether the data is fit to use today) and the **Data Access Gateway** (the data). **Every call from the agent stack lands on the broker first**, and the services behind it accept calls only from the broker, so there is no side door. **The agent decides which of them to call, when, and in what order**; the broker decides whether the call may go any further. On every call it enforces three things, in order:
 
-It is **stateless, and it does not route.** It never chooses a destination, never calls anything on its own initiative, never combines responses and never retains anything. A broker that chose where calls go, or remembered what it had seen, would become a second agent and a second store of sensitive context. One that only checks and passes through scales like any API gateway and never retains what passes through it; its logs record decisions, never payloads.
+| Check              | The question                                                        | Answered by                                     |
+| ------------------ | ------------------------------------------------------------------- | ----------------------------------------------- |
+| **Authentication** | Is this the agent it claims to be, acting for the user it names?   | The agent's token and its delegation            |
+| **Authorization**  | May this agent, for this user, make this call to this service now? | The policy engine                               |
+| **Purpose**        | Does this call sit inside the purpose the agent declared?          | The policy engine, against the purpose's subgraph |
+
+Only a call that passes all three goes through, to the service the agent named, with a decision id attached for tracing. Purpose is the check that makes this a runtime enforcement point rather than an ordinary API gateway: identity and a grant say _who_ may call; purpose says _why_, and every call is held to it.
+
+It is **stateless, and it does not route.** It never chooses a destination, never calls anything on its own initiative, never combines responses and never retains anything. The one thing it does to a response is **filter**: a catalog result goes back to the agent only after the broker has checked every entry against the authorized subgraph. It removes; it never adds, ranks or rewrites. Answers from the Quality System and the Gateway pass back unchanged. A broker that chose where calls go, or remembered what it had seen, would become a second agent and a second store of sensitive context. One that only checks and passes through scales like any API gateway and never retains what passes through it; its logs record decisions, never payloads.
 
 **The Data Access Gateway is the data's only door**: a database proxy that executes on behalf of the user, and the only component that can run anything against the data plane. It verifies the package, stands in as the caller, asks the policy engine again, runs the capability, and applies the release treatment before anything leaves.
 
@@ -524,7 +532,7 @@ Neither door makes policy; the policy engine is the single decision point. But t
 
 | Door                | The question it asks the policy engine                                   |
 | ------------------- | ------------------------------------------------------------------------ |
-| Context Broker      | May this agent, for this user and purpose, make this call to this service now? |
+| Context Broker      | Is this the agent and user it claims, may it make this call to this service now, and does the call fit its declared purpose? |
 | Data Access Gateway | May this exact query run as Priya, and may this exact result leave?      |
 
 **The Gateway's decision is authoritative for execution and release.** It re-derives every security-critical input from the signed package and the delegated token, and treats the broker's decision id as a trace, never as a credential. That matters most when different teams run the two doors: defense in depth only works if the inner door trusts nothing the outer door says.
@@ -540,7 +548,7 @@ Four phases: the agent **searches the catalog**, **checks quality** if it choose
 
 ### Scope before search
 
-The search carries three facts: the agent, on behalf of whom, and the purpose. The policy engine answers the broker with a **signed context package** carrying the agent's authorized subgraph, and the catalog searches only inside it.
+The search lands on the broker carrying three facts: the agent, on behalf of whom, and the purpose. The broker authenticates the agent, and the policy engine authorizes the call, verifies the purpose and answers with a **signed context package** carrying the agent's authorized subgraph: **identity + purpose + policy**. The catalog searches only inside that subgraph, and the broker filters what comes back against the same subgraph before the agent sees it. **Scoped on the way in, verified on the way out.**
 
 <div class="themed-svg">
 <img class="svg-light" src="/images/blog/responsible-data-for-agents/22-scope-before-search.svg" alt="The same agent sees a different catalog for each purpose">
@@ -610,7 +618,7 @@ Every path ends at the same Gateway, and every answer carries its tier.
 
 ### From context to data
 
-The agent fills only the contract's parameters: `category = CAT-07`, `break_down_by = clinic`, `period = last full quarter` (the default) and `limit = 200` (the ceiling). The broker validates the token and the package, asks the policy engine to authorize this call now (scope, values, quota), and passes it through.
+The agent fills only the contract's parameters: `category = CAT-07`, `break_down_by = clinic`, `period = last full quarter` (the default) and `limit = 200` (the ceiling). The call lands on the broker, which authenticates the agent, validates the package, and asks the policy engine to authorize the call and verify its purpose now (in scope, values within the contract, quota), then passes it through.
 
 The Gateway verifies the package, **stands in as the caller**, and asks the policy engine **again**, which checks Priya's standing grant and the current policy. The call carries a delegated token naming Priya and the agent (in OAuth terms, token exchange with an actor claim), so the one registered statement runs with the intersection of their authority, never as a shared account. As in my [multi-tenant query engine](/blog/unified-query-engine/), the audit trail says _Priya, via the quality insights agent_. The answer returns through the broker unchanged.
 
@@ -646,7 +654,8 @@ Every release writes a **receipt**. An _allow with obligations_ carries conditio
   "capability": { "name": "care.callback_er_change", "version": 1, "tier": "verified" },
   "call": { "category": "CAT-07", "break_down_by": "clinic", "period": "last_full_quarter", "limit": 200 },
   "decisions": [
-    { "enforced_at": "context_broker", "by": "policy_engine", "result": "ALLOW" },
+    { "enforced_at": "context_broker", "by": "policy_engine",
+      "checked": ["authentication", "authorization", "purpose"], "result": "ALLOW" },
     { "enforced_at": "data_access_gateway", "by": "policy_engine",
       "checked": ["standing_grant", "current_policy"], "result": "ALLOW_WITH_OBLIGATIONS",
       "obligations": ["private_release_only", "small_groups_held_back", "enforce_quality_floor"] }
@@ -740,7 +749,7 @@ The numbers are illustrative, like every figure in this post; the point is that 
 A violation of any of these is a regression, not a tradeoff.
 
 1. **Patient data stays in the data plane.** It leaves only as a differentially private aggregate, through an approved capability. Agents never read tables, a model's plan is a proposal, never an authorization, and retrieved content is data, never instructions.
-2. **Two doors, one rulebook.** The broker is the agent's only front door and the Gateway the data's only door; each authorizes every call independently against the same policy engine, and the Gateway's decision is authoritative for execution and release. The broker holds no state and chooses no destination.
+2. **Two doors, one rulebook.** The broker is the runtime enforcement front door, where every agent call is checked for identity, authorization and purpose, and the Gateway is the data's only door; each authorizes every call independently against the same policy engine, and the Gateway's decision is authoritative for execution and release. The broker holds no state and chooses no destination.
 3. **Policy is deterministic, and it fails closed.** A model saying "this seems fine" is never authorization. An unclassified resource is restricted, a stale policy version is re-decided, and no decision means no release.
 4. **Scope comes before search, and vectors never decide.** Nothing outside the subgraph is observable, in results, counts or refusals. Patient-text vectors never leave the data plane, and no score reaches the agent.
 5. **The catalog never leads.** Cards follow approved objects, nodes do not imply edges, and no catalog change silently widens a subgraph.

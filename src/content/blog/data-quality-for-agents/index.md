@@ -44,7 +44,7 @@ In [Responsible Data for Agentic Systems](/blog/responsible-data-for-agents/) I 
 
 The Quality System sits alongside the Context Broker in the runtime enforcement plane. It connects to the wider data estate at three points:
 
-- **The policy engine asks before it issues context.** When it builds the signed context package, a capability whose data is denied is marked denied in the package, and one whose data is caveated carries the caveat sealed into it; the subgraph itself does not change. The Context Broker authorizes the call and passes it through; it never consults the Quality System itself.
+- **The policy engine asks before it issues context.** When it builds the signed context package, a capability whose data is denied is marked denied in the package, and one whose data is caveated carries the caveat sealed into it; the subgraph itself does not change. The Context Broker, the runtime enforcement front door, authenticates the call, authorizes it and verifies its purpose, then passes it through; it never consults the Quality System itself.
 - **The Data Access Gateway asks again before it releases an answer.** If a lease ends between packaging and release, the Gateway sees it, just as policy is re-checked on every call.
 - **The data plane sends measures, never rows.** This keeps the boundary rule from the previous post intact: quality is judged on aggregates, so the Quality System never needs to see a patient.
 

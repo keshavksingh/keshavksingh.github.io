@@ -353,7 +353,7 @@ function dZoom() {
 	d.rect({ x: L, y: 84, w: 370, h: 360, fill: 'surface', stroke: 'border', rx: 14 });
 	d.eyebrow({ x: L + 16, y: 106, text: 'The agentic data estate' });
 	const sx = L + 20, sw = 190;
-	const stack = [['AI agent', 'calls capabilities', 'card'], ['Context Broker', 'stateless pass-through', 'accent'], ['Data Access Gateway', 'runs as the caller', 'strong'], ['Data plane', 'clinical data', 'card']];
+	const stack = [['AI agent', 'calls capabilities', 'card'], ['Context Broker', 'runtime enforcement front door', 'accent'], ['Data Access Gateway', 'runs as the caller', 'strong'], ['Data plane', 'clinical data', 'card']];
 	stack.forEach(([t, b, tone], i) => {
 		const y = 124 + i * 78;
 		d.box({ x: sx, y, w: sw, h: 54, tone, title: t, body: b, ts: 13, bs: 11.5, pad: 8, shadow: false });
