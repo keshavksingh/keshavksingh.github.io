@@ -342,6 +342,12 @@ hr {
 	margin: 2.5em 0;
 }
 
+/* A section divider right before an h2 would stack on the heading's own
+   underline. The heading already marks the break, so drop the divider. */
+hr:has(+ h2) {
+	display: none;
+}
+
 /* ============================================================
    SVG Theme Variants
    ============================================================ */

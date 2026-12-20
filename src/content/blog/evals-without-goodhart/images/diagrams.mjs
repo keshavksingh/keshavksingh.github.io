@@ -207,7 +207,7 @@ function dAutonomy() {
 	d.arrow({ pts: [[L + 8, 452], [R - 8, 452]], color: 'green', sw: 1.75 });
 	d.label({ x: W / 2, y: 452, text: 'Promote a class of action on evidence the system cannot produce for itself', color: 'green', size: 11.5 });
 	d.arrow({ pts: [[R - 8, 488], [L + 8, 488]], color: 'red', sw: 1.75 });
-	d.label({ x: W / 2, y: 488, text: 'Demote it when calibration drifts, a canary is missed or a counter-metric moves', color: 'red', size: 11.5 });
+	d.label({ x: W / 2, y: 488, text: 'Demote it when calibration drifts, a canary is missed or a counter-metric leaves its band', color: 'red', size: 11.5 });
 	return d;
 }
 
