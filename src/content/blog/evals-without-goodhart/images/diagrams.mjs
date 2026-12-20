@@ -1,0 +1,264 @@
+// Diagram generator for "Evals Without Goodhart".
+//
+// Run from the repo root:
+//   node src/content/blog/evals-without-goodhart/images/diagrams.mjs
+//
+// Writes <name>.svg (light) and <name>-dark.svg (dark) next to this file, and mirrors
+// both into public/images/blog/evals-without-goodhart/ so the post can switch between
+// them with the site's .themed-svg / .svg-light / .svg-dark classes.
+// Shares its look with every other post through ../../diagram-kit.mjs.
+
+import { writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { THEMES, Diagram, W, L, R, CW } from '../../diagram-kit.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const SLUG = 'evals-without-goodhart';
+const PUBLIC_DIR = join(HERE, '../../../../..', 'public/images/blog', SLUG);
+
+// ---------------------------------------------------------------------------
+// Three systems, three ways to fail
+// ---------------------------------------------------------------------------
+function dRiskShapes() {
+	const d = new Diagram('three-risk-shapes', W, 566,
+		'Three systems, three ways to fail',
+		'One evaluation discipline, applied where the cost of a wrong output grows from a conversation to a board decision.');
+	const gap = 16, colW = (CW - 2 * gap) / 3;
+	const cols = [
+		{ tone: 'accent', name: 'Nova', kind: 'Conversational support agent',
+			input: 'A customer asks about a warranty or compares two products',
+			system: 'ReAct loop answers, then a critic scores and refines',
+			fail: 'A fluent, confident, wrong answer',
+			shape: 'Ungrounded facts, delivered instantly, to someone who cannot check them.',
+			radius: 'One conversation. Nobody notices unless someone complains.',
+			catch: ['ungrounded claims', 'critic blind spots', 'whole sessions'] },
+		{ tone: 'amber', name: 'Aegis', kind: 'Durable agent that acts',
+			input: 'An email arrives in my inbox',
+			system: 'Classify, propose, reflect, wait for my approval, then execute',
+			fail: 'A wrong action, executed',
+			shape: 'A reply in the wrong tone, or an event created from a "no rush" email, days after the trigger.',
+			radius: 'The real world. There is no revert button.',
+			catch: ['side effects', 'durability', 'human attention'] },
+		{ tone: 'red', name: 'AISQL', kind: 'Natural language to SQL',
+			input: 'An analyst asks for top customers by revenue last quarter',
+			system: 'Rank tables, generate SQL, the analyst approves and runs it',
+			fail: 'The right shape, the wrong question',
+			shape: 'The query parses, runs and returns 47 rows, and answers a subtly different question.',
+			radius: 'Every decision made downstream of a number nobody questioned.',
+			catch: ['semantics, not syntax', 'retrieval ceiling', 'trust signals'] },
+	];
+	cols.forEach((c, i) => {
+		const x = L + i * (colW + gap), cx = x + colW / 2;
+		d.box({ x, y: 88, w: colW, h: 54, tone: c.tone, title: c.name, body: c.kind, badge: i + 1, align: 'left', ts: 15, bs: 11.5, pad: 12 });
+		d.box({ x: x + 14, y: 160, w: colW - 28, h: 50, tone: 'neutral', body: c.input, bs: 11.5, pad: 10, shadow: false });
+		d.arrow({ pts: [[cx, 212], [cx, 226]], color: 'muted' });
+		d.box({ x: x + 14, y: 228, w: colW - 28, h: 50, tone: 'card', body: c.system, bs: 11.5, pad: 10 });
+		d.arrow({ pts: [[cx, 280], [cx, 294]], color: c.tone === 'accent' ? 'accent' : c.tone });
+		d.box({ x: x + 14, y: 296, w: colW - 28, h: 44, tone: c.tone, title: c.fail, ts: 13, pad: 8 });
+		d.eyebrow({ x, y: 368, text: 'Failure shape' });
+		d.text({ x, y: 386, text: c.shape, size: 12, maxW: colW, color: 'body' });
+		d.eyebrow({ x, y: 432, text: 'Blast radius' });
+		d.text({ x, y: 450, text: c.radius, size: 12, weight: 600, maxW: colW, color: 'text' });
+		d.eyebrow({ x, y: 498, text: 'The eval must catch' });
+		d.chips({ x, y: 506, maxW: colW, items: c.catch.map((t) => ({ text: t, tone: c.tone })), size: 10.5, h: 20, mono: false });
+	});
+	return d;
+}
+
+// ---------------------------------------------------------------------------
+// Three planes of evidence
+// ---------------------------------------------------------------------------
+function dPlanes() {
+	const d = new Diagram('three-planes', W, 616,
+		'Three planes: where a number comes from decides what it may decide',
+		'Each plane fails in a different way. Trust comes from combining planes whose weaknesses do not overlap.');
+	const gap = 16, colW = (CW - 2 * gap) / 3;
+	const planes = [
+		{ tone: 'accent', name: 'Instrument plane', src: 'Deterministic code observing execution',
+			q: 'What did the system actually do?',
+			ex: ['tokens', 'latency', 'tool-call errors', 'ReAct iterations', 'SQL analyze result', 'response length'],
+			props: [['Cost', 'close to free'], ['Arrives', 'immediately'], ['Gaming', 'Hard to game alone, but not immune', 'green']] },
+		{ tone: 'purple', name: 'Judgment plane', src: 'An LLM critic applying a rubric',
+			q: 'How good was it, in a critic\'s reading?',
+			ex: ['reflection score', 'rubric assertions', 'model confidence', 'reflect node verdict'],
+			props: [['Cost', 'cheap'], ['Arrives', 'immediately'], ['Gaming', 'Easy: it shares the generator\'s blind spots', 'red']] },
+		{ tone: 'green', name: 'Outcome plane', src: 'A person or the world, outside the system',
+			q: 'Did it work for someone outside the system?',
+			ex: ['approve / edit / reject', 'thumbs down', 're-query in 10 min', 'event still on the calendar'],
+			props: [['Cost', 'expensive and sparse'], ['Arrives', 'hours to weeks'], ['Gaming', 'Resists direct gaming; still not ground truth', 'amber']] },
+	];
+	const cxs = [];
+	planes.forEach((p, i) => {
+		const x = L + i * (colW + gap), cx = x + colW / 2;
+		cxs.push(cx);
+		d.box({ x, y: 88, w: colW, h: 58, tone: p.tone, title: p.name, body: p.src, badge: i + 1, align: 'left', ts: 15, bs: 11.5, pad: 12 });
+		d.box({ x, y: 156, w: colW, h: 50, tone: 'card', title: p.q, ts: 13.5, pad: 12 });
+		d.eyebrow({ x: x + 2, y: 232, text: 'Examples from my systems' });
+		d.chips({ x, y: 240, maxW: colW, items: p.ex.map((t) => ({ text: t, tone: p.tone })), size: 10.5, h: 20, mono: false });
+		d.rect({ x, y: 330, w: colW, h: 116, fill: 'surface', stroke: 'border', rx: 10 });
+		p.props.forEach(([k, v, c], j) => {
+			const yy = 356 + j * 30;
+			d.eyebrow({ x: x + 14, y: yy, text: k });
+			d.text({ x: x + 78, y: yy, text: v, size: 12, weight: c ? 700 : 400, color: c || 'body', maxW: colW - 90 });
+		});
+	});
+	// The judgment plane is checked from both sides.
+	const ay = 474;
+	d.arrow({ pts: [[cxs[0], 450], [cxs[0], ay], [cxs[1] - 14, ay]], color: 'accent', sw: 1.75 });
+	d.arrow({ pts: [[cxs[2], 450], [cxs[2], ay], [cxs[1] + 14, ay]], color: 'green', sw: 1.75 });
+	d.circle({ cx: cxs[1], cy: ay, r: 9, fill: 'purple' });
+	d.text({ x: (cxs[0] + cxs[1]) / 2, y: ay + 24, text: 'Falsifies it: did length, tokens and iterations rise with the score?', size: 11.5, weight: 600, color: 'accent', anchor: 'middle', maxW: colW });
+	d.text({ x: (cxs[1] + cxs[2]) / 2, y: ay + 24, text: 'Corroborates it: a judgment decides nothing until people are shown to agree with it.', size: 11.5, weight: 600, color: 'green', anchor: 'middle', maxW: colW });
+	// Rule beneath them all
+	d.rect({ x: L, y: 540, w: CW, h: 54, fill: 'accent', stroke: 'accent', rx: 10, sw: 1 });
+	d.text({ x: W / 2, y: 562, text: 'Never treat a score as a state: report distributions, against a versioned baseline.', size: 12.5, weight: 700, color: 'onStrong', anchor: 'middle' });
+	d.text({ x: W / 2, y: 582, text: 'Add independent evidence in proportion to the cost of being wrong.', size: 12, color: 'onStrong', anchor: 'middle' });
+	return d;
+}
+
+// ---------------------------------------------------------------------------
+// Critique and revision as separate roles
+// ---------------------------------------------------------------------------
+function dCritiqueLoop() {
+	const d = new Diagram('constitutional-engineering-loop', W, 522,
+		'Critique and revision are separate roles',
+		'The critic answers to a versioned rubric, cites its evidence and never writes the fix.');
+	// inputs
+	d.box({ x: L, y: 96, w: 172, h: 84, tone: 'code', title: 'Versioned rubric', body: 'a file in the repo, with an owner, a version and a review date', ts: 13.5, bs: 11, pad: 10 });
+	d.box({ x: L, y: 198, w: 172, h: 56, tone: 'card', title: 'Agent response', body: 'the draft answer or action', ts: 13.5, bs: 11, pad: 10 });
+	// critique
+	d.box({ x: 236, y: 120, w: 172, h: 106, tone: 'accent', title: 'Critique', body: 'A separate call. One principle at a time. Must cite evidence, may answer "unknown".', badge: 1, ts: 14, bs: 11.5, pad: 12 });
+	d.arrow({ pts: [[L + 172, 138], [222, 138], [222, 150], [234, 150]], color: 'muted' });
+	d.arrow({ pts: [[L + 172, 226], [222, 226], [222, 196], [234, 196]], color: 'muted' });
+	// grounded critique
+	d.box({ x: 442, y: 120, w: 184, h: 106, tone: 'card', title: 'Grounded critique', body: '"Over-interprets the email: the sender said no rush. The reply is too aggressive."', ts: 13.5, bs: 11, pad: 12 });
+	d.arrow({ pts: [[408, 173], [440, 173]], color: 'accent' });
+	// decision
+	d.diamond({ cx: 688, cy: 173, w: 84, h: 66, text: 'Pass?', tone: 'card', size: 13 });
+	d.arrow({ pts: [[626, 173], [644, 173]], color: 'muted' });
+	d.box({ x: 750, y: 150, w: R - 750, h: 46, tone: 'green', title: 'Deliver', ts: 13.5, pad: 6 });
+	d.arrow({ pts: [[730, 173], [748, 173]], color: 'green' });
+	d.label({ x: 739, y: 164, text: 'yes', color: 'green', size: 10.5 });
+	// revision
+	d.box({ x: 442, y: 262, w: 184, h: 74, tone: 'purple', title: 'Revision', body: 'A separate call that takes the critique as its input', badge: 2, ts: 14, bs: 11.5, pad: 12 });
+	d.arrow({ pts: [[688, 206], [688, 299], [628, 299]], color: 'purple' });
+	d.label({ x: 688, y: 252, text: 'no', color: 'purple', size: 10.5 });
+	d.arrow({ pts: [[442, 299], [322, 299], [322, 228]], color: 'purple', dash: '5 4' });
+	d.label({ x: 382, y: 294, text: 'bounded rounds', color: 'purple', size: 10.5 });
+	d.text({ x: 442, y: 358, text: 'Still failing after the last round? Drop it rather than ship a marginal answer.', size: 11.5, weight: 600, color: 'red', maxW: 300 });
+	// two clock speeds
+	d.eyebrow({ x: L, y: 404, text: 'One discipline, two clock speeds' });
+	const bw = (CW - 16) / 2;
+	d.box({ x: L, y: 414, w: bw, h: 84, tone: 'accent', title: 'In-band, at request time', body: 'Same model family, fast and cheap. Catches obvious failures before the user sees them.', align: 'left', ts: 13.5, bs: 11.5, pad: 14 });
+	d.box({ x: L + bw + 16, y: 414, w: bw, h: 84, tone: 'purple', title: 'Out-of-band, in the offline suite', body: 'A different judge, calibrated against human labels. Measures whether the in-band critic can still be trusted.', align: 'left', ts: 13.5, bs: 11.5, pad: 14 });
+	return d;
+}
+
+// ---------------------------------------------------------------------------
+// AISQL: five checks, each aimed at a different failure
+// ---------------------------------------------------------------------------
+function dAisqlLayers() {
+	const d = new Diagram('aisql-eval-layers', W, 600,
+		'AISQL: five checks, each aimed at a different failure',
+		'Production runs only the checks the generator cannot game. Judgment-based grading stays offline, where it can be calibrated.');
+	d.eyebrow({ x: L, y: 96, text: 'At request time, under the analyst\'s own key', color: 'accent' });
+	const n = 6, gap = 18, bw = (CW - (n - 1) * gap) / n, y = 106, h = 84;
+	const xs = Array.from({ length: n }, (_, i) => L + i * (bw + gap));
+	const steps = [
+		['Question', 'top customers by revenue, last quarter', 'neutral'],
+		['Retrieve', 'rank tables, keep the top 30', 'card'],
+		['Generate', 'SQL, explanation, confidence', 'card'],
+		['L0 · Analyze', 'resolve every table and column, run nothing', 'accent'],
+		['L4 · Plan gates', 'read-only, no cartesian join, within budget', 'accent'],
+		['Run offered', 'only now does the analyst see the button', 'green'],
+	];
+	steps.forEach(([t, b, tone], i) => {
+		d.box({ x: xs[i], y, w: bw, h, tone, title: t, body: b, ts: 12.5, bs: 10.5, pad: 8 });
+		if (i < n - 1) d.arrow({ pts: [[xs[i] + bw + 2, y + h / 2], [xs[i + 1] - 2, y + h / 2]], color: i >= 2 ? 'accent' : 'muted' });
+	});
+	// L3 under Retrieve
+	d.arrow({ pts: [[xs[1] + bw / 2, y + h + 2], [xs[1] + bw / 2, 218]], color: 'accent', dash: '4 3' });
+	d.box({ x: xs[1] - 40, y: 220, w: bw + 80, h: 70, tone: 'accent', title: 'L3 · recall@30', body: 'Were the needed tables in the top 30? Reported beside accuracy.', ts: 12.5, bs: 10.5, pad: 8 });
+	// blocks
+	[[3, 'Blocked: a table or column that does not exist'], [4, 'Blocked or confirmed: writes, cartesian joins, over budget']].forEach(([i, txt]) => {
+		d.arrow({ pts: [[xs[i] + bw / 2, y + h + 2], [xs[i] + bw / 2, 218]], color: 'red' });
+		d.box({ x: xs[i], y: 220, w: bw, h: 70, tone: 'red', body: txt, bs: 10.5, pad: 8 });
+	});
+	// offline lane
+	d.rect({ x: L, y: 314, w: CW, h: 172, fill: 'surface', stroke: 'borderStrong', rx: 12, dash: '5 4' });
+	d.eyebrow({ x: L + 14, y: 336, text: 'Offline suite · synthetic tenant · platform eval key', color: 'purple' });
+	const ow = (CW - 28 - 2 * 14) / 3;
+	const off = [
+		['L1 · Same result', 'Run the generated and the reference query and compare the rows. Never compare SQL text.', [['instrument', 'accent'], ['catches F2', 'red']]],
+		['L2 · Explanation matches SQL', 'A critic reads both: same aggregation, same filters, same time window?', [['judgment', 'purple'], ['catches F2', 'red']]],
+		['Calibrated confidence', 'Is a reported 0.9 right 90% of the time? Re-map the badge to the measured curve.', [['judgment → outcome', 'purple'], ['guards trust', 'amber']]],
+	];
+	off.forEach(([t, b, chips], i) => {
+		const x = L + 14 + i * (ow + 14);
+		d.box({ x, y: 346, w: ow, h: 124, tone: 'card', title: t, body: b, align: 'left', valign: 'top', ts: 13, bs: 11.5, pad: 12 });
+		d.chips({ x: x + 12, y: 438, maxW: ow - 24, items: chips.map(([text, tone]) => ({ text, tone })), size: 10.5, h: 20, mono: false });
+	});
+	// failure classes
+	d.eyebrow({ x: L, y: 512, text: 'Three failure classes' });
+	d.chips({ x: L, y: 520, maxW: CW, size: 11, h: 22, mono: false, items: [
+		{ text: 'F1 · invalid: caught free by L0', tone: 'accent' },
+		{ text: 'F2 · runs, wrong meaning: L1, L2, L3', tone: 'red' },
+		{ text: 'F3 · right answer, unsafe plan: L4', tone: 'amber' },
+	] });
+	d.text({ x: W / 2, y: 580, text: 'Correct shape is not correct answer: L0 proves the query runs; only L1 proves it answers the question.', size: 12, weight: 700, color: 'text', anchor: 'middle' });
+	return d;
+}
+
+// ---------------------------------------------------------------------------
+// The promotion ladder
+// ---------------------------------------------------------------------------
+function dLadder() {
+	const d = new Diagram('task-promotion-ladder', W, 476,
+		'The promotion ladder: how a failure becomes a permanent test',
+		'Tasks climb when they pass reliably, and retire when they stop teaching anything.');
+	const bw = 140, step = 158, h = 104;
+	const ys = [268, 230, 192, 154, 116];
+	const xs = ys.map((_, i) => L + i * step);
+	const boxes = [
+		['A failure surfaces', 'production failure, support ticket, reflexion insight or user edit', 'neutral'],
+		['A human reads the trace', 'Not optional: was it the agent or the grader?', 'amber'],
+		['Task + reference', 'unambiguous, with a solution that proves it is solvable', 'card'],
+		['Capability suite', 'lands expected to fail: the hill to climb', 'accent'],
+		['Regression suite', 'once it passes reliably: the floor that must hold', 'green'],
+	];
+	boxes.forEach(([t, b, tone], i) => {
+		d.box({ x: xs[i], y: ys[i], w: bw, h, tone, title: t, body: b, badge: i + 1, align: 'left', valign: 'top', ts: 12.5, bs: 11, pad: 10 });
+	});
+	for (let i = 0; i < 4; i++) {
+		const y1 = ys[i] + h / 2, y2 = ys[i + 1] + h / 2, xm = xs[i] + bw + 9;
+		d.arrow({ pts: [[xs[i] + bw + 1, y1], [xm, y1], [xm, y2], [xs[i + 1] - 1, y2]], color: i === 3 ? 'green' : 'accent', r: 5 });
+	}
+	// loop: saturated suite -> write harder tasks
+	const capX = xs[3] + bw / 2, regX = xs[4] + bw / 2;
+	d.arrow({ pts: [[regX, ys[4] - 2], [regX, 96], [capX, 96], [capX, ys[3] - 2]], color: 'accent', dash: '5 4' });
+	d.label({ x: (capX + regX) / 2, y: 92, text: 'At 100%? Write harder tasks', color: 'accent', size: 11 });
+	// retire
+	d.arrow({ pts: [[regX, ys[4] + h + 2], [regX, 258]], color: 'muted' });
+	d.label({ x: regX, y: 244, text: 'stops teaching', size: 10.5 });
+	d.box({ x: xs[4], y: 260, w: bw, h: 74, tone: 'neutral', title: 'Retired', body: 'saturated, obsolete, or the spec was ambiguous', dash: '4 3', ts: 12.5, bs: 11, pad: 10 });
+	// note under the human step
+	d.text({ x: xs[1], y: 356, text: '0% across many trials? Suspect the task before the agent.', size: 11.5, weight: 600, color: 'amber', maxW: bw + 10 });
+	d.line({ pts: [[L, 414], [R, 414]], color: 'border' });
+	d.text({ x: W / 2, y: 448, text: 'Every failure the system learns to avoid becomes a test that it still avoids it.', size: 13.5, weight: 700, color: 'accent', anchor: 'middle' });
+	return d;
+}
+
+const diagrams = [dRiskShapes, dPlanes, dCritiqueLoop, dAisqlLayers, dLadder];
+
+mkdirSync(PUBLIC_DIR, { recursive: true });
+for (const make of diagrams) {
+	const d = make();
+	for (const [mode, theme] of Object.entries(THEMES)) {
+		const file = `${d.name}${mode === 'dark' ? '-dark' : ''}.svg`;
+		writeFileSync(join(HERE, file), d.render(theme));
+		copyFileSync(join(HERE, file), join(PUBLIC_DIR, file));
+	}
+	console.log(`✓ ${d.name}`);
+}
+console.log(`\n${diagrams.length * 2} SVGs written to ${HERE}\nand mirrored to ${PUBLIC_DIR}`);

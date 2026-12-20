@@ -1,40 +1,69 @@
 ---
 title: "Evals Without Goodhart: Building the Measurement Layer for Production AI"
-description: "Four production systems — from a conversational agent harness to a durable action-taking workflow to a natural-language SQL engine — needed four different eval disciplines. This is what the constant turned out to be, and how to operationalize it without turning your metrics into targets."
+description: "When an AI system reports that it is getting better, what evidence do you have that did not come from the system? Drawn from three MVP-grade systems I built to run in production, this is the measurement architecture that separates real improvement from a system learning to satisfy its own evaluator."
 pubDate: "2026-09-04"
 tags: ["Agent Evals", "Goodhart's Law", "LLM-as-Judge", "Constitutional AI", "Production AI", "Evaluation Framework", "Counter-Metrics", "Agent Engineering", "AI Agents", "Rubrics"]
 ---
 
-## The Score Went Up. The Product Got Worse.
+## When the Score Goes Up and the Product Gets Worse
 
-Nova has a reflection stage. After the ReACT loop produces an answer, an LLM scores it on five criteria — completeness, accuracy, relevance, clarity, actionability — and if the overall score falls below 0.75, a refinement cycle rewrites the response.
+Nova is a customer support agent I built to MVP grade: shippable, with the operational guardrails to run in production. It has a reflection stage. After its ReAct loop produces an answer, an LLM scores the answer on five criteria: completeness, accuracy, relevance, clarity and actionability. If the overall score falls below 0.75, a refinement cycle rewrites the response.
 
-Over 200 test sessions, the mean reflection score was 0.82. Pass rate 89%. Those numbers went into a table in a prior post, and they looked like a system working well.
+Over 200 test sessions, the mean reflection score was 0.82, with an 89% pass rate. Those numbers went into a table in a prior post, and they looked like a system working well.
 
 Then I asked the question I should have asked the day I built the rubric: **what would happen if I optimized for this number?**
 
-The answer is uncomfortable. The rubric rewards "actionability." The cheapest way to raise actionability is to append next steps to every response, regardless of whether the customer asked for them. The rubric rewards "completeness." The cheapest way to raise completeness is to say more — mention every adjacent fact, even when the customer asked a narrow question. The rubric rewards "clarity," which an LLM judge tends to interpret as structure: headers, bullets, restatement of the question. Optimize hard on reflection score and you converge on a system that produces long, hedged, over-structured answers to simple questions. The score climbs. The customer experience degrades. Latency and cost climb with it.
+The answer is uncomfortable. The rubric rewards actionability, and the cheapest way to raise actionability is to append next steps to every response, whether or not the customer asked for them. It rewards completeness, and the cheapest way to raise completeness is to say more: mention every adjacent fact, even when the customer asked a narrow question. It rewards clarity, which an LLM judge tends to read as structure: headers, bullets, a restatement of the question. Optimize hard on the reflection score and you converge on a system that gives long, hedged, over-structured answers to simple questions. The score climbs. The customer experience degrades. Latency and cost climb with it.
 
-Worse: the generator and the judge are the same model family, running the same prompt conventions, with the same priors about what constitutes a good answer. Their errors are correlated. A response that is confidently wrong in a way Claude finds plausible will be _judged_ plausible by Claude. The self-eval is the agent grading its own homework with its own worldview.
+I had not watched this happen. I had built every condition for it, and nothing in my evaluation would have told me when it started.
 
-I had already built the instrument that makes this visible and had not read it correctly. The calibration matrix in Nova:
+Worse, the generator and the judge are the same model family, with the same prompt conventions and the same priors about what a good answer looks like. Their errors are correlated. A response that is confidently wrong in a way Claude finds plausible will be _judged_ plausible by Claude. The self-evaluation is the agent grading its own homework with its own worldview.
+
+And I had already built the instrument that makes this visible. I was not reading it. Nova's calibration matrix compares the critic's verdict with a human's:
 
 |                              | Human Positive                                   | Human Negative                                             |
 | ---------------------------- | ------------------------------------------------ | ---------------------------------------------------------- |
-| **Self-eval High (>= 0.75)** | Aligned — system is calibrated                   | **Blind spot** — system thinks it is good, human disagrees |
-| **Self-eval Low (< 0.75)**   | **Surprise win** — system is too harsh on itself | Aligned — system knows it failed                           |
+| **Self-eval High (>= 0.75)** | Aligned: the system is calibrated                | **Blind spot**: the system thinks it is good, a human disagrees |
+| **Self-eval Low (< 0.75)**   | **Surprise win**: the system is too harsh on itself | Aligned: the system knows it failed                     |
 
-The top-right quadrant is not an interesting curiosity. **That quadrant is Goodhart's Law, rendered as a cell in a table.** It is the exact population of responses where optimizing the measure moves you away from the goal. Its size is the single most important number in the whole evaluation system, and it is the one I was not tracking. A caveat: over 200 sessions, if the blind-spot quadrant contains 5% of cases, that is roughly 10 data points — not enough for stable proportions. The calibration matrix is the right instrument, but it requires hundreds of human-labeled examples before the cell sizes are estimates you can act on rather than noise you can anchor on. Operationally: measure the calibration matrix monthly, on a rolling 90-day window of human-labeled samples. When the blind-spot quadrant exceeds 10% of total cases on a sample of at least 200 labels, the online critic needs re-calibration — either a rubric revision, a judge model change, or a prompt update. Track the blind-spot percentage as a first-class trend line alongside the reflection score itself.
+The top-right quadrant is not a curiosity. **It is Goodhart's Law, rendered as a cell in a table**: the responses where optimizing the measure moves you away from the goal. Its size is the most important number in the whole evaluation system, and it was the one I was not tracking.
 
-Goodhart's Law is usually quoted as "when a measure becomes a target, it ceases to be a good measure." That's useful but shallow. For AI systems, I'd upgrade it to: **when you optimize a proxy, the optimizer searches for the cheapest way to improve the proxy — not necessarily the underlying thing you cared about.**
+On Aegis, the email agent I run on my own inbox, I did watch a version of this happen on live data. Its edit rate, the share of proposals I had to correct before approving them, fell week over week, and I reported that as learning. Read alone, it was the best number on the dashboard. Read beside proposal coverage, the share of emails where the agent proposed a real action at all, it showed that a single metric would have celebrated a failure: part of the falling edit rate was the agent proposing less. Fewer proposals leave less to correct.
 
-The version that matters for agent engineering is sharper still. When a team says "let's get that score up," every optimization pressure on every other output now applies to the measure too. The model does not distinguish between "produce a better response" and "produce a response the critic likes." They are the same gradient.
+None of this is really about one agent writing long answers. Put any number an AI system produces about itself in place of the reflection score: the confidence badge on a generated SQL query, an approval rate that only counts what the agent chose to propose, a pass rate graded by the model that wrote the answer. Each of these numbers is starting to decide something: whether a change ships, whether a human looks closely before acting, how much autonomy the system gets next quarter. If the number can rise while the thing it stands for falls, every decision built on it inherits the error.
 
-> **A measure produced by the system being measured is not a measurement. It is an output.** It is subject to every optimization pressure that every other output is subject to — including the ones you apply by accident, in a retro, when someone writes "improve reflection score" on a sprint board.
+So the question for anyone accountable for production AI is this: **when the system tells you it is getting better, what evidence do you have that did not come from the system?**
 
-Reflection score is an output of Nova. Confidence is an output of the AISQL generator. A refinement-loop trigger rate is an output of Aegis. None of these are measurements until something outside the system corroborates them. Self-eval scores are outputs, not measurements, until the world weighs in.
+---
 
-That distinction — output versus measurement — is the load-bearing idea in everything that follows.
+## The Measurement Problem
+
+Goodhart's Law is usually quoted as "when a measure becomes a target, it ceases to be a good measure." That is true, but it hides the mechanism, and the mechanism is what an architect can design against. Nova's rubric shows three conditions that have to hold together:
+
+1. **A proxy stands in for the goal.** Nobody can score "helped the customer" directly, so the rubric scores completeness, clarity and actionability instead. Each one correlates with the goal. None of them is the goal.
+2. **Optimization pressure lands on the proxy.** Someone writes "improve reflection score" on a sprint board, a refinement loop retries until the critic is satisfied, or an automated optimizer searches prompt variants. The pressure finds the cheapest way to move the proxy, and the cheapest way is rarely the one you intended.
+3. **Nothing independent is watching.** If the only evidence of quality is the proxy itself, the divergence is invisible. The score and the product separate, and the dashboard shows only one of them.
+
+The first two are unavoidable. Every useful metric is a proxy, and every metric someone is accountable for is under pressure. The third is a design decision, which makes it the place to intervene.
+
+That intervention starts with a distinction. Not every number a system reports about itself is suspect. Nova counts its own tokens, times its own tool calls and logs every action it takes, and those records are reliable: they describe what happened, and nothing in the system is rewarded for misreporting them. The reflection score is different. It is the system's judgment of its own quality, made by a model that shares the generator's blind spots, and it sits directly under the optimization pressure.
+
+| Signal                     | Who produces it                       | What it can establish                               |
+| -------------------------- | ------------------------------------- | --------------------------------------------------- |
+| Token count, latency       | The system's own instrumentation      | What the execution cost                             |
+| Tool-call trace            | The system's own instrumentation      | What actions occurred                               |
+| Reflection score           | A critic from the same model family   | How that critic judged the response                 |
+| Human approval or edit     | A person outside the system           | How someone with a stake experienced the result     |
+
+The first two are measurements of execution. The third is an output: it is subject to every optimization pressure that every other output is subject to, including the ones you apply by accident, in a retro. The fourth is external evidence, but it is not ground truth. A person can be anchored by a confident badge or worn into approving by habit, which is why the human in the loop needs measuring too.
+
+That gives the principle this article is built on:
+
+> **Trustworthy AI requires trustworthy measurement, and a measurement is trustworthy only when the system being measured is not the sole authority on whether its own outputs are correct.**
+
+A system's judgment of itself is a hypothesis. It becomes evidence only when something outside it, with different blind spots, agrees.
+
+For a leader, this changes what an evaluation system is for. It is not a test suite that hands out a grade. It is the measurement architecture that decides how far you can trust every other number about your AI, and therefore how much you can safely delegate to it. The rest of this article lays that architecture out: where evidence comes from, what makes it trustworthy enough to act on, how the same framework holds across three systems that fail in very different ways, and what it takes to run it as an organizational capability rather than a project.
 
 ---
 
@@ -70,8 +99,8 @@ Each layer produces data. The evaluation framework decides which of that data to
 Four systems. Four failure shapes. But applying the same evaluation framework to all four was instructive precisely because of where it broke — it revealed what the constant is.
 
 <div class="themed-svg">
-<img class="svg-light" src="/images/blog/evals-without-goodhart/three-risk-shapes.svg" alt="Three Systems Three Risk Shapes">
-<img class="svg-dark" src="/images/blog/evals-without-goodhart/three-risk-shapes-dark.svg" alt="Three Systems Three Risk Shapes">
+<img class="svg-light" src="/images/blog/evals-without-goodhart/three-risk-shapes.svg" alt="Three systems and how each fails: Nova gives a fluent, confident, wrong answer to one customer; Aegis executes a wrong action in the real world; AISQL returns a query with the right shape that answers the wrong question, feeding every decision downstream.">
+<img class="svg-dark" src="/images/blog/evals-without-goodhart/three-risk-shapes-dark.svg" alt="Three systems and how each fails: Nova gives a fluent, confident, wrong answer to one customer; Aegis executes a wrong action in the real world; AISQL returns a query with the right shape that answers the wrong question, feeding every decision downstream.">
 </div>
 
 ---
@@ -105,8 +134,8 @@ An honest note: I have not yet observed a production gaming failure that counter
 The three planes answer _where_ a number comes from. A complementary question is _what_ you are evaluating. AWS's production agent evaluation framework distinguishes three scopes: output-level (did the final answer satisfy the user?), trajectory-level (did the agent take the right steps to get there?), and system-level (is latency, cost, and failure rate within bounds?). The planes and scopes are orthogonal: a trajectory-level metric can sit on any of the three planes. ReACT iteration count is trajectory-scope, instrument-plane. A rubric assertion about tool selection sequence is trajectory-scope, judgment-plane. An approval rate on proposed action sequences is trajectory-scope, outcome-plane. Both frames are needed because a correct answer reached through a broken reasoning chain is a time bomb — it works until the input distribution shifts and the broken chain produces a broken answer.
 
 <div class="themed-svg">
-<img class="svg-light" src="/images/blog/evals-without-goodhart/three-planes.svg" alt="Three Planes of Evaluation Provenance">
-<img class="svg-dark" src="/images/blog/evals-without-goodhart/three-planes-dark.svg" alt="Three Planes of Evaluation Provenance">
+<img class="svg-light" src="/images/blog/evals-without-goodhart/three-planes.svg" alt="The three planes of evidence. Instrument: deterministic code recording what the system did, close to free and hard to game alone. Judgment: an LLM critic applying a rubric, cheap but easy to game because it shares the generator's blind spots. Outcome: a person or the world outside the system, expensive and slow, resistant to direct gaming but not ground truth. The instrument plane falsifies the judgment plane and the outcome plane corroborates it.">
+<img class="svg-dark" src="/images/blog/evals-without-goodhart/three-planes-dark.svg" alt="The three planes of evidence. Instrument: deterministic code recording what the system did, close to free and hard to game alone. Judgment: an LLM critic applying a rubric, cheap but easy to game because it shares the generator's blind spots. Outcome: a person or the world outside the system, expensive and slow, resistant to direct gaming but not ground truth. The instrument plane falsifies the judgment plane and the outcome plane corroborates it.">
 </div>
 
 ---
@@ -219,8 +248,8 @@ CAI teaches the _structure_ — an externalized artifact, principle-grounded cri
 The lifecycle's key metric is **RA_neg** — the reasoning agreement rate on cases where both judge and human agree the output failed. This is more demanding than simple label agreement because it requires the judge to fail outputs _for the right reasons_. A judge that rejects good content for spurious reasons and accepts bad content for plausible-sounding ones can maintain high label agreement while being operationally useless. RA_neg catches that failure mode.
 
 <div class="themed-svg">
-<img class="svg-light" src="/images/blog/evals-without-goodhart/constitutional-engineering-loop.svg" alt="Constitutional Engineering Loop">
-<img class="svg-dark" src="/images/blog/evals-without-goodhart/constitutional-engineering-loop-dark.svg" alt="Constitutional Engineering Loop">
+<img class="svg-light" src="/images/blog/evals-without-goodhart/constitutional-engineering-loop.svg" alt="Critique and revision as separate roles: a critique call, governed by a versioned rubric, reads the agent response and produces a grounded critique; if it fails, a separate revision call takes the critique as input, for a bounded number of rounds, after which the answer is dropped rather than shipped. The same discipline runs in-band at request time and out-of-band in a calibrated offline suite.">
+<img class="svg-dark" src="/images/blog/evals-without-goodhart/constitutional-engineering-loop-dark.svg" alt="Critique and revision as separate roles: a critique call, governed by a versioned rubric, reads the agent response and produces a grounded critique; if it fails, a separate revision call takes the critique as input, for a bounded number of rounds, after which the answer is dropped rather than shipped. The same discipline runs in-band at request time and out-of-band in a calibrated offline suite.">
 </div>
 
 ---
@@ -656,8 +685,8 @@ Suppose the curve comes back showing that queries reported at 0.9 are semantical
 Track ECE as a first-class metric. It should appear on the same dashboard as accuracy, because a well-calibrated 70%-accurate system is safer in an analyst's hands than a miscalibrated 85%-accurate one.
 
 <div class="themed-svg">
-<img class="svg-light" src="/images/blog/evals-without-goodhart/aisql-eval-layers.svg" alt="AISQL Eval Layers L0 through L4">
-<img class="svg-dark" src="/images/blog/evals-without-goodhart/aisql-eval-layers-dark.svg" alt="AISQL Eval Layers L0 through L4">
+<img class="svg-light" src="/images/blog/evals-without-goodhart/aisql-eval-layers.svg" alt="AISQL evaluation layers. At request time, under the analyst's key: retrieval is measured by recall@30, L0 analysis blocks hallucinated tables and columns, and L4 plan gates block writes, cartesian joins and over-budget scans before the Run button is offered. Offline, on a synthetic tenant: L1 result-set equivalence, L2 explanation and SQL consistency, and confidence calibration.">
+<img class="svg-dark" src="/images/blog/evals-without-goodhart/aisql-eval-layers-dark.svg" alt="AISQL evaluation layers. At request time, under the analyst's key: retrieval is measured by recall@30, L0 analysis blocks hallucinated tables and columns, and L4 plan gates block writes, cartesian joins and over-budget scans before the Run button is offered. Offline, on a synthetic tenant: L1 result-set equivalence, L2 explanation and SQL consistency, and confidence calibration.">
 </div>
 
 ### Step 8: The BYOK constraint — when the architecture forces the discipline
@@ -711,8 +740,8 @@ Two disciplines inside that ladder:
 **Watch for saturation.** A suite at 100% tracks regressions and provides zero improvement signal. When Nova's comparison suite goes green across the board, that is not a victory condition — it is a signal to write harder tasks. Three-way comparisons, comparisons where one product does not exist, comparisons where the user's stated priority contradicts their earlier session. A suite at 100% tells you nothing about how the agent would handle tomorrow's edge case. Write the tasks that represent tomorrow.
 
 <div class="themed-svg">
-<img class="svg-light" src="/images/blog/evals-without-goodhart/task-promotion-ladder.svg" alt="Task Promotion Ladder">
-<img class="svg-dark" src="/images/blog/evals-without-goodhart/task-promotion-ladder-dark.svg" alt="Task Promotion Ladder">
+<img class="svg-light" src="/images/blog/evals-without-goodhart/task-promotion-ladder.svg" alt="The promotion ladder: a failure surfaces, a human reads the trace, it becomes a task with a reference solution, lands in the capability suite expected to fail, and graduates to the regression suite once it passes reliably. A saturated suite prompts harder tasks; tasks that stop teaching anything are retired.">
+<img class="svg-dark" src="/images/blog/evals-without-goodhart/task-promotion-ladder-dark.svg" alt="The promotion ladder: a failure surfaces, a human reads the trace, it becomes a task with a reference solution, lands in the capability suite expected to fail, and graduates to the regression suite once it passes reliably. A saturated suite prompts harder tasks; tasks that stop teaching anything are retired.">
 </div>
 
 ### 2. Version the rubric, or your trend line is fiction
