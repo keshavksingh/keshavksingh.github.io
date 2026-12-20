@@ -45,7 +45,7 @@ export const TONES = {
 
 export const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
 export const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
-export const MARKER_COLORS = ['muted', 'accent', 'green', 'red', 'amber', 'text', 'borderStrong'];
+export const MARKER_COLORS = ['muted', 'accent', 'green', 'red', 'amber', 'purple', 'text', 'borderStrong'];
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 

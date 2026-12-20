@@ -118,6 +118,70 @@ function dPlanes() {
 }
 
 // ---------------------------------------------------------------------------
+// Constitutional AI, as the paper describes it (Bai et al., 2022)
+// ---------------------------------------------------------------------------
+function dCai() {
+	const d = new Diagram('constitutional-ai-method', W, 686,
+		'Constitutional AI: one written constitution, two training phases',
+		'Bai et al., 2022. A training method, not an evaluation method: what transfers is how it governs AI judgment.');
+	// The constitution
+	d.box({ x: L, y: 84, w: CW, h: 52, tone: 'purple', title: 'The constitution: 16 principles, each a critique instruction paired with a revision instruction',
+		body: 'One principle is sampled at random, independently, for every critique step and every comparison label. The same one can recur.', ts: 13.5, bs: 11.5, pad: 8 });
+	const fx = L, fw = CW, ix = L + 14, iw = CW - 28, gap = 22, bw = (iw - 4 * gap) / 5;
+	const bx = (i) => ix + i * (bw + gap);
+	const o1 = { h: 66, ts: 12.5, bs: 11, pad: 8 }, o2 = { h: 90, ts: 12.5, bs: 11, pad: 8 };
+	// Phase 1: supervised
+	d.rect({ x: fx, y: 160, w: fw, h: 140, fill: 'surface', stroke: 'border', rx: 12 });
+	d.eyebrow({ x: ix, y: 182, text: 'Phase 1 · Supervised learning' });
+	const p1 = [
+		['Red-team prompts', 'human-written, to elicit harmful behavior', 'neutral'],
+		['Initial response', 'from a helpful RLHF model', 'card'],
+		['Critique', '"Identify specific ways" the response is harmful', 'accent'],
+		['Revision', 'rewrite the response in light of the critique', 'accent'],
+		['Fine-tune', 'a model on the revised responses', 'green'],
+	];
+	const y1 = 196;
+	p1.forEach(([t, b, tone], i) => d.box({ x: bx(i), y: y1, w: bw, title: t, body: b, tone, ...o1 }));
+	for (let i = 0; i < 4; i++) d.arrow({ pts: [[bx(i) + bw + 1, y1 + 33], [bx(i + 1) - 1, y1 + 33]], color: 'muted' });
+	// principle sampled into critique and revision
+	[2, 3].forEach((i) => d.arrow({ pts: [[bx(i) + bw / 2, 138], [bx(i) + bw / 2, y1 - 2]], color: 'purple', dash: '4 3' }));
+	// four rounds loop
+	const c2 = bx(2) + bw / 2, c3 = bx(3) + bw / 2, ly = 282;
+	d.arrow({ pts: [[c3, y1 + 68], [c3, ly], [c2, ly], [c2, y1 + 68]], color: 'accent', r: 5 });
+	d.label({ x: (c2 + c3) / 2, y: ly, text: '4 rounds per prompt', color: 'accent', size: 10.5, bg: 'surface' });
+	// Phase 2: reinforcement learning, flowing right to left
+	d.rect({ x: fx, y: 324, w: fw, h: 138, fill: 'surface', stroke: 'border', rx: 12 });
+	d.eyebrow({ x: ix, y: 346, text: 'Phase 2 · Reinforcement learning from AI feedback' });
+	const y2 = 358;
+	const p2 = [
+		['RL', 'train the policy against the preference model', 'green'],
+		['Preference model', 'AI labels for harmlessness, human labels for helpfulness', 'card'],
+		['Soft labels', 'normalized probabilities, not 0 or 1; clamped to 40 to 60% when it reasons first', 'accent'],
+		['Feedback model', 'which of the two better satisfies the principle?', 'accent'],
+		['Two responses', 'sampled from the fine-tuned model', 'card'],
+	];
+	p2.forEach(([t, b, tone], i) => d.box({ x: bx(i), y: y2, w: bw, title: t, body: b, tone, ...o2 }));
+	for (let i = 4; i > 0; i--) d.arrow({ pts: [[bx(i) - 1, y2 + 45], [bx(i - 1) + bw + 1, y2 + 45]], color: 'muted' });
+	const c4 = bx(4) + bw / 2;
+	d.arrow({ pts: [[c4, y1 + 68], [c4, y2 - 2]], color: 'green' });
+	d.label({ x: c4, y: 312, text: 'SL-CAI model', color: 'green', size: 10.5 });
+	// What the paper found
+	d.eyebrow({ x: L, y: 492, text: 'What the paper found, stated precisely' });
+	const fgap = 16, fwid = (CW - 2 * fgap) / 3;
+	const finds = [
+		['Critique before revising', 'Helped small models; no noticeable difference for large ones. Kept for transparency. (§3.5)'],
+		['More principles', 'No gain in harmlessness scores; expected to diversify revisions, which aids RL exploration. (§3.4)'],
+		['A principle per label', 'Notably more robust preference model than one principle for every label; a qualitative finding. (§4.1)'],
+	];
+	finds.forEach(([t, b], i) => d.box({ x: L + i * (fwid + fgap), y: 504, w: fwid, h: 82, tone: 'neutral', title: t, body: b, align: 'left', valign: 'top', ts: 12.5, bs: 11, pad: 12, shadow: false }));
+	// What transfers
+	d.rect({ x: L, y: 610, w: CW, h: 56, fill: 'accent', stroke: 'accent', rx: 10, sw: 1 });
+	d.text({ x: W / 2, y: 633, text: 'What transfers to evaluation: a written, versioned artifact governs the judge,', size: 12.5, weight: 700, color: 'onStrong', anchor: 'middle' });
+	d.text({ x: W / 2, y: 652, text: 'one principle at a time, and its critique is kept as the record of why.', size: 12.5, weight: 700, color: 'onStrong', anchor: 'middle' });
+	return d;
+}
+
+// ---------------------------------------------------------------------------
 // Critique and revision as separate roles
 // ---------------------------------------------------------------------------
 function dCritiqueLoop() {
@@ -249,7 +313,7 @@ function dLadder() {
 	return d;
 }
 
-const diagrams = [dRiskShapes, dPlanes, dCritiqueLoop, dAisqlLayers, dLadder];
+const diagrams = [dRiskShapes, dPlanes, dCai, dCritiqueLoop, dAisqlLayers, dLadder];
 
 mkdirSync(PUBLIC_DIR, { recursive: true });
 for (const make of diagrams) {
