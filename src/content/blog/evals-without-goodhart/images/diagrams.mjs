@@ -21,9 +21,9 @@ const PUBLIC_DIR = join(HERE, '../../../../..', 'public/images/blog', SLUG);
 // Three systems, three ways to fail
 // ---------------------------------------------------------------------------
 function dRiskShapes() {
-	const d = new Diagram('three-risk-shapes', W, 566,
+	const d = new Diagram('three-risk-shapes', W, 544,
 		'Three systems, three ways to fail',
-		'One evaluation discipline, applied where the cost of a wrong output grows from a conversation to a board decision.');
+		'One measurement architecture. Each system\'s misleading number comes from a different plane.');
 	const gap = 16, colW = (CW - 2 * gap) / 3;
 	const cols = [
 		{ tone: 'accent', name: 'Nova', kind: 'Conversational support agent',
@@ -32,21 +32,21 @@ function dRiskShapes() {
 			fail: 'A fluent, confident, wrong answer',
 			shape: 'Ungrounded facts, delivered instantly, to someone who cannot check them.',
 			radius: 'One conversation. Nobody notices unless someone complains.',
-			catch: ['ungrounded claims', 'critic blind spots', 'whole sessions'] },
+			misled: ['critic pass rate', 'judgment plane', 'purple'] },
 		{ tone: 'amber', name: 'Aegis', kind: 'Durable agent that acts',
 			input: 'An email arrives in my inbox',
 			system: 'Classify, propose, reflect, wait for my approval, then execute',
 			fail: 'A wrong action, executed',
 			shape: 'A reply in the wrong tone, or an event created from a "no rush" email, days after the trigger.',
 			radius: 'The real world. There is no revert button.',
-			catch: ['side effects', 'durability', 'human attention'] },
+			misled: ['my edit rate', 'outcome plane', 'green'] },
 		{ tone: 'red', name: 'AISQL', kind: 'Natural language to SQL',
 			input: 'An analyst asks for top customers by revenue last quarter',
 			system: 'Rank tables, generate SQL, the analyst approves and runs it',
 			fail: 'The right shape, the wrong question',
 			shape: 'The query parses, runs and returns 47 rows, and answers a subtly different question.',
 			radius: 'Every decision made downstream of a number nobody questioned.',
-			catch: ['semantics, not syntax', 'retrieval ceiling', 'trust signals'] },
+			misled: ['the query ran', 'instrument plane', 'accent'] },
 	];
 	cols.forEach((c, i) => {
 		const x = L + i * (colW + gap), cx = x + colW / 2;
@@ -60,8 +60,8 @@ function dRiskShapes() {
 		d.text({ x, y: 386, text: c.shape, size: 12, maxW: colW, color: 'body' });
 		d.eyebrow({ x, y: 432, text: 'Blast radius' });
 		d.text({ x, y: 450, text: c.radius, size: 12, weight: 600, maxW: colW, color: 'text' });
-		d.eyebrow({ x, y: 498, text: 'The eval must catch' });
-		d.chips({ x, y: 506, maxW: colW, items: c.catch.map((t) => ({ text: t, tone: c.tone })), size: 10.5, h: 20, mono: false });
+		d.eyebrow({ x, y: 498, text: 'The number that misleads' });
+		d.chips({ x, y: 506, maxW: colW, items: [{ text: c.misled[0], tone: 'neutral' }, { text: c.misled[1], tone: c.misled[2] }], size: 10.5, h: 20, mono: false });
 	});
 	return d;
 }
@@ -71,19 +71,19 @@ function dRiskShapes() {
 // ---------------------------------------------------------------------------
 function dPlanes() {
 	const d = new Diagram('three-planes', W, 616,
-		'Three planes: where a number comes from decides what it may decide',
+		'Three planes: the kind of evidence a number is decides what it may decide',
 		'Each plane fails in a different way. Trust comes from combining planes whose weaknesses do not overlap.');
 	const gap = 16, colW = (CW - 2 * gap) / 3;
 	const planes = [
-		{ tone: 'accent', name: 'Instrument plane', src: 'Deterministic code observing execution',
+		{ tone: 'accent', name: 'Instrument plane', src: 'Deterministic records of what ran',
 			q: 'What did the system actually do?',
 			ex: ['tokens', 'latency', 'tool-call errors', 'ReAct iterations', 'SQL analyze result', 'response length'],
 			props: [['Cost', 'close to free'], ['Arrives', 'immediately'], ['Gaming', 'Hard to game alone, but not immune', 'green']] },
-		{ tone: 'purple', name: 'Judgment plane', src: 'An LLM critic applying a rubric',
-			q: 'How good was it, in a critic\'s reading?',
-			ex: ['reflection score', 'rubric assertions', 'model confidence', 'reflect node verdict'],
-			props: [['Cost', 'cheap'], ['Arrives', 'immediately'], ['Gaming', 'Easy: it shares the generator\'s blind spots', 'red']] },
-		{ tone: 'green', name: 'Outcome plane', src: 'A person or the world, outside the system',
+		{ tone: 'purple', name: 'Judgment plane', src: 'Graded against criteria, by AI or people',
+			q: 'How good was it, against the criteria?',
+			ex: ['reflection score', 'rubric assertions', 'model confidence', 'reflect node verdict', 'human-graded sample'],
+			props: [['Cost', 'low; higher for people'], ['Arrives', 'seconds; days for people'], ['Gaming', 'Easy if it shares the generator\'s blind spots', 'red']] },
+		{ tone: 'green', name: 'Outcome plane', src: 'A consequence in real use',
 			q: 'Did it work for someone outside the system?',
 			ex: ['approve / edit / reject', 'thumbs down', 're-query in 10 min', 'event still on the calendar'],
 			props: [['Cost', 'expensive and sparse'], ['Arrives', 'hours to weeks'], ['Gaming', 'Resists direct gaming; still not ground truth', 'amber']] },
@@ -112,7 +112,7 @@ function dPlanes() {
 	d.text({ x: (cxs[1] + cxs[2]) / 2, y: ay + 24, text: 'Corroborates it: a judgment decides nothing until people are shown to agree with it.', size: 11.5, weight: 600, color: 'green', anchor: 'middle', maxW: colW });
 	// Rule beneath them all
 	d.rect({ x: L, y: 540, w: CW, h: 54, fill: 'accent', stroke: 'accent', rx: 10, sw: 1 });
-	d.text({ x: W / 2, y: 562, text: 'Never treat a score as a state: report distributions, against a versioned baseline.', size: 12.5, weight: 700, color: 'onStrong', anchor: 'middle' });
+	d.text({ x: W / 2, y: 562, text: 'Instrument falsifies, people and outcomes corroborate, judgment explains.', size: 12.5, weight: 700, color: 'onStrong', anchor: 'middle' });
 	d.text({ x: W / 2, y: 582, text: 'Add independent evidence in proportion to the cost of being wrong.', size: 12, color: 'onStrong', anchor: 'middle' });
 	return d;
 }
@@ -182,6 +182,36 @@ function dCai() {
 }
 
 // ---------------------------------------------------------------------------
+// The autonomy ladder: evidence buys autonomy, one class of action at a time
+// ---------------------------------------------------------------------------
+function dAutonomy() {
+	const d = new Diagram('autonomy-ladder', W, 520,
+		'Autonomy is granted per class of action, and it is earned by evidence',
+		'Each rung asks for stronger evidence from planes the system does not control. The same evidence can move a class back down.');
+	const bw = 186, step = 206, h = 156;
+	const ys = [244, 196, 148, 100];
+	const rungs = [
+		['Suggest', 'The AI drafts. A person decides and acts.', 'Instrument checks and spot reviews', 'neutral', null],
+		['Human approval', 'The AI proposes. A person approves every action.', 'Calibrated judgment and a measured human approval', 'accent', 'Aegis and AISQL today'],
+		['Act within bounds', 'The AI acts. No one reviews each action.', 'Outcome evidence for that class, behind vetoes', 'purple', 'Nova\'s answers today'],
+		['Act and report', 'The AI acts. People review exceptions and trends.', 'Sustained outcome evidence and a tested demotion path', 'green', null],
+	];
+	rungs.forEach(([t, b, ev, tone, today], i) => {
+		const x = L + i * step;
+		d.box({ x, y: ys[i], w: bw, h, tone, title: t, body: b, badge: i + 1, align: 'left', valign: 'top', ts: 13, bs: 11.5, pad: 12 });
+		d.eyebrow({ x: x + 12, y: ys[i] + 96, text: 'Evidence required' });
+		d.text({ x: x + 12, y: ys[i] + 114, text: ev, size: 11, weight: 600, color: 'text', maxW: bw - 24 });
+		if (today) d.chips({ x, y: ys[i] + h + 10, maxW: bw, items: [{ text: today, tone }], size: 10.5, h: 20, mono: false });
+	});
+	// promote and demote
+	d.arrow({ pts: [[L + 8, 452], [R - 8, 452]], color: 'green', sw: 1.75 });
+	d.label({ x: W / 2, y: 452, text: 'Promote a class of action on evidence the system cannot produce for itself', color: 'green', size: 11.5 });
+	d.arrow({ pts: [[R - 8, 488], [L + 8, 488]], color: 'red', sw: 1.75 });
+	d.label({ x: W / 2, y: 488, text: 'Demote it when calibration drifts, a canary is missed or a counter-metric moves', color: 'red', size: 11.5 });
+	return d;
+}
+
+// ---------------------------------------------------------------------------
 // Critique and revision as separate roles
 // ---------------------------------------------------------------------------
 function dCritiqueLoop() {
@@ -201,14 +231,14 @@ function dCritiqueLoop() {
 	// decision
 	d.diamond({ cx: 688, cy: 173, w: 84, h: 66, text: 'Pass?', tone: 'card', size: 13 });
 	d.arrow({ pts: [[626, 173], [644, 173]], color: 'muted' });
-	d.box({ x: 750, y: 150, w: R - 750, h: 46, tone: 'green', title: 'Deliver', ts: 13.5, pad: 6 });
-	d.arrow({ pts: [[730, 173], [748, 173]], color: 'green' });
-	d.label({ x: 739, y: 164, text: 'yes', color: 'green', size: 10.5 });
+	d.box({ x: 764, y: 150, w: R - 764, h: 46, tone: 'green', title: 'Deliver', ts: 13.5, pad: 6 });
+	d.arrow({ pts: [[730, 173], [762, 173]], color: 'green' });
+	d.label({ x: 746, y: 160, text: 'yes', color: 'green', size: 10.5 });
 	// revision
 	d.box({ x: 442, y: 262, w: 184, h: 74, tone: 'purple', title: 'Revision', body: 'A separate call that takes the critique as its input', badge: 2, ts: 14, bs: 11.5, pad: 12 });
 	d.arrow({ pts: [[688, 206], [688, 299], [628, 299]], color: 'purple' });
 	d.label({ x: 688, y: 252, text: 'no', color: 'purple', size: 10.5 });
-	d.arrow({ pts: [[442, 299], [322, 299], [322, 228]], color: 'purple', dash: '5 4' });
+	d.arrow({ pts: [[442, 299], [322, 299], [322, 231]], color: 'purple', dash: '5 4', sw: 1.75 });
 	d.label({ x: 382, y: 294, text: 'bounded rounds', color: 'purple', size: 10.5 });
 	d.text({ x: 442, y: 358, text: 'Still failing after the last round? Drop it rather than ship a marginal answer.', size: 11.5, weight: 600, color: 'red', maxW: 300 });
 	// two clock speeds
@@ -281,18 +311,18 @@ function dLadder() {
 	const d = new Diagram('task-promotion-ladder', W, 476,
 		'The promotion ladder: how a failure becomes a permanent test',
 		'Tasks climb when they pass reliably, and retire when they stop teaching anything.');
-	const bw = 140, step = 158, h = 104;
+	const bw = 150, step = 162, h = 104;
 	const ys = [268, 230, 192, 154, 116];
 	const xs = ys.map((_, i) => L + i * step);
 	const boxes = [
-		['A failure surfaces', 'production failure, support ticket, reflexion insight or user edit', 'neutral'],
-		['A human reads the trace', 'Not optional: was it the agent or the grader?', 'amber'],
+		['Failure surfaces', 'production failure, support ticket, reflexion insight or user edit', 'neutral'],
+		['Human triage', 'Read the trace. Was it the agent or the grader?', 'amber'],
 		['Task + reference', 'unambiguous, with a solution that proves it is solvable', 'card'],
 		['Capability suite', 'lands expected to fail: the hill to climb', 'accent'],
 		['Regression suite', 'once it passes reliably: the floor that must hold', 'green'],
 	];
 	boxes.forEach(([t, b, tone], i) => {
-		d.box({ x: xs[i], y: ys[i], w: bw, h, tone, title: t, body: b, badge: i + 1, align: 'left', valign: 'top', ts: 12.5, bs: 11, pad: 10 });
+		d.box({ x: xs[i], y: ys[i], w: bw, h, tone, title: t, body: b, badge: i + 1, align: 'left', valign: 'top', ts: 12, bs: 11, pad: 8 });
 	});
 	for (let i = 0; i < 4; i++) {
 		const y1 = ys[i] + h / 2, y2 = ys[i + 1] + h / 2, xm = xs[i] + bw + 9;
@@ -313,7 +343,7 @@ function dLadder() {
 	return d;
 }
 
-const diagrams = [dRiskShapes, dPlanes, dCai, dCritiqueLoop, dAisqlLayers, dLadder];
+const diagrams = [dRiskShapes, dPlanes, dCai, dCritiqueLoop, dAisqlLayers, dLadder, dAutonomy];
 
 mkdirSync(PUBLIC_DIR, { recursive: true });
 for (const make of diagrams) {

@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 616" width="860" height="616" role="img" aria-label="Three planes: where a number comes from decides what it may decide" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 616" width="860" height="616" role="img" aria-label="Three planes: the kind of evidence a number is decides what it may decide" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
 <defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#64748b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#2563eb"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#15803d"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#c62828"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b45309"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6d28d9"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#0f172a"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b6c1cf"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.07"/></filter></defs>
 <rect width="860" height="616" rx="14" fill="#ffffff"/>
-<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">Three planes: where a number comes from decides what it may decide</text><text x="28" y="62" font-size="13" fill="#64748b">Each plane fails in a different way. Trust comes from combining planes whose weaknesses do not overlap.</text>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">Three planes: the kind of evidence a number is decides what it may decide</text><text x="28" y="62" font-size="13" fill="#64748b">Each plane fails in a different way. Trust comes from combining planes whose weaknesses do not overlap.</text>
 <rect x="28" y="88" width="257.3333333333333" height="58" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.25" filter="url(#sh)"/>
 <circle cx="50.5" cy="104.4875" r="10.5" fill="#2563eb" stroke="none" stroke-width="1.25"/>
 <text x="50.5" y="108.5" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
 <text x="68" y="109.6" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Instrument plane</text>
-<text x="40" y="132.1" font-size="11.5" fill="#334155" text-anchor="start">Deterministic code observing execution</text>
+<text x="40" y="132.1" font-size="11.5" fill="#334155" text-anchor="start">Deterministic records of what ran</text>
 <rect x="28" y="156" width="257.3333333333333" height="50" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
 <text x="156.66666666666666" y="185.0" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">What did the system actually do?</text>
 <text x="30" y="232.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">EXAMPLES FROM MY SYSTEMS</text>
@@ -33,10 +33,10 @@
 <circle cx="323.8333333333333" cy="104.4875" r="10.5" fill="#6d28d9" stroke="none" stroke-width="1.25"/>
 <text x="323.8333333333333" y="108.5" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
 <text x="341.3333333333333" y="109.6" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Judgment plane</text>
-<text x="313.3333333333333" y="132.1" font-size="11.5" fill="#334155" text-anchor="start">An LLM critic applying a rubric</text>
+<text x="313.3333333333333" y="132.1" font-size="11.5" fill="#334155" text-anchor="start">Graded against criteria, by AI or people</text>
 <rect x="301.3333333333333" y="156" width="257.3333333333333" height="50" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
-<text x="430" y="176.5" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">How good was it, in a critic's</text>
-<text x="430" y="193.4" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">reading?</text>
+<text x="430" y="176.5" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">How good was it, against the</text>
+<text x="430" y="193.4" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">criteria?</text>
 <text x="303.3333333333333" y="232.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">EXAMPLES FROM MY SYSTEMS</text>
 <rect x="301.3333333333333" y="240" width="90.7" height="20" rx="10" fill="#f1ebfe" stroke="#6d28d9" stroke-width="1"/>
 <text x="346.7" y="253.78" font-size="10.5" font-weight="500" fill="#6d28d9" text-anchor="middle">reflection score</text>
@@ -46,18 +46,20 @@
 <text x="352.5" y="279.78" font-size="10.5" font-weight="500" fill="#6d28d9" text-anchor="middle">model confidence</text>
 <rect x="409.7362583333333" y="266" width="109.1" height="20" rx="10" fill="#f1ebfe" stroke="#6d28d9" stroke-width="1"/>
 <text x="464.3" y="279.78" font-size="10.5" font-weight="500" fill="#6d28d9" text-anchor="middle">reflect node verdict</text>
+<rect x="301.3333333333333" y="292" width="126.3" height="20" rx="10" fill="#f1ebfe" stroke="#6d28d9" stroke-width="1"/>
+<text x="364.5" y="305.78" font-size="10.5" font-weight="500" fill="#6d28d9" text-anchor="middle">human-graded sample</text>
 <rect x="301.3333333333333" y="330" width="257.3333333333333" height="116" rx="10" fill="#f8fafc" stroke="#d5dce6" stroke-width="1.25"/>
 <text x="315.3333333333333" y="356.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">COST</text>
-<text x="379.3333333333333" y="356.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start">cheap</text>
+<text x="379.3333333333333" y="356.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start">low; higher for people</text>
 <text x="315.3333333333333" y="386.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">ARRIVES</text>
-<text x="379.3333333333333" y="386.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start">immediately</text>
+<text x="379.3333333333333" y="386.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start">seconds; days for people</text>
 <text x="315.3333333333333" y="416.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">GAMING</text>
-<text x="379.3333333333333" y="416.0" font-size="12" font-weight="700" fill="#c62828" text-anchor="start">Easy: it shares the</text><text x="379.3333333333333" y="432.8" font-size="12" font-weight="700" fill="#c62828" text-anchor="start">generator's blind spots</text>
+<text x="379.3333333333333" y="416.0" font-size="12" font-weight="700" fill="#c62828" text-anchor="start">Easy if it shares the</text><text x="379.3333333333333" y="432.8" font-size="12" font-weight="700" fill="#c62828" text-anchor="start">generator's blind spots</text>
 <rect x="574.6666666666666" y="88" width="257.3333333333333" height="58" rx="10" fill="#e7f7ec" stroke="#15803d" stroke-width="1.25" filter="url(#sh)"/>
 <circle cx="597.1666666666666" cy="104.4875" r="10.5" fill="#15803d" stroke="none" stroke-width="1.25"/>
 <text x="597.1666666666666" y="108.5" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
 <text x="614.6666666666666" y="109.6" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Outcome plane</text>
-<text x="586.6666666666666" y="132.1" font-size="11.5" fill="#334155" text-anchor="start">A person or the world, outside the system</text>
+<text x="586.6666666666666" y="132.1" font-size="11.5" fill="#334155" text-anchor="start">A consequence in real use</text>
 <rect x="574.6666666666666" y="156" width="257.3333333333333" height="50" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
 <text x="703.3333333333333" y="176.5" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">Did it work for someone outside</text>
 <text x="703.3333333333333" y="193.4" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">the system?</text>
@@ -83,6 +85,6 @@
 <text x="293.3333333333333" y="498.0" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle">Falsifies it: did length, tokens and iterations</text><text x="293.3333333333333" y="514.1" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle">rise with the score?</text>
 <text x="566.6666666666666" y="498.0" font-size="11.5" font-weight="600" fill="#15803d" text-anchor="middle">Corroborates it: a judgment decides nothing</text><text x="566.6666666666666" y="514.1" font-size="11.5" font-weight="600" fill="#15803d" text-anchor="middle">until people are shown to agree with it.</text>
 <rect x="28" y="540" width="804" height="54" rx="10" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
-<text x="430" y="562.0" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">Never treat a score as a state: report distributions, against a versioned baseline.</text>
+<text x="430" y="562.0" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">Instrument falsifies, people and outcomes corroborate, judgment explains.</text>
 <text x="430" y="582.0" font-size="12" font-weight="400" fill="#ffffff" text-anchor="middle">Add independent evidence in proportion to the cost of being wrong.</text>
 </svg>

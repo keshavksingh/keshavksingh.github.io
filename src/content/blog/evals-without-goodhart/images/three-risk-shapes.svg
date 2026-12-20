@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 566" width="860" height="566" role="img" aria-label="Three systems, three ways to fail" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 544" width="860" height="544" role="img" aria-label="Three systems, three ways to fail" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
 <defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#64748b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#2563eb"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#15803d"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#c62828"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b45309"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6d28d9"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#0f172a"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b6c1cf"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.07"/></filter></defs>
-<rect width="860" height="566" rx="14" fill="#ffffff"/>
-<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">Three systems, three ways to fail</text><text x="28" y="62" font-size="13" fill="#64748b">One evaluation discipline, applied where the cost of a wrong output grows from a conversation to a board decision.</text>
+<rect width="860" height="544" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">Three systems, three ways to fail</text><text x="28" y="62" font-size="13" fill="#64748b">One measurement architecture. Each system's misleading number comes from a different plane.</text>
 <rect x="28" y="88" width="257.3333333333333" height="54" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.25" filter="url(#sh)"/>
 <circle cx="50.5" cy="102.4875" r="10.5" fill="#2563eb" stroke="none" stroke-width="1.25"/>
 <text x="50.5" y="106.5" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
@@ -22,13 +22,11 @@
 <text x="28" y="386.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start">Ungrounded facts, delivered instantly, to</text><text x="28" y="402.8" font-size="12" font-weight="400" fill="#334155" text-anchor="start">someone who cannot check them.</text>
 <text x="28" y="432.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">BLAST RADIUS</text>
 <text x="28" y="450.0" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">One conversation. Nobody notices unless</text><text x="28" y="466.8" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">someone complains.</text>
-<text x="28" y="498.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">THE EVAL MUST CATCH</text>
-<rect x="28" y="506" width="109.1" height="20" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
-<text x="82.6" y="519.78" font-size="10.5" font-weight="500" fill="#2563eb" text-anchor="middle">ungrounded claims</text>
-<rect x="143.13920000000002" y="506" width="94.4" height="20" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
-<text x="190.3" y="519.78" font-size="10.5" font-weight="500" fill="#2563eb" text-anchor="middle">critic blind spots</text>
-<rect x="28" y="532" width="90.7" height="20" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
-<text x="73.4" y="545.78" font-size="10.5" font-weight="500" fill="#2563eb" text-anchor="middle">whole sessions</text>
+<text x="28" y="498.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">THE NUMBER THAT MISLEADS</text>
+<rect x="28" y="506" width="87.1" height="20" rx="10" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<text x="71.5" y="519.78" font-size="10.5" font-weight="500" fill="#334155" text-anchor="middle">critic pass rate</text>
+<rect x="121.06715" y="506" width="91.4" height="20" rx="10" fill="#f1ebfe" stroke="#6d28d9" stroke-width="1"/>
+<text x="166.8" y="519.78" font-size="10.5" font-weight="500" fill="#6d28d9" text-anchor="middle">judgment plane</text>
 <rect x="301.3333333333333" y="88" width="257.3333333333333" height="54" rx="10" fill="#fdf3e1" stroke="#b45309" stroke-width="1.25" filter="url(#sh)"/>
 <circle cx="323.8333333333333" cy="102.4875" r="10.5" fill="#b45309" stroke="none" stroke-width="1.25"/>
 <text x="323.8333333333333" y="106.5" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
@@ -47,13 +45,11 @@
 <text x="301.3333333333333" y="386.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start">A reply in the wrong tone, or an event created</text><text x="301.3333333333333" y="402.8" font-size="12" font-weight="400" fill="#334155" text-anchor="start">from a "no rush" email, days after the trigger.</text>
 <text x="301.3333333333333" y="432.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">BLAST RADIUS</text>
 <text x="301.3333333333333" y="450.0" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">The real world. There is no revert button.</text>
-<text x="301.3333333333333" y="498.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">THE EVAL MUST CATCH</text>
-<rect x="301.3333333333333" y="506" width="71.8" height="20" rx="10" fill="#fdf3e1" stroke="#b45309" stroke-width="1"/>
-<text x="337.2" y="519.78" font-size="10.5" font-weight="500" fill="#b45309" text-anchor="middle">side effects</text>
-<rect x="379.0977833333333" y="506" width="60.1" height="20" rx="10" fill="#fdf3e1" stroke="#b45309" stroke-width="1"/>
-<text x="409.2" y="519.78" font-size="10.5" font-weight="500" fill="#b45309" text-anchor="middle">durability</text>
-<rect x="445.2088083333333" y="506" width="95.1" height="20" rx="10" fill="#fdf3e1" stroke="#b45309" stroke-width="1"/>
-<text x="492.7" y="519.78" font-size="10.5" font-weight="500" fill="#b45309" text-anchor="middle">human attention</text>
+<text x="301.3333333333333" y="498.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">THE NUMBER THAT MISLEADS</text>
+<rect x="301.3333333333333" y="506" width="73.6" height="20" rx="10" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<text x="338.1" y="519.78" font-size="10.5" font-weight="500" fill="#334155" text-anchor="middle">my edit rate</text>
+<rect x="380.9279333333333" y="506" width="88.3" height="20" rx="10" fill="#e7f7ec" stroke="#15803d" stroke-width="1"/>
+<text x="425.1" y="519.78" font-size="10.5" font-weight="500" fill="#15803d" text-anchor="middle">outcome plane</text>
 <rect x="574.6666666666666" y="88" width="257.3333333333333" height="54" rx="10" fill="#fdecec" stroke="#c62828" stroke-width="1.25" filter="url(#sh)"/>
 <circle cx="597.1666666666666" cy="102.4875" r="10.5" fill="#c62828" stroke="none" stroke-width="1.25"/>
 <text x="597.1666666666666" y="106.5" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
@@ -74,11 +70,9 @@
 <text x="574.6666666666666" y="386.0" font-size="12" font-weight="400" fill="#334155" text-anchor="start">The query parses, runs and returns 47 rows,</text><text x="574.6666666666666" y="402.8" font-size="12" font-weight="400" fill="#334155" text-anchor="start">and answers a subtly different question.</text>
 <text x="574.6666666666666" y="432.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">BLAST RADIUS</text>
 <text x="574.6666666666666" y="450.0" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">Every decision made downstream of a</text><text x="574.6666666666666" y="466.8" font-size="12" font-weight="600" fill="#0f172a" text-anchor="start">number nobody questioned.</text>
-<text x="574.6666666666666" y="498.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">THE EVAL MUST CATCH</text>
-<rect x="574.6666666666666" y="506" width="122.0" height="20" rx="10" fill="#fdecec" stroke="#c62828" stroke-width="1"/>
-<text x="635.7" y="519.78" font-size="10.5" font-weight="500" fill="#c62828" text-anchor="middle">semantics, not syntax</text>
-<rect x="702.6720416666667" y="506" width="89.5" height="20" rx="10" fill="#fdecec" stroke="#c62828" stroke-width="1"/>
-<text x="747.4" y="519.78" font-size="10.5" font-weight="500" fill="#c62828" text-anchor="middle">retrieval ceiling</text>
-<rect x="574.6666666666666" y="532" width="74.8" height="20" rx="10" fill="#fdecec" stroke="#c62828" stroke-width="1"/>
-<text x="612.1" y="545.78" font-size="10.5" font-weight="500" fill="#c62828" text-anchor="middle">trust signals</text>
+<text x="574.6666666666666" y="498.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">THE NUMBER THAT MISLEADS</text>
+<rect x="574.6666666666666" y="506" width="81.0" height="20" rx="10" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<text x="615.1" y="519.78" font-size="10.5" font-weight="500" fill="#334155" text-anchor="middle">the query ran</text>
+<rect x="661.6259666666666" y="506" width="97.5" height="20" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="710.4" y="519.78" font-size="10.5" font-weight="500" fill="#2563eb" text-anchor="middle">instrument plane</text>
 </svg>
