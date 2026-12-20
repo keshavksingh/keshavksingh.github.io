@@ -9,7 +9,7 @@ tags: ["Agent Evals", "Goodhart's Law", "AI Governance", "LLM-as-Judge", "Produc
 
 Nova is a customer support agent I built to MVP grade: shippable, with the operational guardrails to run in production. It has a reflection stage. After its ReAct loop (reason, call a tool, observe, repeat) produces an answer, an LLM scores the answer on five criteria: completeness, accuracy, relevance, clarity and actionability. If the overall score falls below 0.75, a refinement cycle rewrites the response.
 
-Over 200 test sessions, the mean reflection score was 0.82, with an 89% pass rate. Those numbers went into a table in a prior post, and they looked like a system working well.
+Over 200 test sessions, the mean reflection score was 0.82, and 89% of responses cleared the 0.75 threshold. Those numbers went into a table in a prior post, and they looked like a system working well.
 
 Then I asked the question I should have asked the day I built the rubric: **what would happen if I optimized for this number?**
 
@@ -156,7 +156,7 @@ I built three systems that fail in very different ways, and the difference is no
 
 **The number that misleads** is the most objective-looking one in the system: the query ran. Execution is instrument-plane evidence, and it is reliable about what it measures, which is that the SQL was valid. It says nothing about whether the SQL meant what the analyst meant.
 
-**The evidence that exposes it** is the result, not the query text. Run the generated query and a reference query against the same synthetic data and compare the rows; there are many correct ways to write a query, and only the answer settles it. Measure retrieval separately: if the table the question needs was not among the 30 the system ranked into the model's context, no prompt can make the answer right, and the fix is in retrieval, not generation. And treat the confidence badge as a claim to be tested, not a measurement. If queries the model rates at 0.9 are right far less than 90% of the time, the badge is manufacturing the trust that decides whether the analyst looks closely.
+**The evidence that exposes it** is the result, not the query text. Run the generated query and a reference query against the same synthetic data and compare the rows. There are many correct ways to write a query, so the answer, not the SQL text, is what settles it, but only if the test data can tell plausible queries apart: duplicates, nulls, empty results, boundary dates and ties, chosen so that a subtly wrong query returns a different answer. Measure retrieval separately: if the table the question needs was not among the 30 the system ranked into the model's context, no prompt can make the answer right, and the fix is in retrieval, not generation. And treat the confidence badge as a claim to be tested, not a measurement. If queries the model rates at 0.9 are right far less than 90% of the time, the badge is manufacturing the trust that decides whether the analyst looks closely.
 
 **What it lets you delegate:** letting analysts run AI-generated queries against production data, with a confidence signal that means what it says, and hard gates on writes, runaway joins and cost in front of the button that runs the query, not behind it.
 
