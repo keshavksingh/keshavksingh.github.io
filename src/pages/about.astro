@@ -7,7 +7,7 @@ import FormattedDate from '../components/FormattedDate.astro';
 const PICKS: [string, string, string][] = [
 	['knowledge-transformation', 'From Data Catalogs to Context Control Planes', 'A white paper on the layer that governs what agents understand, not only what they can access.'],
 	['responsible-data-for-agents', 'Responsible Data for Agentic Systems', 'One question about patient data, followed end to end: how an agent answers it without ever receiving a row.'],
-	['evals-without-goodhart', 'Evals Without Goodhart', 'Four production AI systems, four eval disciplines, and how to measure without turning metrics into targets.'],
+	['evals-without-goodhart', 'Evals Without Goodhart', 'Three AI systems I built to run in production, and the evidence architecture that decides how much autonomy each one has earned.'],
 ];
 const posts = await getCollection('blog');
 const essays = PICKS.map(([id, title, blurb]) => {
