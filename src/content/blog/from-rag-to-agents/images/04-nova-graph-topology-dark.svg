@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 760" width="860" height="760" role="img" aria-label="Conditional routing is declarative" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b39dff"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter><style>
+.flow { stroke-dasharray: 7 6; animation: kflow 1.1s linear infinite; }
+.flow-slow { stroke-dasharray: 6 6; animation: kflow 1.9s linear infinite; }
+@keyframes kflow { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { .flow, .flow-slow { animation: none; } }</style></defs>
+<rect width="860" height="760" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">Conditional routing is declarative</text><text x="28" y="62" font-size="13" fill="#9b9b9b">Session, out-of-scope and clarification queries take the fast path to END. Both reasoning paths converge.</text>
+<rect x="106" y="96" width="80" height="26" rx="13" fill="#5ad98a" stroke="#5ad98a" stroke-width="1.25"/>
+<text x="146" y="113.5" font-size="11" font-weight="800" fill="#0b1220" text-anchor="middle">START</text>
+<rect x="28" y="146" width="236" height="38" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="146" y="169.3" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">load_context</text>
+<rect x="28" y="204" width="236" height="38" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="146" y="227.3" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">check_input_guardrails</text>
+<rect x="28" y="274" width="236" height="38" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="146" y="297.3" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">rewrite_query</text>
+<rect x="28" y="332" width="236" height="38" rx="9" fill="#352a12" stroke="#f5b942" stroke-width="1.5" filter="url(#sh)"/>
+<text x="146" y="355.3" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">classify_intent</text>
+<rect x="28" y="432" width="236" height="38" rx="9" fill="#352a12" stroke="#f5b942" stroke-width="1.5" filter="url(#sh)"/>
+<text x="146" y="455.3" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">generate_plan</text>
+<rect x="28" y="516" width="236" height="38" rx="9" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.5" filter="url(#sh)"/>
+<text x="146" y="539.3" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">run_react_loop</text>
+<path d="M146,124 L146,143" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M146,186 L146,201" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M146,244 L146,271" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M146,314 L146,329" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M146,372 L146,429" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M146,472 L146,513" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="114.4" y="248.0" width="63.2" height="18.5" rx="9.25" fill="#1a1a1a"/>
+<text x="146.0" y="262" font-size="10.5" font-weight="600" fill="#6aa8ff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">continue</text>
+<rect x="120.8" y="391.0" width="50.4" height="18.5" rx="9.25" fill="#1a1a1a"/>
+<text x="146.0" y="405" font-size="10.5" font-weight="600" fill="#6aa8ff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">normal</text>
+<rect x="114.4" y="483.0" width="63.2" height="18.5" rx="9.25" fill="#1a1a1a"/>
+<text x="146.0" y="497" font-size="10.5" font-weight="600" fill="#6aa8ff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">standard</text>
+<rect x="676" y="196" width="8" height="280" rx="4" fill="#555555" stroke="none" stroke-width="1.25"/>
+<path d="M687,336 L721,336" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<text x="724" y="306.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">FAST PATH</text>
+<rect x="724" y="319" width="108" height="34" rx="17" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.25"/>
+<text x="778" y="340.5" font-size="12" font-weight="800" fill="#1a1a1a" text-anchor="middle">END</text>
+<text x="724" y="372.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="start">Skips the ReACT</text>
+<text x="724" y="387.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="start">loop entirely</text>
+<path d="M267,223 L673,223" fill="none" stroke="#ff7b7b" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-red)"/>
+<rect x="441.6" y="203.0" width="56.8" height="18.5" rx="9.25" fill="#1a1a1a"/>
+<text x="470.0" y="217" font-size="10.5" font-weight="600" fill="#ff7b7b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">blocked</text>
+<rect x="330" y="272" width="262" height="44" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="342" y="289.0" font-size="10" font-weight="600" fill="#f5b942" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">session_query</text>
+<text x="342" y="306.0" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">handle_session_query</text>
+<rect x="330" y="324" width="262" height="44" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="342" y="341.0" font-size="10" font-weight="600" fill="#f5b942" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">out_of_scope</text>
+<text x="342" y="358.0" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">handle_out_of_scope</text>
+<rect x="330" y="376" width="262" height="44" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="342" y="393.0" font-size="10" font-weight="600" fill="#f5b942" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">clarification</text>
+<text x="342" y="410.0" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">handle_clarification</text>
+<path d="M267,351 L290.0,351.0 Q296,351 296.0,345.0 L296.0,300.0 Q296,294 302.0,294.0 L327,294" fill="none" stroke="#f5b942" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-amber)"/>
+<path d="M595,294 L673,294" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<path d="M267,351 L293.5,351.0 Q296,351 296.0,348.5 L296.0,348.5 Q296,346 298.5,346.0 L327,346" fill="none" stroke="#f5b942" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-amber)"/>
+<path d="M595,346 L673,346" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<path d="M267,351 L290.0,351.0 Q296,351 296.0,357.0 L296.0,392.0 Q296,398 302.0,398.0 L327,398" fill="none" stroke="#f5b942" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-amber)"/>
+<path d="M595,398 L673,398" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="330" y="429" width="262" height="44" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="342" y="446.0" font-size="10" font-weight="600" fill="#f5b942" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">simple</text>
+<text x="342" y="463.0" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">handle_simple_intent</text>
+<path d="M267,451 L327,451" fill="none" stroke="#f5b942" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-amber)"/>
+<path d="M595,451 L673,451" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="330" y="513" width="262" height="44" rx="9" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.5" filter="url(#sh)"/>
+<text x="342" y="530.0" font-size="10" font-weight="600" fill="#6aa8ff" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">multi_agent</text>
+<text x="342" y="547.0" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">run_multi_agent</text>
+<path d="M267,461 L302.0,461.0 Q308,461 308.0,467.0 L308.0,529.0 Q308,535 314.0,535.0 L327,535" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="28" y="596" width="804" height="140" rx="14" fill="#1d2330" stroke="#6aa8ff" stroke-width="1.25"/>
+<text x="816" y="618.0" font-size="10.5" font-weight="700" fill="#6aa8ff" text-anchor="end" letter-spacing="0.8">SHARED QUALITY PHASE</text>
+<rect x="44" y="630" width="237.33333333333334" height="38" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="162.66666666666669" y="653.1" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">frame_response</text>
+<rect x="311.33333333333337" y="630" width="237.33333333333334" height="38" rx="9" fill="#272042" stroke="#b39dff" stroke-width="1.5" filter="url(#sh)"/>
+<text x="430.00000000000006" y="653.1" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">run_reflection</text>
+<rect x="578.6666666666667" y="630" width="237.33333333333334" height="38" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="697.3333333333334" y="653.1" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">check_output_guardrails</text>
+<rect x="44" y="684" width="204" height="38" rx="9" fill="#16301f" stroke="#5ad98a" stroke-width="1.5" filter="url(#sh)"/>
+<text x="146" y="707.1" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">store_reflexion</text>
+<rect x="278" y="684" width="204" height="38" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="380" y="707.1" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">store_evaluation</text>
+<rect x="512" y="684" width="204" height="38" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="614" y="707.1" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">deliver_response</text>
+<path d="M284.33333333333337,649 L308.33333333333337,649" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M551.6666666666667,649 L575.6666666666667,649" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M251,703 L275,703" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M485,703 L509,703" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M697.3333333333334,670 L697.3,673.0 Q697.3333333333334,676 694.3,676.0 L148.5,676.0 Q146,676 146.0,678.5 L146,681" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M719,703 L743,703" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="746" y="688" width="70" height="30" rx="15" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.25"/>
+<text x="781" y="707.5" font-size="12" font-weight="800" fill="#1a1a1a" text-anchor="middle">END</text>
+<path d="M146,556 L146,627" fill="none" stroke="#6aa8ff" stroke-width="1.75" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M461,559 L461.0,565.5 Q461,572 454.5,572.0 L249.3,572.0 Q241.33333333333337,572 241.3,580.0 L241.33333333333337,627" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="465.0" y="562.0" width="120.4" height="18.5" rx="9.25" fill="#1a1a1a"/>
+<text x="525.2" y="576" font-size="10.5" font-weight="600" fill="#6aa8ff" text-anchor="middle">both paths converge</text>
+</svg>

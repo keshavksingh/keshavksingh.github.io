@@ -29,7 +29,10 @@ An agent answers a broader question: _given a user goal, figure out what to do, 
 
 The architectural gap between these two is not incremental. It is structural.
 
-![RAG vs Agent Pipeline](./images/01-rag-vs-agent.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/from-rag-to-agents/01-rag-vs-agent.svg" alt="RAG versus agent. RAG is a straight line: user query, retrieve documents, augment prompt, generate response. The agent pipeline runs user query, guardrails, query rewrite, intent classification and planning, then a ReACT reasoning and tool-execution loop, then response framing, reflection, reflexion and delivery. Reflexion insights are carried back into the next query's ReACT loop.">
+<img class="svg-dark" src="/images/blog/from-rag-to-agents/01-rag-vs-agent-dark.svg" alt="RAG versus agent. RAG is a straight line: user query, retrieve documents, augment prompt, generate response. The agent pipeline runs user query, guardrails, query rewrite, intent classification and planning, then a ReACT reasoning and tool-execution loop, then response framing, reflection, reflexion and delivery. Reflexion insights are carried back into the next query's ReACT loop.">
+</div>
 
 Consider three queries against a household appliance catalog, each one step beyond what RAG can handle:
 
@@ -87,7 +90,10 @@ Piper was the first harness I built. It is a **15-stage sequential pipeline** wh
 
 Piper runs as **7 gRPC microservices** orchestrated by a central Agent Service:
 
-![Piper Service Topology](./images/02-piper-service-topology.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/from-rag-to-agents/02-piper-service-topology.svg" alt="Piper's 7 gRPC microservices. A WebSocket client connects to the Gateway Server on port 8765 (JWT auth and rate limiting), which calls the Agent Service on 50054, where all 15 stages run in one ProcessQuery() method. The Agent Service calls the LLM Service (Claude API, 50053), Memory Service (50055), Tool Service (4 domain tools, 50056), Knowledge Service (Voyage AI and pgvector, 50052) and Recommendation Service (50057). The Tool Service calls the Knowledge Service for semantic search. Memory uses Redis 7, PostgreSQL 16 with pgvector, and TimescaleDB.">
+<img class="svg-dark" src="/images/blog/from-rag-to-agents/02-piper-service-topology-dark.svg" alt="Piper's 7 gRPC microservices. A WebSocket client connects to the Gateway Server on port 8765 (JWT auth and rate limiting), which calls the Agent Service on 50054, where all 15 stages run in one ProcessQuery() method. The Agent Service calls the LLM Service (Claude API, 50053), Memory Service (50055), Tool Service (4 domain tools, 50056), Knowledge Service (Voyage AI and pgvector, 50052) and Recommendation Service (50057). The Tool Service calls the Knowledge Service for semantic search. Memory uses Redis 7, PostgreSQL 16 with pgvector, and TimescaleDB.">
+</div>
 
 The services are separated by **concern**, not by pipeline stage. The LLM Service wraps the Anthropic Claude API. The Memory Service manages three storage tiers (Redis for session cache, PostgreSQL for relational data, TimescaleDB for immutable audit logs). The Tool Service validates and executes domain tools. The Knowledge Service handles Voyage AI embeddings and pgvector semantic search.
 
@@ -101,7 +107,10 @@ But the **pipeline itself** — all 15 stages — runs inside a single `ProcessQ
 
 ### The 15-Stage Pipeline
 
-![Piper 15-Stage Pipeline](./images/03-fifteen-stage-pipeline.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/from-rag-to-agents/03-fifteen-stage-pipeline.svg" alt="Piper's 15-stage pipeline, numbered 0 to 14: session context, input guardrails, query rewriting, intent classification, decision routing, planning, ReACT loop, multi-agent orchestration, response framing, reflection, output guardrails, reflexion, evaluation storage, recommendations, and stream to client. Query rewriting, planning, multi-agent orchestration, reflection and reflexion are feature-flagged. Decision routing can short-circuit session queries, out-of-scope queries and clarifications; in Piper these still pass through every later stage as no-ops.">
+<img class="svg-dark" src="/images/blog/from-rag-to-agents/03-fifteen-stage-pipeline-dark.svg" alt="Piper's 15-stage pipeline, numbered 0 to 14: session context, input guardrails, query rewriting, intent classification, decision routing, planning, ReACT loop, multi-agent orchestration, response framing, reflection, output guardrails, reflexion, evaluation storage, recommendations, and stream to client. Query rewriting, planning, multi-agent orchestration, reflection and reflexion are feature-flagged. Decision routing can short-circuit session queries, out-of-scope queries and clarifications; in Piper these still pass through every later stage as no-ops.">
+</div>
 
 Every query traverses this pipeline top to bottom. Each stage is **feature-flagged** — you can disable query rewriting, reflection, reflexion, planning, or multi-agent orchestration independently via environment variables. This was critical for debugging and for A/B testing individual stages.
 
@@ -193,7 +202,10 @@ The full state has ~30 fields including planning, multi-agent, output guardrails
 
 ### The Graph Topology
 
-![Nova LangGraph Topology](./images/04-nova-graph-topology.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/from-rag-to-agents/04-nova-graph-topology.svg" alt="Nova's LangGraph topology. START, load_context, check_input_guardrails (blocked goes to END, continue goes on), rewrite_query, classify_intent. Session_query, out_of_scope and clarification routes go to their handlers and then END. The normal route goes to generate_plan, which sends simple intents to handle_simple_intent and END, multi_agent to run_multi_agent, and standard to run_react_loop. Both reasoning paths converge into a shared quality phase: frame_response, run_reflection, check_output_guardrails, store_reflexion, store_evaluation, deliver_response, END.">
+<img class="svg-dark" src="/images/blog/from-rag-to-agents/04-nova-graph-topology-dark.svg" alt="Nova's LangGraph topology. START, load_context, check_input_guardrails (blocked goes to END, continue goes on), rewrite_query, classify_intent. Session_query, out_of_scope and clarification routes go to their handlers and then END. The normal route goes to generate_plan, which sends simple intents to handle_simple_intent and END, multi_agent to run_multi_agent, and standard to run_react_loop. Both reasoning paths converge into a shared quality phase: frame_response, run_reflection, check_output_guardrails, store_reflexion, store_evaluation, deliver_response, END.">
+</div>
 
 Three things to notice:
 
@@ -242,7 +254,10 @@ Both Piper and Nova implement the same three-layer cognitive architecture. This 
 
 The ReACT loop is the agent's core reasoning engine. It follows a simple pattern: **Think before you act. Observe the result. Think again.**
 
-![ReACT Reasoning Loop](./images/05-react-loop.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/from-rag-to-agents/05-react-loop.svg" alt="The ReACT loop. A query enters Thought. Pattern A, a tool call, goes to Action, the tool returns an Observation, and the agent thinks again. If the tool call has wrong parameters, the validation error becomes the next observation. Pattern B, a final answer, exits the loop. Up to 8 iterations: simple queries take 1 to 2, complex ones 3 to 4.">
+<img class="svg-dark" src="/images/blog/from-rag-to-agents/05-react-loop-dark.svg" alt="The ReACT loop. A query enters Thought. Pattern A, a tool call, goes to Action, the tool returns an Observation, and the agent thinks again. If the tool call has wrong parameters, the validation error becomes the next observation. Pattern B, a final answer, exits the loop. Up to 8 iterations: simple queries take 1 to 2, complex ones 3 to 4.">
+</div>
 
 The LLM produces output in one of two patterns:
 
@@ -298,7 +313,10 @@ This evaluate-refine loop runs a maximum of **2 iterations**. Every failure mode
 
 Reflexion is the persistent learning layer. While Reflection fixes the current response, Reflexion fixes **all future responses** for similar queries.
 
-![Reflexion Write and Read Paths](./images/06-reflection-reflexion.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/from-rag-to-agents/06-reflection-reflexion.svg" alt="Reflexion's write and read paths. Write path: when a response's reflection score is below 0.7, a structured insight with the query pattern, failure reason, suggested improvement and key topics is stored in TimescaleDB as immutable episodic memory, tagged with customer ID and intent. Read path: a new query fetches up to 3 insights matched by intent or topic overlap and injects them into the system prompt, so ReACT runs with accumulated wisdom. By contrast, Reflection fixes only the current response, refining below 0.75 for at most 2 iterations. Example insight, score 0.52: when comparing warranties, check all products before generating the answer.">
+<img class="svg-dark" src="/images/blog/from-rag-to-agents/06-reflection-reflexion-dark.svg" alt="Reflexion's write and read paths. Write path: when a response's reflection score is below 0.7, a structured insight with the query pattern, failure reason, suggested improvement and key topics is stored in TimescaleDB as immutable episodic memory, tagged with customer ID and intent. Read path: a new query fetches up to 3 insights matched by intent or topic overlap and injects them into the system prompt, so ReACT runs with accumulated wisdom. By contrast, Reflection fixes only the current response, refining below 0.75 for at most 2 iterations. Example insight, score 0.52: when comparing warranties, check all products before generating the answer.">
+</div>
 
 **Write path:** After each response, if the reflection score was below 0.7, the system generates a structured insight — the query pattern, the failure reason, a suggested improvement, and key topics for matching. This insight is stored in TimescaleDB as an immutable episodic memory, tagged with the customer ID and intent.
 
@@ -642,7 +660,10 @@ The interface matters because the LLM interacts with tools through their schemas
 
 Agents need memory at multiple time horizons:
 
-![Three-Tier Memory Architecture](./images/07-memory-architecture.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/from-rag-to-agents/07-memory-architecture.svg" alt="Three memory tiers. Short-term, Redis with a 30-minute TTL: session metadata and active conversation turns; if Redis goes down, the system falls back to PostgreSQL, slower but functional. Medium-term, PostgreSQL with pgvector: sessions, conversation turns, tool definitions, tool execution logs, and product embeddings (Voyage AI, 1024-dim, IVFFlat). Long-term, TimescaleDB, immutable: episodic memories in 7-day chunks, the session audit trail in 1-day chunks, and daily session stats as a continuous aggregate refreshed hourly.">
+<img class="svg-dark" src="/images/blog/from-rag-to-agents/07-memory-architecture-dark.svg" alt="Three memory tiers. Short-term, Redis with a 30-minute TTL: session metadata and active conversation turns; if Redis goes down, the system falls back to PostgreSQL, slower but functional. Medium-term, PostgreSQL with pgvector: sessions, conversation turns, tool definitions, tool execution logs, and product embeddings (Voyage AI, 1024-dim, IVFFlat). Long-term, TimescaleDB, immutable: episodic memories in 7-day chunks, the session audit trail in 1-day chunks, and daily session stats as a continuous aggregate refreshed hourly.">
+</div>
 
 **Redis** (30-minute TTL): Session cache for sub-millisecond reads. If Redis goes down, fall back to PostgreSQL — slower, but functional.
 
@@ -706,7 +727,10 @@ The optimization path addresses both latency and cost:
 
 Evaluating an AI agent is not like evaluating a classifier. The agent's quality is a function of reasoning quality, tool selection, factual grounding, response clarity, and latency — measured across different time horizons.
 
-![Four-Layer Evaluation Framework](./images/08-evaluation-layers.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/from-rag-to-agents/08-evaluation-layers.svg" alt="Evaluation across time horizons. Layer 0, per commit: 436 unit and integration tests with LLM calls mocked. Layer 1, per request: an evaluation record in TimescaleDB. Layer 2, per session: thumbs up or down read through a calibration matrix of self-evaluation (at or above 0.75, or below) against human feedback; the blind spot is a high self-score with a human negative, and a surprise win is a low self-score with a human positive. Layer 3, per deploy: a golden dataset of 50+ scenarios that blocks the deploy if intent accuracy drops below 95% or any hallucination is found. Layer 4, daily: drift monitoring against a 30-day rolling baseline, alerting if the average reflection score drops more than 10%.">
+<img class="svg-dark" src="/images/blog/from-rag-to-agents/08-evaluation-layers-dark.svg" alt="Evaluation across time horizons. Layer 0, per commit: 436 unit and integration tests with LLM calls mocked. Layer 1, per request: an evaluation record in TimescaleDB. Layer 2, per session: thumbs up or down read through a calibration matrix of self-evaluation (at or above 0.75, or below) against human feedback; the blind spot is a high self-score with a human negative, and a surprise win is a low self-score with a human positive. Layer 3, per deploy: a golden dataset of 50+ scenarios that blocks the deploy if intent accuracy drops below 95% or any hallucination is found. Layer 4, daily: drift monitoring against a 30-day rolling baseline, alerting if the average reflection score drops more than 10%.">
+</div>
 
 ### Layer 0: Regression Prevention (Per Code Change)
 

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 630" width="860" height="630" role="img" aria-label="Measured across different time horizons" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b39dff"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter></defs>
+<rect width="860" height="630" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">Measured across different time horizons</text><text x="28" y="62" font-size="13" fill="#9b9b9b">Each layer runs on its own cadence, from every commit to a 30-day baseline.</text>
+<text x="28" y="110.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">CADENCE</text>
+<text x="160" y="110.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">LAYER AND MECHANISM</text>
+<text x="588" y="110.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">WHAT IT CATCHES OR GATES</text>
+<rect x="28" y="118" width="804" height="74" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<rect x="40" y="140" width="106" height="30" rx="15" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<text x="93" y="159.5" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Per commit</text>
+<text x="160" y="144.0" font-size="13.5" font-weight="800" fill="#f2f2f2" text-anchor="start">Layer 0 · Regression prevention</text>
+<text x="160" y="164.0" font-size="11" font-weight="400" fill="#d4d4d4" text-anchor="start">436 unit and integration tests; LLM calls mocked, zero API cost</text>
+<path d="M576,130 L576,180" fill="none" stroke="#3d3d3d" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="588" y="152.0" font-size="11.5" font-weight="600" fill="#9b9b9b" text-anchor="start">Catches broken logic, routing and</text><text x="588" y="166.9" font-size="11.5" font-weight="600" fill="#9b9b9b" text-anchor="start">contracts</text>
+<rect x="28" y="202" width="804" height="74" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<rect x="40" y="224" width="106" height="30" rx="15" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<text x="93" y="243.5" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Per request</text>
+<text x="160" y="228.0" font-size="13.5" font-weight="800" fill="#f2f2f2" text-anchor="start">Layer 1 · Online evaluation</text>
+<text x="160" y="248.0" font-size="11" font-weight="400" fill="#d4d4d4" text-anchor="start">Evaluation record in TimescaleDB: intent, confidence, reflection score, tools,</text><text x="160" y="262.3" font-size="11" font-weight="400" fill="#d4d4d4" text-anchor="start">steps, latency</text>
+<path d="M576,214 L576,264" fill="none" stroke="#3d3d3d" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="588" y="236.0" font-size="11.5" font-weight="600" fill="#9b9b9b" text-anchor="start">Feeds quality metrics</text>
+<rect x="28" y="286" width="804" height="116" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<rect x="40" y="329" width="106" height="30" rx="15" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<text x="93" y="348.5" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Per session</text>
+<text x="160" y="312.0" font-size="13.5" font-weight="800" fill="#f2f2f2" text-anchor="start">Layer 2 · Human feedback</text>
+<text x="160" y="332.0" font-size="11" font-weight="400" fill="#d4d4d4" text-anchor="start">Thumbs up/down, read through a calibration matrix against self-evaluation.</text><text x="160" y="346.3" font-size="11" font-weight="400" fill="#d4d4d4" text-anchor="start">The blind spot: the system thinks it is good, the human disagrees.</text>
+<path d="M576,298 L576,390" fill="none" stroke="#3d3d3d" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="698" y="306.0" font-size="10" font-weight="700" fill="#9b9b9b" text-anchor="middle">human +</text>
+<text x="778" y="306.0" font-size="10" font-weight="700" fill="#9b9b9b" text-anchor="middle">human −</text>
+<text x="652" y="333.0" font-size="10" font-weight="700" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">self ≥ 0.75</text>
+<text x="652" y="367.0" font-size="10" font-weight="700" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">self &lt; 0.75</text>
+<rect x="660" y="314" width="76" height="30" rx="6" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<text x="698" y="333.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="middle">Aligned</text>
+<rect x="740" y="314" width="76" height="30" rx="6" fill="#ff7b7b" stroke="none" stroke-width="1.25"/>
+<text x="778" y="333.0" font-size="10.5" font-weight="700" fill="#0b1220" text-anchor="middle">Blind spot</text>
+<rect x="660" y="348" width="76" height="30" rx="6" fill="#352a12" stroke="none" stroke-width="1.25"/>
+<text x="698" y="367.0" font-size="10.5" font-weight="700" fill="#f5b942" text-anchor="middle">Surprise win</text>
+<rect x="740" y="348" width="76" height="30" rx="6" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<text x="778" y="367.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="middle">Aligned</text>
+<rect x="28" y="412" width="804" height="74" rx="10" fill="#3a1c1c" stroke="#ff7b7b" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="40" y="434" width="106" height="30" rx="15" fill="#ff7b7b" stroke="none" stroke-width="1.25"/>
+<text x="93" y="453.5" font-size="11.5" font-weight="700" fill="#0b1220" text-anchor="middle">Per deploy</text>
+<text x="160" y="438.0" font-size="13.5" font-weight="800" fill="#f2f2f2" text-anchor="start">Layer 3 · Offline benchmark</text>
+<text x="160" y="458.0" font-size="11" font-weight="400" fill="#d4d4d4" text-anchor="start">Golden dataset of 50+ curated scenarios</text>
+<path d="M576,424 L576,474" fill="none" stroke="#3d3d3d" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="588" y="446.0" font-size="11.5" font-weight="600" fill="#ff7b7b" text-anchor="start">Blocks deploy: intent accuracy &lt; 95% or</text><text x="588" y="460.9" font-size="11.5" font-weight="600" fill="#ff7b7b" text-anchor="start">any hallucination</text>
+<rect x="28" y="496" width="804" height="74" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<rect x="40" y="518" width="106" height="30" rx="15" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<text x="93" y="537.5" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Daily</text>
+<text x="160" y="522.0" font-size="13.5" font-weight="800" fill="#f2f2f2" text-anchor="start">Layer 4 · Drift monitoring</text>
+<text x="160" y="542.0" font-size="11" font-weight="400" fill="#d4d4d4" text-anchor="start">Daily quality metrics against a 30-day rolling baseline</text>
+<path d="M576,508 L576,558" fill="none" stroke="#3d3d3d" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="588" y="530.0" font-size="11.5" font-weight="600" fill="#9b9b9b" text-anchor="start">Alerts if average reflection score drops</text><text x="588" y="545.0" font-size="11.5" font-weight="600" fill="#9b9b9b" text-anchor="start">&gt; 10%</text>
+<text x="28" y="594.0" font-size="11.5" font-weight="400" fill="#9b9b9b" text-anchor="start">Fastest feedback at the top; slowest at the bottom.</text>
+</svg>

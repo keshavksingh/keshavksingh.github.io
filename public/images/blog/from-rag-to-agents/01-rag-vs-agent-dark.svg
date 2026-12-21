@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 580" width="860" height="580" role="img" aria-label="Retrieval alone is not enough" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b39dff"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter><style>
+.flow { stroke-dasharray: 7 6; animation: kflow 1.1s linear infinite; }
+.flow-slow { stroke-dasharray: 6 6; animation: kflow 1.9s linear infinite; }
+@keyframes kflow { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { .flow, .flow-slow { animation: none; } }</style></defs>
+<rect width="860" height="580" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">Retrieval alone is not enough</text><text x="28" y="62" font-size="13" fill="#9b9b9b">An agent answers a broader question: figure out what to do, do it, verify the result, and improve over time.</text>
+<text x="28" y="104.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">RAG · A SINGLE RETRIEVAL-AND-GENERATE PASS</text>
+<rect x="28" y="116" width="181.5" height="44" rx="9" fill="#222222" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="118.75" y="142.5" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">User query</text>
+<path d="M212.5,138 L232.5,138" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="235.5" y="116" width="181.5" height="44" rx="9" fill="#222222" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="326.25" y="142.5" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Retrieve documents</text>
+<path d="M420,138 L440,138" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="443" y="116" width="181.5" height="44" rx="9" fill="#222222" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="533.75" y="142.5" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Augment prompt</text>
+<path d="M627.5,138 L647.5,138" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="650.5" y="116" width="181.5" height="44" rx="9" fill="#222222" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="741.25" y="142.5" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Generate response</text>
+<rect x="20" y="190" width="820" height="306" rx="14" fill="#1d2330" stroke="#6aa8ff" stroke-width="1.25"/>
+<text x="38" y="216.0" font-size="10.5" font-weight="700" fill="#6aa8ff" text-anchor="start" letter-spacing="0.8">AGENT · DECIDE, ACT, VERIFY, IMPROVE</text>
+<rect x="38" y="230" width="142.4" height="54" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="109.2" y="250.0" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">User query</text>
+<text x="109.2" y="266.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">with session context</text>
+<path d="M183.4,257 L195.4,257" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="198.4" y="230" width="142.4" height="54" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="269.6" y="250.0" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Guardrails</text>
+<text x="269.6" y="266.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">PII + injection</text>
+<path d="M343.8,257 L355.8,257" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="358.8" y="230" width="142.4" height="54" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="430" y="250.0" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Query rewrite</text>
+<text x="430" y="266.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">resolve pronouns</text>
+<path d="M504.20000000000005,257 L516.2,257" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="519.2" y="230" width="142.4" height="54" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="590.4000000000001" y="250.0" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Intent classify</text>
+<text x="590.4000000000001" y="266.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">9 intents</text>
+<path d="M664.6,257 L676.6,257" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="679.6" y="230" width="142.4" height="54" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="750.8000000000001" y="250.0" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Planning</text>
+<text x="750.8000000000001" y="266.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">sub-goals</text>
+<rect x="38" y="330" width="240" height="100" rx="12" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.75" filter="url(#sh)"/>
+<text x="52" y="348.0" font-size="10.5" font-weight="700" fill="#6aa8ff" text-anchor="start" letter-spacing="0.8">THE LOOP RAG LACKS</text>
+<rect x="50" y="360" width="100" height="54" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="100" y="380.0" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">ReACT</text>
+<text x="100" y="396.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">reasoning</text>
+<rect x="166" y="360" width="100" height="54" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="216" y="380.0" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Tool</text>
+<text x="216" y="396.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">execution</text>
+<path d="M153,379 L163,379" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M163,395 L153,395" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M750.8000000000001,287 L750.8,299.0 Q750.8000000000001,307 742.8,307.0 L166.0,307.0 Q158,307 158.0,315.0 L158,327" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M281,380 L293,380" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="296" y="353" width="118" height="54" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="355" y="373.0" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle">Response</text><text x="355" y="387.4" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle">framing</text>
+<text x="355" y="402.8" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">polish for the user</text>
+<path d="M417,380 L429,380" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="432" y="353" width="118" height="54" rx="9" fill="#272042" stroke="#b39dff" stroke-width="1.5" filter="url(#sh)"/>
+<text x="491" y="373.0" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle">Reflection</text>
+<text x="491" y="388.4" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">score + refine</text>
+<path d="M553,380 L565,380" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="568" y="353" width="118" height="54" rx="9" fill="#16301f" stroke="#5ad98a" stroke-width="1.5" filter="url(#sh)"/>
+<text x="627" y="373.0" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle">Reflexion</text>
+<text x="627" y="388.4" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">learn for next time</text>
+<path d="M689,380 L701,380" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="704" y="353" width="118" height="54" rx="9" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="763" y="373.0" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle">Delivery</text>
+<text x="763" y="388.4" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="middle">stream to client</text>
+<path d="M627,410 L627.0,462.0 Q627,470 619.0,470.0 L108.0,470.0 Q100,470 100.0,462.0 L100,417" fill="none" stroke="#5ad98a" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+<rect x="261.2" y="459.5" width="204.6" height="19" rx="9.5" fill="#1d2330"/>
+<text x="363.5" y="474" font-size="11" font-weight="600" fill="#5ad98a" text-anchor="middle">Insights carried into the next query</text>
+<text x="28" y="526.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">WHAT THE AGENT ADDS</text>
+<rect x="28" y="536" width="87.3" height="22" rx="11" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="71.6" y="550.96" font-size="11" font-weight="500" fill="#6aa8ff" text-anchor="middle">Tool selection</text>
+<rect x="121.25195" y="536" width="129.6" height="22" rx="11" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="186.0" y="550.96" font-size="11" font-weight="500" fill="#6aa8ff" text-anchor="middle">ReACT self-correction</text>
+<rect x="256.84619999999995" y="536" width="115.2" height="22" rx="11" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="314.4" y="550.96" font-size="11" font-weight="500" fill="#6aa8ff" text-anchor="middle">Planning + iteration</text>
+<rect x="378.03759999999994" y="536" width="67.4" height="22" rx="11" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="411.7" y="550.96" font-size="11" font-weight="500" fill="#6aa8ff" text-anchor="middle">Reflection</text>
+<rect x="451.3888999999999" y="536" width="64.1" height="22" rx="11" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="483.5" y="550.96" font-size="11" font-weight="500" fill="#6aa8ff" text-anchor="middle">Reflexion</text>
+<rect x="521.5292999999999" y="536" width="69.3" height="22" rx="11" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="556.2" y="550.96" font-size="11" font-weight="500" fill="#6aa8ff" text-anchor="middle">Guardrails</text>
+<rect x="596.7978999999999" y="536" width="116.8" height="22" rx="11" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="655.2" y="550.96" font-size="11" font-weight="500" fill="#6aa8ff" text-anchor="middle">Per-request metrics</text>
+</svg>
