@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" width="860" height="560" role="img" aria-label="Instant preview, background spill" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#64748b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#2563eb"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#15803d"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#c62828"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b45309"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6d28d9"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#0f172a"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b6c1cf"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.07"/></filter><style>
+.flow { stroke-dasharray: 7 6; animation: kflow 1.1s linear infinite; }
+.flow-slow { stroke-dasharray: 6 6; animation: kflow 1.9s linear infinite; }
+@keyframes kflow { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { .flow, .flow-slow { animation: none; } }</style></defs>
+<rect width="860" height="560" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">Instant preview, background spill</text><text x="28" y="62" font-size="13" fill="#64748b">Results up to 100K rows return inline. Anything larger is written to the user's own storage.</text>
+<rect x="28" y="104" width="150" height="56" rx="9" fill="#f8fafc" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="103" y="129.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">Submit SQL</text>
+<text x="103" y="145.0" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">via Spark Connect</text>
+<rect x="204" y="104" width="170" height="56" rx="9" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="289" y="129.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">collect(100,001)</text>
+<text x="289" y="145.0" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">one row past the limit</text>
+<path d="M180,132 L201,132" fill="none" stroke="#2563eb" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<polygon points="480,100 555,132 480,164 405,132" fill="#fdf3e1" stroke="#b45309" stroke-width="1.25" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="480" y="136.3" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">&gt; 100K rows?</text>
+<path d="M376,132 L402,132" fill="none" stroke="#2563eb" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="640" y="104" width="192" height="56" rx="9" fill="#e7f7ec" stroke="#15803d" stroke-width="1.5" filter="url(#sh)"/>
+<text x="736" y="129.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">Return all rows</text>
+<text x="736" y="145.0" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">straight to the browser</text>
+<path d="M557,132 L637,132" fill="none" stroke="#15803d" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+<rect x="584.8" y="110.0" width="25.5" height="18.5" rx="9.25" fill="#ffffff"/>
+<text x="597.5" y="124" font-size="10.5" font-weight="600" fill="#15803d" text-anchor="middle">no</text>
+<rect x="28" y="208" width="804" height="140" rx="12" fill="#fdf3e1" stroke="#b45309" stroke-width="1.25"/>
+<text x="44" y="230.0" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="start" letter-spacing="0.8">SPILL PATH · IN THE BACKGROUND</text>
+<path d="M480,165 L480,205" fill="none" stroke="#b45309" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-amber)"/>
+<rect x="488.0" y="176.0" width="30.4" height="18.5" rx="9.25" fill="#ffffff"/>
+<text x="503.2" y="190" font-size="10.5" font-weight="600" fill="#b45309" text-anchor="middle">yes</text>
+<rect x="44" y="248" width="179.5" height="76" rx="9" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="133.75" y="283.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">100K preview</text>
+<text x="133.75" y="299.0" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">shown now + "full export</text><text x="133.75" y="312.6" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">available"</text>
+<rect x="241.5" y="248" width="179.5" height="76" rx="9" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="331.25" y="283.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">ref_count++</text>
+<text x="331.25" y="299.0" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">keeps credentials alive</text>
+<path d="M225.5,286 L238.5,286" fill="none" stroke="#b45309" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-amber)"/>
+<rect x="439" y="248" width="179.5" height="76" rx="9" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="528.75" y="283.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">Preflight</text>
+<text x="528.75" y="299.0" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">create and delete .write_test</text>
+<path d="M423,286 L436,286" fill="none" stroke="#b45309" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-amber)"/>
+<rect x="636.5" y="248" width="179.5" height="76" rx="9" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="726.25" y="283.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">Celery worker</text>
+<text x="726.25" y="299.0" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">Delta overwrite, user's creds</text>
+<path d="M620.5,286 L633.5,286" fill="none" stroke="#b45309" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-amber)"/>
+<rect x="28" y="384" width="804" height="150" rx="14" fill="#e7f7ec" stroke="#15803d" stroke-width="1.75" stroke-dasharray="7 4"/>
+<text x="44" y="406.0" font-size="10.5" font-weight="700" fill="#15803d" text-anchor="start" letter-spacing="0.8">USER'S OWN STORAGE · THE GOVERNANCE BOUNDARY</text>
+<rect x="636.5" y="424" width="179.5" height="76" rx="9" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="726.25" y="459.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">Delta table</text>
+<text x="726.25" y="475.0" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">user's ADLS, S3 or GCS path</text>
+<path d="M726.25,326 L726.25,421" fill="none" stroke="#15803d" stroke-width="1.75" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+<text x="241.5" y="434.0" font-size="10.5" font-weight="700" fill="#15803d" text-anchor="start">PyArrow streaming read · no Spark needed</text>
+<rect x="241.5" y="446" width="82" height="44" rx="6" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<path d="M309.5,446 L323.5,460" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-linejoin="round"/>
+<text x="282.5" y="473.0" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Page 1</text>
+<rect x="335.5" y="446" width="82" height="44" rx="6" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<path d="M403.5,446 L417.5,460" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-linejoin="round"/>
+<text x="376.5" y="473.0" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Page 2</text>
+<rect x="429.5" y="446" width="82" height="44" rx="6" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<path d="M497.5,446 L511.5,460" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-linejoin="round"/>
+<text x="470.5" y="473.0" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Page N</text>
+<path d="M633.5,462 L517.5,462" fill="none" stroke="#15803d" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="44" y="424" width="179.5" height="76" rx="9" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="133.75" y="459.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">ref_count--</text>
+<text x="133.75" y="475.0" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">delete creds when the last page</text><text x="133.75" y="488.6" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">is served</text>
+<path d="M238.5,468 L226.5,468" fill="none" stroke="#15803d" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+<text x="44" y="522.0" font-size="11.5" font-weight="700" fill="#15803d" text-anchor="start">The data never leaves the user's governance boundary.</text>
+</svg>
