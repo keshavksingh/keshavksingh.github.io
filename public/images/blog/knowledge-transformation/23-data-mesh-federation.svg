@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 534" width="860" height="534" role="img" aria-label="Federated ownership, unified governance" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#64748b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#2563eb"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#15803d"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#c62828"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b45309"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6d28d9"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#0f172a"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b6c1cf"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.07"/></filter><style>
+.flow { stroke-dasharray: 7 6; animation: kflow 1.1s linear infinite; }
+.flow-slow { stroke-dasharray: 6 6; animation: kflow 1.9s linear infinite; }
+@keyframes kflow { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { .flow, .flow-slow { animation: none; } }</style></defs>
+<rect width="860" height="534" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">Federated ownership, unified governance</text><text x="28" y="62" font-size="13" fill="#64748b">The Context Control Plane does not replace data mesh. It extends it into the agentic era.</text>
+<text x="28" y="100.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">DOMAIN-OWNED DATA PRODUCTS</text>
+<rect x="28" y="112" width="220" height="112" rx="12" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="44" y="136.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">SALES DOMAIN</text>
+<text x="44" y="158.0" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">Customer 360</text>
+<rect x="44" y="170" width="95.7" height="21" rx="10.5" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<text x="91.8" y="184.28" font-size="10.5" font-weight="500" fill="#334155" text-anchor="middle">Metadata Graph</text>
+<rect x="144.66665" y="170" width="88.9" height="21" rx="10.5" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<text x="189.1" y="184.28" font-size="10.5" font-weight="500" fill="#334155" text-anchor="middle">Lineage Graph</text>
+<rect x="44" y="196" width="96.3" height="21" rx="10.5" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="92.1" y="210.28" font-size="10.5" font-weight="500" fill="#2563eb" text-anchor="middle">Context contract</text>
+<path d="M251,168 L292.0,168.0 Q300,168 300.0,176.0 L300.0,240.0 Q300,248 308.0,248.0 L356,248" fill="none" stroke="#2563eb" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="28" y="238" width="220" height="112" rx="12" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="44" y="262.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">FINANCE DOMAIN</text>
+<text x="44" y="284.0" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">Revenue metrics</text>
+<rect x="44" y="296" width="95.7" height="21" rx="10.5" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<text x="91.8" y="310.28" font-size="10.5" font-weight="500" fill="#334155" text-anchor="middle">Metadata Graph</text>
+<rect x="144.66665" y="296" width="88.9" height="21" rx="10.5" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<text x="189.1" y="310.28" font-size="10.5" font-weight="500" fill="#334155" text-anchor="middle">Lineage Graph</text>
+<rect x="44" y="322" width="96.3" height="21" rx="10.5" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="92.1" y="336.28" font-size="10.5" font-weight="500" fill="#2563eb" text-anchor="middle">Context contract</text>
+<path d="M251,294 L292.0,294.0 Q300,294 300.0,286.0 L300.0,256.0 Q300,248 308.0,248.0 L356,248" fill="none" stroke="#2563eb" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="28" y="364" width="220" height="112" rx="12" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="44" y="388.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">RISK DOMAIN</text>
+<text x="44" y="410.0" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">Credit scores</text>
+<rect x="44" y="422" width="95.7" height="21" rx="10.5" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<text x="91.8" y="436.28" font-size="10.5" font-weight="500" fill="#334155" text-anchor="middle">Metadata Graph</text>
+<rect x="144.66665" y="422" width="88.9" height="21" rx="10.5" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<text x="189.1" y="436.28" font-size="10.5" font-weight="500" fill="#334155" text-anchor="middle">Lineage Graph</text>
+<rect x="44" y="448" width="96.3" height="21" rx="10.5" fill="#e8f0fe" stroke="#2563eb" stroke-width="1"/>
+<text x="92.1" y="462.28" font-size="10.5" font-weight="500" fill="#2563eb" text-anchor="middle">Context contract</text>
+<path d="M251,420 L292.0,420.0 Q300,420 300.0,412.0 L300.0,256.0 Q300,248 308.0,248.0 L356,248" fill="none" stroke="#2563eb" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="360" y="196" width="196" height="104" rx="12" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.75" filter="url(#sh)"/>
+<text x="458" y="224.0" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle" letter-spacing="0.8">CROSS-DOMAIN POLICY</text>
+<text x="458" y="252.0" font-size="18" font-weight="800" fill="#0f172a" text-anchor="middle">Context Broker</text>
+<text x="458" y="276.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">at assembly time</text>
+<path d="M458,303 L458,337" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)" marker-start="url(#ah-accent)"/>
+<rect x="326" y="340" width="264" height="92" rx="12" fill="#f8fafc" stroke="#d5dce6" stroke-width="1.25"/>
+<text x="342" y="364.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">FEDERATED, CENTRALLY RECONCILED</text>
+<rect x="342" y="374" width="138.0" height="22" rx="11" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<text x="411.0" y="388.96" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">Federated Policy Graph</text>
+<rect x="342" y="402" width="155.3" height="22" rx="11" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<text x="419.7" y="416.96" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">Federated Semantic Graph</text>
+<path d="M559,248 L678,248" fill="none" stroke="#2563eb" stroke-width="1.75" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<rect x="682" y="208" width="150" height="80" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="757" y="252.4" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">AI agent</text>
+<text x="619" y="226.0" font-size="11" font-weight="600" fill="#2563eb" text-anchor="middle">Cross-domain</text>
+<text x="619" y="240.0" font-size="11" font-weight="600" fill="#2563eb" text-anchor="middle">governed context</text>
+<rect x="28" y="482" width="804" height="36" rx="8" fill="#f3f7ff" stroke="none" stroke-width="1.25"/>
+<text x="430" y="505.0" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">The broker applies the union of applicable policies and assembles only the intersection of what all domains authorize.</text>
+</svg>

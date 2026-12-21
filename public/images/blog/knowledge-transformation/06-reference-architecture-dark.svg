@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 676" width="860" height="676" role="img" aria-label="Context Control Plane: reference architecture" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b39dff"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter><style>
+.flow { stroke-dasharray: 7 6; animation: kflow 1.1s linear infinite; }
+.flow-slow { stroke-dasharray: 6 6; animation: kflow 1.9s linear infinite; }
+@keyframes kflow { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { .flow, .flow-slow { animation: none; } }</style></defs>
+<rect width="860" height="676" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">Context Control Plane: reference architecture</text><text x="28" y="62" font-size="13" fill="#9b9b9b">The most critical component is what sits in front of the graphs: the Context Broker.</text>
+<rect x="28" y="88" width="804" height="62" rx="12" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="48" y="114.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">HUMAN USERS</text>
+<rect x="48" y="122" width="59.6" height="21" rx="10.5" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="1"/>
+<text x="77.8" y="136.46" font-size="11" font-weight="500" fill="#d4d4d4" text-anchor="middle">Analysts</text>
+<rect x="113.64745" y="122" width="71.8" height="21" rx="10.5" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="1"/>
+<text x="149.6" y="136.46" font-size="11" font-weight="500" fill="#d4d4d4" text-anchor="middle">Executives</text>
+<rect x="191.4917" y="122" width="91.1" height="21" rx="10.5" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="1"/>
+<text x="237.0" y="136.46" font-size="11" font-weight="500" fill="#d4d4d4" text-anchor="middle">Data scientists</text>
+<path d="M210,152 L210,178" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<rect x="28" y="180" width="804" height="62" rx="12" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="48" y="206.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">AGENTS AND COPILOTS</text>
+<rect x="48" y="214" width="118.7" height="21" rx="10.5" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="1"/>
+<text x="107.4" y="228.46" font-size="11" font-weight="500" fill="#d4d4d4" text-anchor="middle">Autonomous agents</text>
+<rect x="172.72570000000002" y="214" width="68.6" height="21" rx="10.5" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="1"/>
+<text x="207.0" y="228.46" font-size="11" font-weight="500" fill="#d4d4d4" text-anchor="middle">Assistants</text>
+<rect x="247.35905000000002" y="214" width="69.3" height="21" rx="10.5" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="1"/>
+<text x="282.0" y="228.46" font-size="11" font-weight="500" fill="#d4d4d4" text-anchor="middle">Workflows</text>
+<rect x="28" y="314" width="804" height="220" rx="14" fill="#1d2330" stroke="#6aa8ff" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="658.6" y="299.0" width="138.8" height="19.5" rx="9.75" fill="#1a1a1a"/>
+<text x="728.0" y="314" font-size="11.5" font-weight="600" fill="#6aa8ff" text-anchor="middle">Context Control Plane</text>
+<path d="M164,244 L164,331" fill="none" stroke="#9b9b9b" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<path d="M256,331 L256,246" fill="none" stroke="#6aa8ff" stroke-width="1.75" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="152" y="284.0" font-size="11" font-weight="600" fill="#9b9b9b" text-anchor="end">Request</text>
+<text x="268" y="284.0" font-size="11" font-weight="600" fill="#6aa8ff" text-anchor="start">Governed context</text>
+<rect x="50" y="334" width="320" height="180" rx="12" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.75" filter="url(#sh)"/>
+<text x="68" y="362.0" font-size="10.5" font-weight="700" fill="#6aa8ff" text-anchor="start" letter-spacing="0.8">FRONT DOOR</text>
+<text x="68" y="388.0" font-size="18" font-weight="800" fill="#f2f2f2" text-anchor="start">Context Broker</text>
+<text x="68" y="410.0" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">Agents do not query enterprise systems directly. The</text><text x="68" y="426.1" font-size="11.5" font-weight="400" fill="#d4d4d4" text-anchor="start">broker assembles their context.</text>
+<rect x="68" y="444" width="84.7" height="22" rx="11" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="110.3" y="458.96" font-size="11" font-weight="500" fill="#6aa8ff" text-anchor="middle">Policy engine</text>
+<rect x="158.68785000000003" y="444" width="102.0" height="22" rx="11" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="209.7" y="458.96" font-size="11" font-weight="500" fill="#6aa8ff" text-anchor="middle">Semantic engine</text>
+<rect x="266.71225000000004" y="444" width="80.2" height="22" rx="11" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="306.8" y="458.96" font-size="11" font-weight="500" fill="#6aa8ff" text-anchor="middle">Trust engine</text>
+<rect x="434" y="334" width="376" height="180" rx="12" fill="#242424" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="452" y="362.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">SIX GRAPHS</text>
+<rect x="452" y="376" width="164" height="34" rx="10" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="534" y="396.4" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Data Graph</text>
+<rect x="628" y="376" width="164" height="34" rx="10" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="710" y="396.4" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Metadata Graph</text>
+<rect x="452" y="418" width="164" height="34" rx="10" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="534" y="438.4" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Policy Graph</text>
+<rect x="628" y="418" width="164" height="34" rx="10" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="710" y="438.4" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Lineage Graph</text>
+<rect x="452" y="460" width="164" height="34" rx="10" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="534" y="480.4" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Semantic Graph</text>
+<rect x="628" y="460" width="164" height="34" rx="10" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="710" y="480.4" font-size="11.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Regulatory Graph</text>
+<path d="M374,424 L430,424" fill="none" stroke="#6aa8ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)" marker-start="url(#ah-accent)"/>
+<rect x="372.3" y="393.5" width="59.5" height="19" rx="9.5" fill="#1d2330"/>
+<text x="402.0" y="408" font-size="11" font-weight="600" fill="#6aa8ff" text-anchor="middle">consults</text>
+<path d="M210,516 L210,574" fill="none" stroke="#6aa8ff" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)" marker-start="url(#ah-accent)"/>
+<rect x="243.9" y="539.5" width="60.2" height="19" rx="9.5" fill="#1a1a1a"/>
+<text x="274.0" y="554" font-size="11" font-weight="600" fill="#6aa8ff" text-anchor="middle">retrieves</text>
+<rect x="28" y="576" width="804" height="62" rx="12" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="48" y="602.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start" letter-spacing="0.8">ENTERPRISE SYSTEMS</text>
+<rect x="48" y="610" width="39.1" height="21" rx="10.5" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="1"/>
+<text x="67.6" y="624.46" font-size="11" font-weight="500" fill="#d4d4d4" text-anchor="middle">SAP</text>
+<rect x="93.11155" y="610" width="69.3" height="21" rx="10.5" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="1"/>
+<text x="127.8" y="624.46" font-size="11" font-weight="500" fill="#d4d4d4" text-anchor="middle">Snowflake</text>
+<rect x="168.39170000000001" y="610" width="64.1" height="21" rx="10.5" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="1"/>
+<text x="200.5" y="624.46" font-size="11" font-weight="500" fill="#d4d4d4" text-anchor="middle">BigQuery</text>
+<rect x="238.5321" y="610" width="70.6" height="21" rx="10.5" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="1"/>
+<text x="273.8" y="624.46" font-size="11" font-weight="500" fill="#d4d4d4" text-anchor="middle">Salesforce</text>
+<rect x="315.09430000000003" y="610" width="70.6" height="21" rx="10.5" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="1"/>
+<text x="350.4" y="624.46" font-size="11" font-weight="500" fill="#d4d4d4" text-anchor="middle">Databricks</text>
+<rect x="391.64495" y="610" width="122.6" height="21" rx="10.5" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="1"/>
+<text x="452.9" y="624.46" font-size="11" font-weight="500" fill="#d4d4d4" text-anchor="middle">APIs and documents</text>
+</svg>

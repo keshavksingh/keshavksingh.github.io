@@ -118,7 +118,10 @@ The minimum viable CCP is not all six graphs fully materialized. It is:
 
 Start narrow. Prove the architecture. Then expand.
 
-![01 Phased Roadmap](./images/01-phased-roadmap.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/01-phased-roadmap.svg" alt="A sequenced transformation in four phases. Phase 1, Foundation: data ownership and stewardship, business glossary standardization, automated data quality baselines; unsexy but non-negotiable. Phase 2, Structure: Metadata Graph unification, Policy Graph codification, lineage automation. Phase 3, Semantics: Semantic Graph and ontologies, entity resolution across systems, certified metrics layer. Phase 4, Context: Context Broker MVP, Regulatory Graph integration, runtime governance and observability. The minimum viable CCP is a Metadata Graph, a Policy Graph and a Context Broker for a single high-value agent use case.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/01-phased-roadmap-dark.svg" alt="A sequenced transformation in four phases. Phase 1, Foundation: data ownership and stewardship, business glossary standardization, automated data quality baselines; unsexy but non-negotiable. Phase 2, Structure: Metadata Graph unification, Policy Graph codification, lineage automation. Phase 3, Semantics: Semantic Graph and ontologies, entity resolution across systems, certified metrics layer. Phase 4, Context: Context Broker MVP, Regulatory Graph integration, runtime governance and observability. The minimum viable CCP is a Metadata Graph, a Policy Graph and a Context Broker for a single high-value agent use case.">
+</div>
 
 **Phase 1 is unsexy but non-negotiable.** Without ownership, you cannot assign stewardship to graph nodes. Without a glossary, the Semantic Graph has no vocabulary. Without quality baselines, every context the broker assembles is suspect.
 
@@ -147,7 +150,10 @@ In agentic systems, governance must occur **during** reasoning — a runtime par
 
 This requires an entirely different architecture.
 
-![02 Traditional Vs Agentic Governance](./images/02-traditional-vs-agentic-governance.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/02-traditional-vs-agentic-governance.svg" alt="From gatekeeper to runtime participant. Traditional governance runs before reasoning: human user, data asset, access decision, allowed or denied. Agentic governance runs during reasoning: human user, AI agent, context assembly, runtime governance, reasoning, action.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/02-traditional-vs-agentic-governance-dark.svg" alt="From gatekeeper to runtime participant. Traditional governance runs before reasoning: human user, data asset, access decision, allowed or denied. Agentic governance runs during reasoning: human user, AI agent, context assembly, runtime governance, reasoning, action.">
+</div>
 
 The architectural difference is stark when reduced to its essence:
 
@@ -172,7 +178,10 @@ But Google is not alone. The convergence of Collibra's governance platform, Atla
 
 This layer sits between enterprise systems and AI agents. Its purpose is not simply to locate information. Its purpose is to provide **trusted understanding**.
 
-![03 Enterprise Context Layer](./images/03-enterprise-context-layer.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/03-enterprise-context-layer.svg" alt="The Enterprise Context Layer sits between AI agents and copilots above and enterprise systems such as SAP, Snowflake, BigQuery and Salesforce below. Agents request context and receive governed context. The layer holds enterprise metadata, business semantics, data lineage, governance policies, data quality signals, ownership and stewardship, business glossaries, security controls, operational knowledge and usage patterns.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/03-enterprise-context-layer-dark.svg" alt="The Enterprise Context Layer sits between AI agents and copilots above and enterprise systems such as SAP, Snowflake, BigQuery and Salesforce below. Agents request context and receive governed context. The layer holds enterprise metadata, business semantics, data lineage, governance policies, data quality signals, ownership and stewardship, business glossaries, security controls, operational knowledge and usage patterns.">
+</div>
 
 Together, these elements form an **Enterprise Context Graph** — not a catalog, not a warehouse, not a vector database — but a governed representation of enterprise knowledge.
 
@@ -184,7 +193,10 @@ The Enterprise Context Layer is the *what* — the conceptual capability. The ne
 
 Most organizations think of a knowledge graph as a single monolithic construct. In practice, agentic governance requires **six interconnected graphs**, each answering a fundamentally different question.
 
-![04 Six Graphs](./images/04-six-graphs.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/04-six-graphs.svg" alt="Six graphs, six questions, connected in a cycle. Data Graph, what exists, is described by the Metadata Graph, what do we know about our data. Metadata is constrained by the Policy Graph, what is allowed. Policy is audited via the Lineage Graph, where did this come from. Lineage is interpreted through the Semantic Graph, what does this mean. Semantic is governed by the Regulatory Graph, which regulations apply. Regulatory applies to the Data Graph.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/04-six-graphs-dark.svg" alt="Six graphs, six questions, connected in a cycle. Data Graph, what exists, is described by the Metadata Graph, what do we know about our data. Metadata is constrained by the Policy Graph, what is allowed. Policy is audited via the Lineage Graph, where did this come from. Lineage is interpreted through the Semantic Graph, what does this mean. Semantic is governed by the Regulatory Graph, which regulations apply. Regulatory applies to the Data Graph.">
+</div>
 
 | Graph                | Core Question                     | What It Models                                                        | Relationship to Next Graph | Why This Dependency Exists                                                                                          |
 | -------------------- | --------------------------------- | --------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -201,7 +213,10 @@ Together, these six graphs create something far more powerful than a catalog. Th
 
 No organization builds all six graphs simultaneously. The dependency chain dictates the sequence:
 
-![05 Graph Build Order](./images/05-graph-build-order.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/05-graph-build-order.svg" alt="Build order for the six graphs. 1, Metadata: start here, you cannot govern what you cannot describe. 2, Policy, constrained by Metadata. 3, Lineage, which audits Policy. 4, Data, modelled from Metadata once identity resolution is viable. 5, Semantic, which interprets Lineage and resolves Data. 6, Regulatory, the capstone, mapped from Semantic and enforced from Policy. Building the Semantic or Regulatory Graph first produces a beautiful ontology connected to unreliable metadata.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/05-graph-build-order-dark.svg" alt="Build order for the six graphs. 1, Metadata: start here, you cannot govern what you cannot describe. 2, Policy, constrained by Metadata. 3, Lineage, which audits Policy. 4, Data, modelled from Metadata once identity resolution is viable. 5, Semantic, which interprets Lineage and resolves Data. 6, Regulatory, the capstone, mapped from Semantic and enforced from Policy. Building the Semantic or Regulatory Graph first produces a beautiful ontology connected to unreliable metadata.">
+</div>
 
 **Start with the Metadata Graph.** You cannot govern what you cannot describe. Then codify policies against those described assets. Add lineage to verify trust. Only then do entity resolution and semantic enrichment become meaningful — and only after all of these foundations exist can the Regulatory Graph reliably map obligations to the right data, through the right policies, with auditable provenance.
 
@@ -224,7 +239,10 @@ Just as Kubernetes became the control plane for cloud-native infrastructure, the
 
 ### Reference Architecture
 
-![06 Reference Architecture](./images/06-reference-architecture.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/06-reference-architecture.svg" alt="Context Control Plane reference architecture. Human users (analysts, executives, data scientists) work through agents and copilots. Every agent request enters the Context Broker, the front door of the Context Control Plane, with a policy engine, semantic engine and trust engine, and the broker returns governed context to the agent. The broker consults the six graphs and retrieves from enterprise systems: SAP, Snowflake, BigQuery, Salesforce, Databricks, APIs and documents.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/06-reference-architecture-dark.svg" alt="Context Control Plane reference architecture. Human users (analysts, executives, data scientists) work through agents and copilots. Every agent request enters the Context Broker, the front door of the Context Control Plane, with a policy engine, semantic engine and trust engine, and the broker returns governed context to the agent. The broker consults the six graphs and retrieves from enterprise systems: SAP, Snowflake, BigQuery, Salesforce, Databricks, APIs and documents.">
+</div>
 
 ### Centralized vs. Federated: The Multi-Cloud Reality
 
@@ -234,7 +252,10 @@ Real enterprises do not live in a single cloud. They span AWS, Azure, GCP, on-pr
 
 The answer is **federated with centralized policy**.
 
-![07 Federated Multi Cloud](./images/07-federated-multi-cloud.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/07-federated-multi-cloud.svg" alt="Federated with centralized policy. A central policy plane holds the Policy, Regulatory and Semantic Graphs and syncs policy to a Context Broker in each of the AWS, Azure and GCP regions. Each region keeps its own local Metadata, Lineage and Data Graphs. The three brokers are connected by federated query, so context spanning Snowflake on AWS and BigQuery on GCP is assembled with each broker applying local data governance while enforcing shared policy.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/07-federated-multi-cloud-dark.svg" alt="Federated with centralized policy. A central policy plane holds the Policy, Regulatory and Semantic Graphs and syncs policy to a Context Broker in each of the AWS, Azure and GCP regions. Each region keeps its own local Metadata, Lineage and Data Graphs. The three brokers are connected by federated query, so context spanning Snowflake on AWS and BigQuery on GCP is assembled with each broker applying local data governance while enforcing shared policy.">
+</div>
 
 **Policy, semantics, and regulatory rules are global** — they do not change because data lives in AWS vs. Azure. These are centrally managed and synchronized to regional brokers.
 
@@ -250,7 +271,10 @@ A Context Broker acts as a **governance runtime** for AI systems. Rather than al
 
 For every request, the broker evaluates:
 
-![08 Context Broker Pipeline](./images/08-context-broker-pipeline.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/08-context-broker-pipeline.svg" alt="What the Context Broker evaluates on every request: 1, who is asking; 2, which agent is acting; 3, what task is being performed; 4, which policies apply; 5, what information is relevant; 6, which sources are trusted; 7, what actions are permitted. The output is governed context: trusted, scoped and policy-compliant, a temporary, task-specific, policy-aware view of the enterprise.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/08-context-broker-pipeline-dark.svg" alt="What the Context Broker evaluates on every request: 1, who is asking; 2, which agent is acting; 3, what task is being performed; 4, which policies apply; 5, what information is relevant; 6, which sources are trusted; 7, what actions are permitted. The output is governed context: trusted, scoped and policy-compliant, a temporary, task-specific, policy-aware view of the enterprise.">
+</div>
 
 The output is not raw data. The output is **governed context** — the foundation for trustworthy reasoning.
 
@@ -262,7 +286,10 @@ No architectural vision exists in isolation. The Context Control Plane converges
 
 ### The Emerging Protocol Stack
 
-![09 Protocol Ecosystem](./images/09-protocol-ecosystem.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/09-protocol-ecosystem.svg" alt="Protocols define the plumbing; the control plane defines the governance. MCP, the Model Context Protocol from Anthropic, covers how agents access tools and data, and its context requests flow through the Context Broker. A2A, the Agent-to-Agent Protocol from Google, covers how agents collaborate, and inter-agent context is governed by the broker. Tool use and function calling, from OpenAI, Google and Anthropic, covers how agents execute actions, and action permissions are evaluated by the broker. The result is governed, auditable, policy-compliant agent operations.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/09-protocol-ecosystem-dark.svg" alt="Protocols define the plumbing; the control plane defines the governance. MCP, the Model Context Protocol from Anthropic, covers how agents access tools and data, and its context requests flow through the Context Broker. A2A, the Agent-to-Agent Protocol from Google, covers how agents collaborate, and inter-agent context is governed by the broker. Tool use and function calling, from OpenAI, Google and Anthropic, covers how agents execute actions, and action permissions are evaluated by the broker. The result is governed, auditable, policy-compliant agent operations.">
+</div>
 
 **Model Context Protocol (MCP)** standardizes how agents connect to data sources and tools — but it says nothing about _governance_. An MCP server exposes enterprise data to any agent with a connection. Without a Context Broker mediating that connection, MCP becomes an ungoverned data fire hose.
 
@@ -276,7 +303,10 @@ The insight is this: **MCP, A2A, and tool-use protocols define the plumbing. The
 
 Concretely, the Context Broker interposes at three integration points:
 
-![10 Protocol Integration Surface](./images/10-protocol-integration-surface.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/10-protocol-integration-surface.svg" alt="Three integration points where the Context Broker interposes between the AI agent runtime and its targets. MCP gateway: the MCP request passes a policy check before reaching the MCP server (database, CRM, docs), and the response returns through the gateway, filtered and tagged with provenance, as a governed response. A2A gateway: a delegation crosses a context boundary to the peer agent, sharing only what the delegating user may share, and returns a scoped result. Action gateway: before a function call such as write_db or send_email runs, the broker evaluates whether the assembled context justifies the action.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/10-protocol-integration-surface-dark.svg" alt="Three integration points where the Context Broker interposes between the AI agent runtime and its targets. MCP gateway: the MCP request passes a policy check before reaching the MCP server (database, CRM, docs), and the response returns through the gateway, filtered and tagged with provenance, as a governed response. A2A gateway: a delegation crosses a context boundary to the peer agent, sharing only what the delegating user may share, and returns a scoped result. Action gateway: before a function call such as write_db or send_email runs, the broker evaluates whether the assembled context justifies the action.">
+</div>
 
 **MCP Gateway:** Every MCP `resource` and `tool` call passes through a broker gateway that evaluates the request against the Policy and Regulatory Graphs before forwarding to the MCP server. The response is filtered and tagged with provenance metadata before reaching the agent. The MCP server itself remains unchanged — the governance layer wraps it.
 
@@ -300,7 +330,10 @@ The dominant retrieval pattern in production agent systems is **Retrieval-Augmen
 
 This creates a governance gap that the structured-data world does not face:
 
-![11 Ungoverned Rag Pipeline](./images/11-ungoverned-rag-pipeline.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/11-ungoverned-rag-pipeline.svg" alt="Ungoverned RAG. Enterprise documents (contracts, emails, PDFs, transcripts) are chunked and embedded, stored in a vector store such as Pinecone, Weaviate or pgvector, retrieved by semantic similarity search, and placed in the agent prompt. Governance is lost along the way: lineage is destroyed at embedding time, access control does not transfer to chunks, semantic similarity is not policy-aware, and audit trails are incomplete.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/11-ungoverned-rag-pipeline-dark.svg" alt="Ungoverned RAG. Enterprise documents (contracts, emails, PDFs, transcripts) are chunked and embedded, stored in a vector store such as Pinecone, Weaviate or pgvector, retrieved by semantic similarity search, and placed in the agent prompt. Governance is lost along the way: lineage is destroyed at embedding time, access control does not transfer to chunks, semantic similarity is not policy-aware, and audit trails are incomplete.">
+</div>
 
 The problems are severe:
 
@@ -313,7 +346,10 @@ The problems are severe:
 
 The Context Control Plane addresses this by making the **Context Broker the mediator of all retrieval** — structured and unstructured:
 
-![12 Governed Rag Pipeline](./images/12-governed-rag-pipeline.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/12-governed-rag-pipeline.svg" alt="Governed RAG with the Context Broker as retrieval mediator. The agent sends a request to the broker. 1, the broker evaluates the Policy Graph. 2, it resolves meaning in the Semantic Graph. 3, it searches only the vector store partitions the agent is authorized for. 4, provenance-tagged chunks return to the broker. 5, the broker returns governed context to the agent. 6, it writes an audit trail to the audit log. Every chunk carries its chain: source document, version, chunk position, embedding model, retrieval time and policy result.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/12-governed-rag-pipeline-dark.svg" alt="Governed RAG with the Context Broker as retrieval mediator. The agent sends a request to the broker. 1, the broker evaluates the Policy Graph. 2, it resolves meaning in the Semantic Graph. 3, it searches only the vector store partitions the agent is authorized for. 4, provenance-tagged chunks return to the broker. 5, the broker returns governed context to the agent. 6, it writes an audit trail to the audit log. Every chunk carries its chain: source document, version, chunk position, embedding model, retrieval time and policy result.">
+</div>
 
 The critical innovations are:
 
@@ -333,7 +369,10 @@ This is how the Context Control Plane handles the reality that enterprise knowle
 
 The traditional medallion architecture introduced Bronze, Silver, and Gold layers to improve data quality. The next evolution extends these principles into **semantics and intelligence**.
 
-![13 Semantic Medallion](./images/13-semantic-medallion.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/13-semantic-medallion.svg" alt="The Semantic Medallion, four layers from bottom to top. Bronze, evidence: raw records such as logs, events and transactions. Entity resolution produces Silver, identity: resolved entities such as customers, products and relationships, the critical layer. Semantic enrichment produces Gold, meaning: business knowledge such as metrics, KPIs and certified definitions. Context assembly produces Platinum, context: governed intelligence, agent-ready context and policy-aware reasoning. Without identity, there is no knowledge graph; without knowledge graphs, there is no trusted context.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/13-semantic-medallion-dark.svg" alt="The Semantic Medallion, four layers from bottom to top. Bronze, evidence: raw records such as logs, events and transactions. Entity resolution produces Silver, identity: resolved entities such as customers, products and relationships, the critical layer. Semantic enrichment produces Gold, meaning: business knowledge such as metrics, KPIs and certified definitions. Context assembly produces Platinum, context: governed intelligence, agent-ready context and policy-aware reasoning. Without identity, there is no knowledge graph; without knowledge graphs, there is no trusted context.">
+</div>
 
 The critical transformation occurs at the **Silver layer**. Before machines can reason safely, organizations must establish **stable identity across systems**. Without identity, there is no knowledge graph. Without knowledge graphs, there is no trusted context. Without trusted context, there is no governed AI.
 
@@ -361,7 +400,10 @@ This is the transformation pipeline of the agentic enterprise.
 
 Where does your organization stand? This maturity model maps the journey from basic cataloging to full autonomous governance.
 
-![14 Maturity Model](./images/14-maturity-model.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/14-maturity-model.svg" alt="Six-level maturity model rising as a staircase. Level 1, Cataloged: what data do we have, leading to human discovery. Level 2, Governed: who can access data, governed access. Level 3, Semantic: what does data mean, shared understanding. Level 4, Knowledge: how are things connected, machine-readable context. Level 5, Context-aware: what should an agent know, governed intelligence. Level 6, Autonomous: what should an agent do, governed autonomy. Most enterprises today sit at Levels 1 to 3; agents need Level 5 and above, a rapid ascent.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/14-maturity-model-dark.svg" alt="Six-level maturity model rising as a staircase. Level 1, Cataloged: what data do we have, leading to human discovery. Level 2, Governed: who can access data, governed access. Level 3, Semantic: what does data mean, shared understanding. Level 4, Knowledge: how are things connected, machine-readable context. Level 5, Context-aware: what should an agent know, governed intelligence. Level 6, Autonomous: what should an agent do, governed autonomy. Most enterprises today sit at Levels 1 to 3; agents need Level 5 and above, a rapid ascent.">
+</div>
 
 | Level | Stage         | Core Question                | Key Capabilities                                         | Tooling Era                               |
 | ----- | ------------- | ---------------------------- | -------------------------------------------------------- | ----------------------------------------- |
@@ -380,7 +422,10 @@ Most enterprises today operate between **Levels 1-3**. The agentic revolution de
 
 The market is already converging on Context Control Planes — even if vendors use different language.
 
-![15 Market Evolution Timeline](./images/15-market-evolution-timeline.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/15-market-evolution-timeline.svg" alt="Five generations of governance on a timeline. Gen 1, metadata catalogs (Apache Atlas, AWS Glue Catalog, Informatica EDC), primary asset metadata. Gen 2, governance (Collibra, Alation, Purview, Dataplex, Unity Catalog), metadata plus policy. Gen 3, semantic (dbt, MetricFlow, LookML, Cube, Atlan), business semantics. Gen 4, knowledge (knowledge graphs, RDF/OWL, Informatica CLAIRE), enterprise knowledge. Gen 5, context (Google Knowledge Catalog, agent governance), context. Each generation subsumes the previous.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/15-market-evolution-timeline-dark.svg" alt="Five generations of governance on a timeline. Gen 1, metadata catalogs (Apache Atlas, AWS Glue Catalog, Informatica EDC), primary asset metadata. Gen 2, governance (Collibra, Alation, Purview, Dataplex, Unity Catalog), metadata plus policy. Gen 3, semantic (dbt, MetricFlow, LookML, Cube, Atlan), business semantics. Gen 4, knowledge (knowledge graphs, RDF/OWL, Informatica CLAIRE), enterprise knowledge. Gen 5, context (Google Knowledge Catalog, agent governance), context. Each generation subsumes the previous.">
+</div>
 
 The trajectory is clear:
 
@@ -404,7 +449,10 @@ GDPR, the EU AI Act, CCPA, DMA, HIPAA, SOX — examined individually, they appea
 
 That is fundamentally a **context governance problem**.
 
-![16 Regulatory Convergence](./images/16-regulatory-convergence.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/16-regulatory-convergence.svg" alt="Six regulations, one question. GDPR: what personal data was used, was consent valid. EU AI Act: can the decision be traced, is there human oversight. CCPA: was data sold or shared, can the consumer opt out. DMA: which platform was used, under whose authority. HIPAA: was PHI exposed, was access authorized. SOX: are financial metrics certified, is the audit trail complete. All converge on one question: what context was used to reach this decision? That is a context governance problem: explain, constrain, audit and govern how AI systems acquire and use information.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/16-regulatory-convergence-dark.svg" alt="Six regulations, one question. GDPR: what personal data was used, was consent valid. EU AI Act: can the decision be traced, is there human oversight. CCPA: was data sold or shared, can the consumer opt out. DMA: which platform was used, under whose authority. HIPAA: was PHI exposed, was access authorized. SOX: are financial metrics certified, is the audit trail complete. All converge on one question: what context was used to reach this decision? That is a context governance problem: explain, constrain, audit and govern how AI systems acquire and use information.">
+</div>
 
 ### GDPR Was the First Context Governance Law
 
@@ -428,7 +476,10 @@ This directly supports AI Act requirements around traceability and accountabilit
 
 Perhaps the most provocative governance challenge: **AI systems can infer sensitive information even when direct access is denied.**
 
-![17 Contextual Inference](./images/17-contextual-inference.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/17-contextual-inference.svg" alt="Contextual inference. The agent can access job title, location, team size and seniority level, but access to salary is denied. Combining the permitted attributes, the agent infers a salary range anyway. The shift: from protect the data to protect the context.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/17-contextual-inference-dark.svg" alt="Contextual inference. The agent can access job title, location, team size and seniority level, but access to salary is denied. Combining the permitted attributes, the agent infers a salary range anyway. The shift: from protect the data to protect the context.">
+</div>
 
 This pattern repeats across domains:
 
@@ -446,7 +497,10 @@ Traditional column-level masking and row-level security cannot prevent inference
 
 Identifying the problem is insufficient. Here are four concrete mechanisms a Context Control Plane deploys:
 
-![18 Inference Defense Mechanisms](./images/18-inference-defense-mechanisms.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/18-inference-defense-mechanisms.svg" alt="Four defenses against inference. 1, context budgets cap the number of correlated attributes per entity per task: job title or location or seniority, not all three when salary is protected. 2, combinatorial policy rules define forbidden attribute combinations in the Policy Graph, such as title, location, seniority and team size together. 3, semantic proximity detection measures the inference distance between requested and protected attributes and flags or blocks requests near a protected concept. 4, differential context generalizes attributes when full precision would enable inference: Senior Staff Engineer, San Francisco, team of 12 becomes Engineering, West Coast, mid-to-large team.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/18-inference-defense-mechanisms-dark.svg" alt="Four defenses against inference. 1, context budgets cap the number of correlated attributes per entity per task: job title or location or seniority, not all three when salary is protected. 2, combinatorial policy rules define forbidden attribute combinations in the Policy Graph, such as title, location, seniority and team size together. 3, semantic proximity detection measures the inference distance between requested and protected attributes and flags or blocks requests near a protected concept. 4, differential context generalizes attributes when full precision would enable inference: Senior Staff Engineer, San Francisco, team of 12 becomes Engineering, West Coast, mid-to-large team.">
+</div>
 
 **Context Budgets** cap the number of correlated attributes per entity per task. An agent building a client summary can access job title _or_ location _or_ seniority — but not all three simultaneously when salary is a protected attribute. Critically, context budgets are **purpose-aware**: the broker evaluates the agent's stated task purpose against the budget threshold. A "generate team roster" task may legitimately require all three attributes without inference risk (the purpose is organizational, not compensatory), while a "benchmark this employee" task with the same attributes triggers the budget limit. When a legitimate task exceeds the budget, the broker routes the request to a human approver for a **purpose-justified budget override** — logged, auditable, and time-bounded.
 
@@ -460,7 +514,10 @@ Identifying the problem is insufficient. Here are four concrete mechanisms a Con
 
 ## The Future of Compliance: From Retrospective Audit to Runtime Enforcement
 
-![19 Compliance Evolution](./images/19-compliance-evolution.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/19-compliance-evolution.svg" alt="From retrospective audit to runtime enforcement. Today, compliance comes after the fact: build the system, deploy, audit retrospectively, remediate. In future, compliance happens at runtime: govern context at runtime, generate decisions, keep a continuous audit trail, enforce automatically. Regulations become machine-readable governance context in the Regulatory Graph, applied at the Context Broker.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/19-compliance-evolution-dark.svg" alt="From retrospective audit to runtime enforcement. Today, compliance comes after the fact: build the system, deploy, audit retrospectively, remediate. In future, compliance happens at runtime: govern context at runtime, generate decisions, keep a continuous audit trail, enforce automatically. Regulations become machine-readable governance context in the Regulatory Graph, applied at the Context Broker.">
+</div>
 
 Compliance moves from **retrospective review** to **runtime enforcement**. Instead of encoding regulations into application code, regulations become **machine-readable governance context** within the Regulatory Graph — dynamically applied at the Context Broker layer.
 
@@ -470,7 +527,10 @@ Compliance moves from **retrospective review** to **runtime enforcement**. Inste
 
 Before moving to the operational sections — the governed scenario, operating model, anti-patterns, and investment case — it is worth pausing to synthesize. The preceding sections have described architecture, protocols, regulatory drivers, and compliance evolution. The following map distills these into the seven fundamental shifts that define the transformation from legacy governance to agentic governance:
 
-![20 Strategic Transformation Map](./images/20-strategic-transformation-map.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/20-strategic-transformation-map.svg" alt="The strategic transformation map: seven shifts from legacy to agentic governance. Access governance to context governance. Metadata management to knowledge management. Data catalogs to Context Control Planes. Static policies to runtime governance. Data consumers to autonomous actors. Retrospective compliance to continuous enforcement. And the shift itself: protect the data to protect the context.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/20-strategic-transformation-map-dark.svg" alt="The strategic transformation map: seven shifts from legacy to agentic governance. Access governance to context governance. Metadata management to knowledge management. Data catalogs to Context Control Planes. Static policies to runtime governance. Data consumers to autonomous actors. Retrospective compliance to continuous enforcement. And the shift itself: protect the data to protect the context.">
+</div>
 
 ---
 
@@ -484,7 +544,10 @@ Now return to that same scenario. The same agent. The same prompt. The same ente
 
 With a Context Control Plane, the flow transforms:
 
-![21 Governed Scenario Sequence](./images/21-governed-scenario-sequence.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/21-governed-scenario-sequence.svg" alt="Sequence of the same request, governed. 1, the relationship manager asks the AI agent to summarize client risk. 2, the agent requests context from the Context Broker. 3 and 4, the broker evaluates the Policy Graph (RM role, client relationship, task type) and gets allowed sources, restricted fields and purpose constraints. 5 and 6, it checks the Regulatory Graph (GDPR consent, SOX, MiFID) and applies regulatory guardrails. A high-risk flag is raised for regulated financial advice. 7 and 8, the broker escalates to human oversight and a compliance officer approves the scoped context. 9 and 10, the Semantic Graph resolves portfolio risk to certified metric definitions. 11 and 12, the broker retrieves a governed subset from CRM, portfolio and analytics and receives filtered, policy-compliant data. 13, the agent receives a governed context package that is scoped, tagged and auditable. 14, the relationship manager receives a risk summary using only certified metrics. 15, the agent recommends an action that a human approves before execution. The broker writes a full audit trail: what was accessed, who approved and which policies applied.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/21-governed-scenario-sequence-dark.svg" alt="Sequence of the same request, governed. 1, the relationship manager asks the AI agent to summarize client risk. 2, the agent requests context from the Context Broker. 3 and 4, the broker evaluates the Policy Graph (RM role, client relationship, task type) and gets allowed sources, restricted fields and purpose constraints. 5 and 6, it checks the Regulatory Graph (GDPR consent, SOX, MiFID) and applies regulatory guardrails. A high-risk flag is raised for regulated financial advice. 7 and 8, the broker escalates to human oversight and a compliance officer approves the scoped context. 9 and 10, the Semantic Graph resolves portfolio risk to certified metric definitions. 11 and 12, the broker retrieves a governed subset from CRM, portfolio and analytics and receives filtered, policy-compliant data. 13, the agent receives a governed context package that is scoped, tagged and auditable. 14, the relationship manager receives a risk summary using only certified metrics. 15, the agent recommends an action that a human approves before execution. The broker writes a full audit trail: what was accessed, who approved and which policies applied.">
+</div>
 
 Every context retrieval is **scoped, policy-evaluated, semantically resolved, and audit-logged**. The privileged legal correspondence is never assembled into context. The unvalidated risk models are excluded in favor of certified metrics. The agent operates within a governed perimeter — and the entire reasoning chain is reconstructable.
 
@@ -524,7 +587,10 @@ The Context Control Plane cuts across **every one of these functions**. No singl
 
 ### New Roles for the Agentic Enterprise
 
-![22 Operating Model Roles](./images/22-operating-model-roles.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/22-operating-model-roles.svg" alt="Who owns the Context Control Plane. The Chief Data and AI Officer is accountable for the CCP as an enterprise capability, supported by four new roles. Context Engineers build and maintain the graphs, the broker and the integration surfaces. Context Stewards curate semantic definitions, validate entity resolution and certify metrics. Context Policy Analysts translate regulatory requirements into machine-readable rules. Context Ops and SRE operate the CCP as a production system: uptime, latency and observability.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/22-operating-model-roles-dark.svg" alt="Who owns the Context Control Plane. The Chief Data and AI Officer is accountable for the CCP as an enterprise capability, supported by four new roles. Context Engineers build and maintain the graphs, the broker and the integration surfaces. Context Stewards curate semantic definitions, validate entity resolution and certify metrics. Context Policy Analysts translate regulatory requirements into machine-readable rules. Context Ops and SRE operate the CCP as a production system: uptime, latency and observability.">
+</div>
 
 **Context Engineers** are not data engineers. They build graph infrastructure, broker services, and protocol gateways. They think in relationships and policies, not tables and pipelines.
 
@@ -544,7 +610,10 @@ The central tension:
 
 > In a data mesh, domains own their data products. In a Context Control Plane, context is assembled _across_ domain boundaries. **Who governs context when multiple domains contribute?**
 
-![23 Data Mesh Federation](./images/23-data-mesh-federation.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/23-data-mesh-federation.svg" alt="Data mesh meets the Context Control Plane. Three domain-owned data products, Sales (Customer 360), Finance (revenue metrics) and Risk (credit scores), each keep local Metadata and Lineage Graphs and publish through a context contract. The Context Broker enforces cross-domain policy at assembly time, backed by federated Policy and Semantic Graphs that are centrally reconciled, and delivers cross-domain governed context to the AI agent. The broker applies the union of applicable policies and assembles only the intersection of what all domains authorize.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/23-data-mesh-federation-dark.svg" alt="Data mesh meets the Context Control Plane. Three domain-owned data products, Sales (Customer 360), Finance (revenue metrics) and Risk (credit scores), each keep local Metadata and Lineage Graphs and publish through a context contract. The Context Broker enforces cross-domain policy at assembly time, backed by federated Policy and Semantic Graphs that are centrally reconciled, and delivers cross-domain governed context to the AI agent. The broker applies the union of applicable policies and assembles only the intersection of what all domains authorize.">
+</div>
 
 The resolution follows data mesh's own principle of **federated computational governance**:
 
@@ -656,7 +725,10 @@ A Context Control Plane without observability is infrastructure without monitori
 
 ### The CCP Dashboard: Key Metrics
 
-![24 Observability Dashboard](./images/24-observability-dashboard.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/24-observability-dashboard.svg" alt="The CCP dashboard in four metric families. Operational health: context assembly latency at p50, p95 and p99, broker availability against an uptime SLA, and cache hit rate. Governance effectiveness: policy evaluation rate in requests per second, denial rate, and escalation rate. Risk and compliance: inference risk score, audit completeness as the percentage of decisions with full provenance, and policy staleness. Context quality: source trust score, semantic resolution rate, and cross-domain requests. Alert thresholds: latency above 500 ms standard or 2 s cross-domain; availability below 99.9% monthly; denial rate below 1% or above 30%; escalation above 50%; inference risk within 2 hops of a protected attribute; audit completeness below 100% in high-risk domains; policy staleness above 30 days after a regulation change; semantic resolution below 80%.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/24-observability-dashboard-dark.svg" alt="The CCP dashboard in four metric families. Operational health: context assembly latency at p50, p95 and p99, broker availability against an uptime SLA, and cache hit rate. Governance effectiveness: policy evaluation rate in requests per second, denial rate, and escalation rate. Risk and compliance: inference risk score, audit completeness as the percentage of decisions with full provenance, and policy staleness. Context quality: source trust score, semantic resolution rate, and cross-domain requests. Alert thresholds: latency above 500 ms standard or 2 s cross-domain; availability below 99.9% monthly; denial rate below 1% or above 30%; escalation above 50%; inference risk within 2 hops of a protected attribute; audit completeness below 100% in high-risk domains; policy staleness above 30 days after a regulation change; semantic resolution below 80%.">
+</div>
 
 | Category        | Metric                         | Why It Matters                                                          | Alert Threshold                                          |
 | --------------- | ------------------------------ | ----------------------------------------------------------------------- | -------------------------------------------------------- |
@@ -774,7 +846,10 @@ That future has a name.
 
 **The Context Control Plane.**
 
-![25 Closing Transformation Chain](./images/25-closing-transformation-chain.svg)
+<div class="themed-svg">
+<img class="svg-light" src="/images/blog/knowledge-transformation/25-closing-transformation-chain.svg" alt="Data to knowledge to context to intelligence to action, with the Context Control Plane at context.">
+<img class="svg-dark" src="/images/blog/knowledge-transformation/25-closing-transformation-chain-dark.svg" alt="Data to knowledge to context to intelligence to action, with the Context Control Plane at context.">
+</div>
 
 > _The organizations that master context will ultimately govern the future of intelligent systems._
 

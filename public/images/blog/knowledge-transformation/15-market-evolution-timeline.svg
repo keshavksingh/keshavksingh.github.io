@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 404" width="860" height="404" role="img" aria-label="Five generations of governance" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#64748b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#2563eb"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#15803d"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#c62828"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b45309"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6d28d9"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#0f172a"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b6c1cf"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.07"/></filter></defs>
+<rect width="860" height="404" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">Five generations of governance</text><text x="28" y="62" font-size="13" fill="#64748b">Each generation subsumes the previous. Context Control Planes do not replace catalogs; they elevate them.</text>
+<path d="M28,112 L832,112" fill="none" stroke="#b6c1cf" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-borderStrong)"/>
+<circle cx="103.6" cy="112" r="5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<rect x="28" y="138" width="151.2" height="240" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="42" y="162.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">GEN 1</text>
+<text x="42" y="184.0" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">Metadata</text><text x="42" y="201.5" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">catalogs</text>
+<circle cx="45" cy="221.32" r="2.4" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="54" y="225.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Apache Atlas</text>
+<circle cx="45" cy="240.82" r="2.4" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="54" y="244.5" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">AWS Glue Catalog</text>
+<circle cx="45" cy="260.32" r="2.4" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="54" y="264.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Informatica EDC</text>
+<path d="M42,324 L165.2,324" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="42" y="344.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">PRIMARY ASSET</text>
+<text x="42" y="364.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="start">Metadata</text>
+<circle cx="266.79999999999995" cy="112" r="5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<rect x="191.2" y="138" width="151.2" height="240" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="205.2" y="162.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">GEN 2</text>
+<text x="205.2" y="184.0" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">Governance</text>
+<circle cx="208.2" cy="203.82" r="2.4" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="217.2" y="207.5" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Collibra</text>
+<circle cx="208.2" cy="223.32" r="2.4" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="217.2" y="227.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Alation</text>
+<circle cx="208.2" cy="242.82" r="2.4" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="217.2" y="246.5" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Purview</text>
+<circle cx="208.2" cy="262.32" r="2.4" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="217.2" y="266.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Dataplex</text>
+<circle cx="208.2" cy="281.82" r="2.4" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="217.2" y="285.5" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Unity Catalog</text>
+<path d="M205.2,324 L328.4,324" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="205.2" y="344.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">PRIMARY ASSET</text>
+<text x="205.2" y="364.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="start">Metadata + policy</text>
+<circle cx="430" cy="112" r="5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<rect x="354.4" y="138" width="151.2" height="240" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="368.4" y="162.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">GEN 3</text>
+<text x="368.4" y="184.0" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">Semantic</text>
+<circle cx="371.4" cy="203.82" r="2.4" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="380.4" y="207.5" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">dbt</text>
+<circle cx="371.4" cy="223.32" r="2.4" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="380.4" y="227.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">MetricFlow</text>
+<circle cx="371.4" cy="242.82" r="2.4" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="380.4" y="246.5" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">LookML</text>
+<circle cx="371.4" cy="262.32" r="2.4" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="380.4" y="266.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Cube</text>
+<circle cx="371.4" cy="281.82" r="2.4" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="380.4" y="285.5" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Atlan</text>
+<path d="M368.4,324 L491.59999999999997,324" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="368.4" y="344.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">PRIMARY ASSET</text>
+<text x="368.4" y="364.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="start">Business semantics</text>
+<circle cx="593.1999999999999" cy="112" r="5" fill="#b6c1cf" stroke="none" stroke-width="1.25"/>
+<rect x="517.5999999999999" y="138" width="151.2" height="240" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="531.5999999999999" y="162.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">GEN 4</text>
+<text x="531.5999999999999" y="184.0" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">Knowledge</text>
+<circle cx="534.5999999999999" cy="203.82" r="2.4" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="543.5999999999999" y="207.5" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Knowledge graphs</text>
+<circle cx="534.5999999999999" cy="223.32" r="2.4" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="543.5999999999999" y="227.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">RDF/OWL</text>
+<circle cx="534.5999999999999" cy="242.82" r="2.4" fill="#64748b" stroke="none" stroke-width="1.25"/>
+<text x="543.5999999999999" y="246.5" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Informatica CLAIRE</text>
+<path d="M531.5999999999999,324 L654.8,324" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="531.5999999999999" y="344.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">PRIMARY ASSET</text>
+<text x="531.5999999999999" y="364.0" font-size="12" font-weight="700" fill="#0f172a" text-anchor="start">Enterprise knowledge</text>
+<circle cx="756.4" cy="112" r="5" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<rect x="680.8" y="138" width="151.2" height="240" rx="10" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.75" filter="url(#sh)"/>
+<text x="694.8" y="162.0" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="start" letter-spacing="0.8">GEN 5</text>
+<text x="694.8" y="184.0" font-size="14" font-weight="800" fill="#0f172a" text-anchor="start">Context</text>
+<circle cx="697.8" cy="203.82" r="2.4" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="706.8" y="207.5" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Google Knowledge</text><text x="706.8" y="223.6" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Catalog</text>
+<circle cx="697.8" cy="239.42" r="2.4" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="706.8" y="243.1" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Agent governance</text>
+<path d="M694.8,324 L818,324" fill="none" stroke="#d5dce6" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="694.8" y="344.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">PRIMARY ASSET</text>
+<text x="694.8" y="364.0" font-size="12" font-weight="700" fill="#2563eb" text-anchor="start">Context</text>
+</svg>

@@ -101,6 +101,13 @@ export function roundedPath(pts, r = 7) {
 // ---------------------------------------------------------------------------
 // Diagram builder: every element is a function of the theme
 // ---------------------------------------------------------------------------
+// Dash animation for Diagram.flow(). Respects the reader's reduced-motion setting.
+export const FLOW_CSS = `
+.flow { stroke-dasharray: 7 6; animation: kflow 1.1s linear infinite; }
+.flow-slow { stroke-dasharray: 6 6; animation: kflow 1.9s linear infinite; }
+@keyframes kflow { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { .flow, .flow-slow { animation: none; } }`;
+
 export class Diagram {
 	constructor(name, w, h, title, subtitle) {
 		Object.assign(this, { name, w, h, title, subtitle, els: [] });
@@ -256,6 +263,14 @@ export class Diagram {
 		return values.length * (cell + 2) - 2;
 	}
 
+	// An animated arrow: dashes travel along the path in the direction of flow.
+	// Use it only for live traffic (requests, context, data), never for plain sequence.
+	flow({ pts, color = 'accent', sw = 1.75, r = 7, slow = false, head = true }) {
+		this.animated = true;
+		const d = roundedPath(pts, r);
+		return this.push((t) => `<path d="${d}" fill="none" stroke="${t[color]}" stroke-width="${sw}" class="${slow ? 'flow-slow' : 'flow'}" stroke-linejoin="round" stroke-linecap="round"${head ? ` marker-end="url(#ah-${color})"` : ''}/>`);
+	}
+
 	render(t) {
 		const markers = MARKER_COLORS.map((c) =>
 			`<marker id="ah-${c}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="${t[c]}"/></marker>`).join('');
@@ -266,7 +281,7 @@ export class Diagram {
 		].join('');
 		return [
 			`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${this.w} ${this.h}" width="${this.w}" height="${this.h}" role="img" aria-label="${esc(this.title)}" font-family="${FONT}" text-rendering="geometricPrecision">`,
-			`<defs>${markers}${shadow}</defs>`,
+			`<defs>${markers}${shadow}${this.animated || this.css ? `<style>${this.animated ? FLOW_CSS : ''}${this.css ? this.css(t) : ''}</style>` : ''}</defs>`,
 			`<rect width="${this.w}" height="${this.h}" rx="14" fill="${t.bg}"/>`,
 			head,
 			...this.els.map((fn) => fn(t)),

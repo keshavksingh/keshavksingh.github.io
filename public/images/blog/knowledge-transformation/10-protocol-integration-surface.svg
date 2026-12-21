@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470" role="img" aria-label="Three integration points" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#64748b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#2563eb"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#15803d"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#c62828"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b45309"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6d28d9"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#0f172a"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b6c1cf"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.07"/></filter><style>
+.flow { stroke-dasharray: 7 6; animation: kflow 1.1s linear infinite; }
+.flow-slow { stroke-dasharray: 6 6; animation: kflow 1.9s linear infinite; }
+@keyframes kflow { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { .flow, .flow-slow { animation: none; } }</style></defs>
+<rect width="860" height="470" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">Three integration points</text><text x="28" y="62" font-size="13" fill="#64748b">The broker interposes on every protocol. The MCP server itself remains unchanged.</text>
+<rect x="28" y="96" width="148" height="364" rx="10" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="102" y="282.1" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">AI agent runtime</text>
+<rect x="300" y="96" width="196" height="112" rx="12" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.5" filter="url(#sh)"/>
+<text x="316" y="122.0" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="start" letter-spacing="0.8">CONTEXT BROKER</text>
+<text x="316" y="146.0" font-size="15" font-weight="800" fill="#0f172a" text-anchor="start">MCP gateway</text>
+<text x="316" y="168.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Filters the response and tags</text><text x="316" y="184.1" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">its provenance</text>
+<rect x="640" y="96" width="192" height="112" rx="12" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="656" y="126.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">MCP server</text>
+<rect x="656" y="138" width="65.4" height="22" rx="11" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<text x="688.7" y="152.96" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">Database</text>
+<rect x="727.434" y="138" width="42.3" height="22" rx="11" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<text x="748.6" y="152.96" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">CRM</text>
+<rect x="775.73335" y="138" width="42.3" height="22" rx="11" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<text x="796.9" y="152.96" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">Docs</text>
+<path d="M179,134 L297,134" fill="none" stroke="#64748b" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<text x="238" y="126.0" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">MCP request</text>
+<path d="M499,134 L637,134" fill="none" stroke="#2563eb" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="568" y="126.0" font-size="11" font-weight="600" fill="#2563eb" text-anchor="middle">Policy check</text>
+<path d="M637,172 L499,172" fill="none" stroke="#64748b" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<path d="M297,172 L179,172" fill="none" stroke="#2563eb" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="238" y="190.0" font-size="11" font-weight="600" fill="#2563eb" text-anchor="middle">Governed response</text>
+<text x="568" y="190.0" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">Response</text>
+<rect x="300" y="222" width="196" height="112" rx="12" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.5" filter="url(#sh)"/>
+<text x="316" y="248.0" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="start" letter-spacing="0.8">CONTEXT BROKER</text>
+<text x="316" y="272.0" font-size="15" font-weight="800" fill="#0f172a" text-anchor="start">A2A gateway</text>
+<text x="316" y="294.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Shares only what the</text><text x="316" y="310.1" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">delegating user may share</text>
+<rect x="640" y="222" width="192" height="112" rx="12" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="656" y="252.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">Peer agent</text>
+<path d="M179,260 L297,260" fill="none" stroke="#64748b" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<text x="238" y="252.0" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">A2A delegation</text>
+<path d="M499,260 L637,260" fill="none" stroke="#2563eb" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="568" y="252.0" font-size="11" font-weight="600" fill="#2563eb" text-anchor="middle">Context boundary</text>
+<path d="M637,298 L499,298" fill="none" stroke="#64748b" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<path d="M297,298 L179,298" fill="none" stroke="#2563eb" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="238" y="316.0" font-size="11" font-weight="600" fill="#2563eb" text-anchor="middle">Scoped result</text>
+<text x="568" y="316.0" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">Result</text>
+<rect x="300" y="348" width="196" height="112" rx="12" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.5" filter="url(#sh)"/>
+<text x="316" y="374.0" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="start" letter-spacing="0.8">CONTEXT BROKER</text>
+<text x="316" y="398.0" font-size="15" font-weight="800" fill="#0f172a" text-anchor="start">Action gateway</text>
+<text x="316" y="420.0" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">Does the assembled context</text><text x="316" y="436.1" font-size="11.5" font-weight="400" fill="#334155" text-anchor="start">justify the action?</text>
+<rect x="640" y="348" width="192" height="112" rx="12" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<text x="656" y="378.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">Target function</text>
+<rect x="656" y="390" width="69.7" height="22" rx="11" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<text x="690.8" y="404.96" font-size="11" font-weight="500" fill="#334155" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">write_db</text>
+<rect x="731.6800000000001" y="390" width="83.1" height="22" rx="11" fill="#eef2f7" stroke="#d5dce6" stroke-width="1"/>
+<text x="773.2" y="404.96" font-size="11" font-weight="500" fill="#334155" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">send_email</text>
+<path d="M179,404 L297,404" fill="none" stroke="#64748b" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<text x="238" y="396.0" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">Function call</text>
+<path d="M499,404 L637,404" fill="none" stroke="#2563eb" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<text x="568" y="396.0" font-size="11" font-weight="600" fill="#2563eb" text-anchor="middle">Evaluate context</text>
+</svg>
