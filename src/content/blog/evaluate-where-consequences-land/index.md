@@ -2,7 +2,6 @@
 title: "Evaluate Where Consequences Land"
 description: "Teams grade the output they can see. Agents do their damage somewhere else: across a conversation, in the systems they change, in the world days later. A model for agent evals from RAG to durable agents, worked through Nova and Aegis, and a planted-regression experiment that found two blind spots in my own evaluator."
 pubDate: "2026-12-06"
-updatedDate: "2026-12-20"
 author: "Keshav Singh"
 tags: ["Agent Evals", "Durable Agents", "LLM-as-Judge", "Mutation Testing", "Goodhart's Law", "Agent Engineering", "AI Agents"]
 ---
