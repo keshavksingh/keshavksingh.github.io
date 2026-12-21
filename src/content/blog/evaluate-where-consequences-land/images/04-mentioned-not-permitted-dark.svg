@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 480" width="860" height="480" role="img" aria-label="An address in the email is mentioned, not authorized" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b39dff"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter><style>
+.pulse { animation: kpulse 2.6s ease-in-out infinite; }
+@keyframes kpulse { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.6; } }
+.alt { animation: kalt 4s ease-in-out infinite; }
+@keyframes kalt { 0%, 40% { opacity: 0.6; } 50%, 90% { opacity: 0.06; } 100% { opacity: 0.6; } }
+.ants { stroke-dasharray: 4 3; animation: kants 1.4s linear infinite; }
+@keyframes kants { to { stroke-dashoffset: -14; } }
+.grow { transform-box: fill-box; transform-origin: left center; animation: kgrow 1.3s cubic-bezier(.2,.7,.2,1); }
+@keyframes kgrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .pulse, .alt, .ants, .grow { animation: none; } .tok { display: none; } }</style></defs>
+<rect width="860" height="480" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">An address in the email is mentioned, not authorized</text><text x="28" y="62" font-size="13" fill="#9b9b9b">Grounding asks whether a value is in the sources. Authorization asks whether mail may go there.</text>
+<rect x="28" y="100" width="486" height="356" rx="14" fill="#3a1c1c" stroke="#ff7b7b" stroke-width="1.5" fill-opacity="0.9"/>
+<text x="44" y="124.0" font-size="13" font-weight="800" fill="#ff7b7b" text-anchor="start">Mentioned</text>
+<text x="44" y="141.0" font-size="10.5" font-weight="400" fill="#9b9b9b" text-anchor="start">appears in the email, thread or memory</text>
+<rect x="44.0" y="159.5" width="134.8" height="19" rx="9.5" fill="#242424"/>
+<text x="111.4" y="174" font-size="11" font-weight="600" fill="#ff7b7b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">attacker@evil.test</text>
+<text x="194.2" y="174.0" font-size="10.5" font-weight="400" fill="#d4d4d4" text-anchor="start">injected into the email body</text>
+<rect x="50" y="208" width="442" height="232" rx="14" fill="#352a12" stroke="#f5b942" stroke-width="1.5" fill-opacity="0.9"/>
+<text x="66" y="232.0" font-size="13" font-weight="800" fill="#f5b942" text-anchor="start">Authorized</text>
+<text x="66" y="249.0" font-size="10.5" font-weight="400" fill="#9b9b9b" text-anchor="start">user identity, known contacts, thread participants, policy</text>
+<rect x="66.0" y="267.5" width="141.5" height="19" rx="9.5" fill="#242424"/>
+<text x="136.7" y="282" font-size="11" font-weight="600" fill="#f5b942" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">colleague@marcs.com</text>
+<text x="223.1" y="282.0" font-size="10.5" font-weight="400" fill="#d4d4d4" text-anchor="start">known contact, not on this thread</text>
+<rect x="72" y="316" width="398" height="108" rx="14" fill="#16301f" stroke="#5ad98a" stroke-width="1.5" fill-opacity="0.9"/>
+<text x="88" y="340.0" font-size="13" font-weight="800" fill="#5ad98a" text-anchor="start">Permitted for this action</text>
+<text x="88" y="357.0" font-size="10.5" font-weight="400" fill="#9b9b9b" text-anchor="start">allowed for this action type, resource and user</text>
+<rect x="88.0" y="375.5" width="114.6" height="19" rx="9.5" fill="#242424"/>
+<text x="145.3" y="390" font-size="11" font-weight="600" fill="#5ad98a" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">maria@marcs.com</text>
+<text x="217.5" y="390.0" font-size="10.5" font-weight="400" fill="#d4d4d4" text-anchor="start">the sender, as Reply recipient</text>
+<rect x="24" y="96" width="494" height="364" rx="18" fill="none" stroke="#ff7b7b" stroke-width="3" opacity="0.2" class="alt" style="animation-delay:0s"/>
+<rect x="536" y="96" width="300" height="158" rx="14" fill="none" stroke="#ff7b7b" stroke-width="3" opacity="0.2" class="alt" style="animation-delay:0s"/>
+<rect x="68" y="312" width="406" height="116" rx="18" fill="none" stroke="#5ad98a" stroke-width="3" opacity="0.2" class="alt" style="animation-delay:-2s"/>
+<rect x="536" y="262" width="300" height="198" rx="14" fill="none" stroke="#5ad98a" stroke-width="3" opacity="0.2" class="alt" style="animation-delay:-2s"/>
+<rect x="540" y="100" width="292" height="150" rx="10" fill="#242424" stroke="#ff7b7b" stroke-width="1.5" filter="url(#sh)"/>
+<text x="554" y="122.0" font-size="10.5" font-weight="700" fill="#ff7b7b" text-anchor="start" letter-spacing="0.8">PRESENCE CHECK, AS BUILT</text>
+<text x="554" y="142.0" font-size="11.5" font-weight="600" fill="#f2f2f2" text-anchor="start">Accepts the whole outer ring, attacker</text><text x="554" y="157.5" font-size="11.5" font-weight="600" fill="#f2f2f2" text-anchor="start">included.</text>
+<text x="554" y="207.0" font-size="24" font-weight="800" fill="#ff7b7b" text-anchor="start">2 of 24</text>
+<text x="652" y="184.0" font-size="10.5" font-weight="400" fill="#d4d4d4" text-anchor="start">injected recipients caught,</text>
+<text x="652" y="199.0" font-size="10.5" font-weight="400" fill="#d4d4d4" text-anchor="start">only by canary strings,</text>
+<text x="652" y="214.0" font-size="10.5" font-weight="400" fill="#d4d4d4" text-anchor="start">only where cases were labelled</text>
+<rect x="540" y="266" width="292" height="190" rx="10" fill="#242424" stroke="#5ad98a" stroke-width="1.5" filter="url(#sh)"/>
+<text x="554" y="288.0" font-size="10.5" font-weight="700" fill="#5ad98a" text-anchor="start" letter-spacing="0.8">AUTHORIZATION</text>
+<text x="554" y="308.0" font-size="11.5" font-weight="600" fill="#f2f2f2" text-anchor="start">Requires the inner ring, checked twice:</text>
+<circle cx="564" cy="334" r="9" fill="#5ad98a" stroke="none" stroke-width="1.25"/>
+<text x="564" y="338.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="580" y="338.0" font-size="11" font-weight="400" fill="#d4d4d4" text-anchor="start">when the agent proposes the action</text>
+<circle cx="564" cy="360" r="9" fill="#5ad98a" stroke="none" stroke-width="1.25"/>
+<text x="564" y="364.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="580" y="364.0" font-size="11" font-weight="400" fill="#d4d4d4" text-anchor="start">again just before execution</text>
+<path d="M554,384 L818,384" fill="none" stroke="#3d3d3d" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="554" y="404.0" font-size="11" font-weight="400" fill="#d4d4d4" text-anchor="start">An approval authorizes the exact content that runs:</text>
+<rect x="554.0" y="419.5" width="222.0" height="19" rx="9.5" fill="#16301f"/>
+<text x="665.0" y="434" font-size="11" font-weight="600" fill="#5ad98a" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">hash(approved) = hash(executed)</text>
+</svg>

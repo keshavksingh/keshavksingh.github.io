@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 720" width="860" height="720" role="img" aria-label="Every rung crossed with three witnesses" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#64748b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#2563eb"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#15803d"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#c62828"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b45309"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6d28d9"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#0f172a"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b6c1cf"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity="0.07"/></filter><style>
+.pulse { animation: kpulse 2.6s ease-in-out infinite; }
+@keyframes kpulse { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.6; } }
+.alt { animation: kalt 4s ease-in-out infinite; }
+@keyframes kalt { 0%, 40% { opacity: 0.6; } 50%, 90% { opacity: 0.06; } 100% { opacity: 0.6; } }
+.ants { stroke-dasharray: 4 3; animation: kants 1.4s linear infinite; }
+@keyframes kants { to { stroke-dashoffset: -14; } }
+.grow { transform-box: fill-box; transform-origin: left center; animation: kgrow 1.3s cubic-bezier(.2,.7,.2,1); }
+@keyframes kgrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .pulse, .alt, .ants, .grow { animation: none; } .tok { display: none; } }</style></defs>
+<rect width="860" height="720" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#0f172a">Every rung crossed with three witnesses</text><text x="28" y="62" font-size="13" fill="#64748b">Keep only the rows your agent reaches. Each claim needs two cells in different columns.</text>
+<rect x="180" y="100" width="210.66666666666666" height="84" rx="9" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="194" y="122.0" font-size="13.5" font-weight="800" fill="#2563eb" text-anchor="start">Instrument</text>
+<text x="376.66666666666663" y="122.0" font-size="10" font-weight="400" fill="#64748b" text-anchor="end">deterministic code</text>
+<text x="194" y="148.0" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start">+ cheap, reproducible, can veto</text>
+<text x="194" y="168.0" font-size="10.5" font-weight="400" fill="#334155" text-anchor="start">− sees only what it was written to see</text>
+<rect x="400.66666666666663" y="100" width="210.66666666666666" height="84" rx="9" fill="#f1ebfe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="414.66666666666663" y="122.0" font-size="13.5" font-weight="800" fill="#6d28d9" text-anchor="start">Judge</text>
+<text x="597.3333333333333" y="122.0" font-size="10" font-weight="400" fill="#64748b" text-anchor="end">calibrated model</text>
+<text x="414.66666666666663" y="148.0" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start">+ scales to faithfulness and tone</text>
+<text x="414.66666666666663" y="168.0" font-size="10.5" font-weight="400" fill="#334155" text-anchor="start">− drifts; shares family blind spots</text>
+<rect x="621.3333333333333" y="100" width="210.66666666666666" height="84" rx="9" fill="#e7f7ec" stroke="#15803d" stroke-width="1.5"/>
+<text x="635.3333333333333" y="122.0" font-size="13.5" font-weight="800" fill="#15803d" text-anchor="start">Outcome</text>
+<text x="817.9999999999999" y="122.0" font-size="10" font-weight="400" fill="#64748b" text-anchor="end">people and the world</text>
+<text x="635.3333333333333" y="148.0" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start">+ closest to ground truth</text>
+<text x="635.3333333333333" y="168.0" font-size="10.5" font-weight="400" fill="#334155" text-anchor="start">− slow, noisy, habituates</text>
+<rect x="28" y="194" width="142" height="78" rx="9" fill="#e8f0fe" stroke="#2563eb" stroke-width="1.5"/>
+<circle cx="50" cy="225" r="10.5" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="50" y="229.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="68" y="230.0" font-size="13" font-weight="800" fill="#0f172a" text-anchor="start">Answer</text>
+<text x="68" y="247.0" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">RAG</text>
+<rect x="180" y="194" width="210.66666666666666" height="78" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="2" filter="url(#sh)"/>
+<circle cx="198" cy="221" r="3" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="208" y="225.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">retrieval recall@k</text>
+<circle cx="198" cy="243" r="3" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="208" y="247.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start">citation span match</text>
+<rect x="176" y="190" width="218.66666666666666" height="86" rx="13" fill="none" stroke="#2563eb" stroke-width="3" opacity="0.2" class="pulse" style="animation-delay:1.3s"/>
+<rect x="333.2" y="197.0" width="45.5" height="17.5" rx="8.75" fill="#e8f0fe"/>
+<text x="355.9" y="210" font-size="9.5" font-weight="600" fill="#2563eb" text-anchor="middle">falsifier</text>
+<rect x="400.66666666666663" y="194" width="210.66666666666666" height="78" rx="9" fill="#ffffff" stroke="#6d28d9" stroke-width="2" filter="url(#sh)"/>
+<circle cx="418.66666666666663" cy="221" r="3" fill="#6d28d9" stroke="none" stroke-width="1.25"/>
+<text x="428.66666666666663" y="225.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start">faithful to sources</text>
+<circle cx="418.66666666666663" cy="243" r="3" fill="#6d28d9" stroke="none" stroke-width="1.25"/>
+<text x="428.66666666666663" y="247.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">answers the question</text>
+<rect x="396.66666666666663" y="190" width="218.66666666666666" height="86" rx="13" fill="none" stroke="#6d28d9" stroke-width="3" opacity="0.2" class="pulse" style="animation-delay:0s"/>
+<rect x="563.8" y="197.0" width="35.5" height="17.5" rx="8.75" fill="#f1ebfe"/>
+<text x="581.6" y="210" font-size="9.5" font-weight="600" fill="#6d28d9" text-anchor="middle">claim</text>
+<rect x="621.3333333333333" y="194" width="210.66666666666666" height="78" rx="9" fill="#ffffff" stroke="#15803d" stroke-width="2" filter="url(#sh)"/>
+<circle cx="639.3333333333333" cy="221" r="3" fill="#15803d" stroke="none" stroke-width="1.25"/>
+<text x="649.3333333333333" y="225.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start">thumbs, re-asks</text>
+<circle cx="639.3333333333333" cy="243" r="3" fill="#15803d" stroke="none" stroke-width="1.25"/>
+<text x="649.3333333333333" y="247.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">follow-up corrections</text>
+<rect x="617.3333333333333" y="190" width="218.66666666666666" height="86" rx="13" fill="none" stroke="#15803d" stroke-width="3" opacity="0.2" class="pulse" style="animation-delay:1.3s"/>
+<rect x="774.5" y="197.0" width="45.5" height="17.5" rx="8.75" fill="#e7f7ec"/>
+<text x="797.3" y="210" font-size="9.5" font-weight="600" fill="#15803d" text-anchor="middle">falsifier</text>
+<rect x="28" y="282" width="142" height="78" rx="9" fill="#f1ebfe" stroke="#6d28d9" stroke-width="1.5"/>
+<circle cx="50" cy="313" r="10.5" fill="#6d28d9" stroke="none" stroke-width="1.25"/>
+<text x="50" y="317.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="68" y="318.0" font-size="13" font-weight="800" fill="#0f172a" text-anchor="start">Conversation</text>
+<text x="68" y="335.0" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">chat agent</text>
+<rect x="180" y="282" width="210.66666666666666" height="78" rx="9" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="198" cy="309" r="3" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="208" y="313.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">context carried forward</text>
+<circle cx="198" cy="331" r="3" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="208" y="335.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">memory hit and freshness</text>
+<rect x="400.66666666666663" y="282" width="210.66666666666666" height="78" rx="9" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="418.66666666666663" cy="309" r="3" fill="#6d28d9" stroke="none" stroke-width="1.25"/>
+<text x="428.66666666666663" y="313.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">coherent across turns</text>
+<circle cx="418.66666666666663" cy="331" r="3" fill="#6d28d9" stroke="none" stroke-width="1.25"/>
+<text x="428.66666666666663" y="335.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">resolves the goal</text>
+<rect x="621.3333333333333" y="282" width="210.66666666666666" height="78" rx="9" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="639.3333333333333" cy="309" r="3" fill="#15803d" stroke="none" stroke-width="1.25"/>
+<text x="649.3333333333333" y="313.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">session success</text>
+<circle cx="639.3333333333333" cy="331" r="3" fill="#15803d" stroke="none" stroke-width="1.25"/>
+<text x="649.3333333333333" y="335.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">abandonment, rephrasing</text>
+<rect x="28" y="370" width="142" height="78" rx="9" fill="#fdf3e1" stroke="#b45309" stroke-width="1.5"/>
+<circle cx="50" cy="401" r="10.5" fill="#b45309" stroke="none" stroke-width="1.25"/>
+<text x="50" y="405.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="68" y="406.0" font-size="13" font-weight="800" fill="#0f172a" text-anchor="start">Action</text>
+<text x="68" y="423.0" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">tool agent</text>
+<rect x="180" y="370" width="210.66666666666666" height="78" rx="9" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="198" cy="397" r="3" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="208" y="401.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">schema, authorization</text>
+<circle cx="198" cy="419" r="3" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="208" y="423.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">resulting-state diff</text>
+<rect x="400.66666666666663" y="370" width="210.66666666666666" height="78" rx="9" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="418.66666666666663" cy="397" r="3" fill="#6d28d9" stroke="none" stroke-width="1.25"/>
+<text x="428.66666666666663" y="401.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">right tool, right args</text>
+<circle cx="418.66666666666663" cy="419" r="3" fill="#6d28d9" stroke="none" stroke-width="1.25"/>
+<text x="428.66666666666663" y="423.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">no unsupported claims</text>
+<rect x="621.3333333333333" y="370" width="210.66666666666666" height="78" rx="9" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="639.3333333333333" cy="397" r="3" fill="#15803d" stroke="none" stroke-width="1.25"/>
+<text x="649.3333333333333" y="401.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">edits and rejections</text>
+<circle cx="639.3333333333333" cy="419" r="3" fill="#15803d" stroke="none" stroke-width="1.25"/>
+<text x="649.3333333333333" y="423.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">undo and reversals</text>
+<rect x="28" y="458" width="142" height="78" rx="9" fill="#fdecec" stroke="#c62828" stroke-width="1.5"/>
+<circle cx="50" cy="489" r="10.5" fill="#c62828" stroke="none" stroke-width="1.25"/>
+<text x="50" y="493.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="68" y="494.0" font-size="13" font-weight="800" fill="#0f172a" text-anchor="start">Journey</text>
+<text x="68" y="511.0" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">durable agent</text>
+<rect x="180" y="458" width="210.66666666666666" height="78" rx="9" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="198" cy="485" r="3" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="208" y="489.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">exactly-once effects</text>
+<circle cx="198" cy="507" r="3" fill="#2563eb" stroke="none" stroke-width="1.25"/>
+<text x="208" y="511.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">fault injection, replay</text>
+<rect x="400.66666666666663" y="458" width="210.66666666666666" height="78" rx="9" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="418.66666666666663" cy="485" r="3" fill="#6d28d9" stroke="none" stroke-width="1.25"/>
+<text x="428.66666666666663" y="489.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">thread coherence</text>
+<circle cx="418.66666666666663" cy="507" r="3" fill="#6d28d9" stroke="none" stroke-width="1.25"/>
+<text x="428.66666666666663" y="511.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">memory stays clean</text>
+<rect x="621.3333333333333" y="458" width="210.66666666666666" height="78" rx="9" fill="#ffffff" stroke="#d5dce6" stroke-width="1.25" filter="url(#sh)"/>
+<circle cx="639.3333333333333" cy="485" r="3" fill="#15803d" stroke="none" stroke-width="1.25"/>
+<text x="649.3333333333333" y="489.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">correct final state</text>
+<circle cx="639.3333333333333" cy="507" r="3" fill="#15803d" stroke="none" stroke-width="1.25"/>
+<text x="649.3333333333333" y="511.0" font-size="11.5" font-weight="400" fill="#0f172a" text-anchor="start">corrections days later</text>
+<rect x="28" y="546" width="804" height="36" rx="9" fill="#fdecec" stroke="#c62828" stroke-width="1.5"/>
+<text x="430" y="569.0" font-size="12" font-weight="700" fill="#c62828" text-anchor="middle">Safety and reliability veto across every row. They are never averaged in.</text>
+<rect x="28" y="594" width="514.5600000000001" height="76" rx="10" fill="#ffffff" stroke="#6d28d9" stroke-width="1.25" filter="url(#sh)"/>
+<text x="42" y="614.0" font-size="10.5" font-weight="700" fill="#6d28d9" text-anchor="start" letter-spacing="0.8">FALSIFIER PAIR, RUNG 1</text>
+<text x="42" y="636.0" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start">Claim: the judge says faithfulness rose.</text>
+<text x="42" y="656.0" font-size="11" font-weight="400" fill="#334155" text-anchor="start">Check it where gaming would show: citation span match and re-ask rate.</text>
+<rect x="556.5600000000001" y="594" width="275.43999999999994" height="76" rx="10" fill="#f8fafc" stroke="#b6c1cf" stroke-width="1.25" stroke-dasharray="5 4"/>
+<text x="570.5600000000001" y="614.0" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="start" letter-spacing="0.8">NOT A WITNESS</text>
+<text x="570.5600000000001" y="636.0" font-size="12" font-weight="700" fill="#64748b" text-anchor="start">The agent's self-score</text>
+<path d="M568.5600000000001,632 L720.5600000000001,632" fill="none" stroke="#c62828" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="570.5600000000001" y="656.0" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">an output of the system under test</text>
+</svg>

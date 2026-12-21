@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 640" width="860" height="640" role="img" aria-label="A retry after a crash creates the event twice" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b39dff"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter><style>
+.flow { stroke-dasharray: 7 6; animation: kflow 1.1s linear infinite; }
+.flow-slow { stroke-dasharray: 6 6; animation: kflow 1.9s linear infinite; }
+@keyframes kflow { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { .flow, .flow-slow { animation: none; } }
+.pulse { animation: kpulse 2.6s ease-in-out infinite; }
+@keyframes kpulse { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.6; } }
+.alt { animation: kalt 4s ease-in-out infinite; }
+@keyframes kalt { 0%, 40% { opacity: 0.6; } 50%, 90% { opacity: 0.06; } 100% { opacity: 0.6; } }
+.ants { stroke-dasharray: 4 3; animation: kants 1.4s linear infinite; }
+@keyframes kants { to { stroke-dashoffset: -14; } }
+.grow { transform-box: fill-box; transform-origin: left center; animation: kgrow 1.3s cubic-bezier(.2,.7,.2,1); }
+@keyframes kgrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .pulse, .alt, .ants, .grow { animation: none; } .tok { display: none; } }</style></defs>
+<rect width="860" height="640" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">A retry after a crash creates the event twice</text><text x="28" y="62" font-size="13" fill="#9b9b9b">Replay keeps the workflow history consistent. It does not make the external call idempotent.</text>
+<rect x="60" y="100" width="180" height="38" rx="9" fill="#272042" stroke="#b39dff" stroke-width="1.5"/>
+<text x="150" y="124.0" font-size="12.5" font-weight="800" fill="#f2f2f2" text-anchor="middle">Temporal</text>
+<path d="M150,140 L150,462" fill="none" stroke="#3d3d3d" stroke-width="1.25" stroke-dasharray="4 4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="340" y="100" width="180" height="38" rx="9" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.5"/>
+<text x="430" y="124.0" font-size="12.5" font-weight="800" fill="#f2f2f2" text-anchor="middle">Worker activity</text>
+<path d="M430,140 L430,462" fill="none" stroke="#3d3d3d" stroke-width="1.25" stroke-dasharray="4 4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="610" y="100" width="180" height="38" rx="9" fill="#16301f" stroke="#5ad98a" stroke-width="1.5"/>
+<text x="700" y="124.0" font-size="12.5" font-weight="800" fill="#f2f2f2" text-anchor="middle">Google Calendar</text>
+<path d="M700,140 L700,462" fill="none" stroke="#3d3d3d" stroke-width="1.25" stroke-dasharray="4 4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="425" y="168" width="10" height="100" rx="2" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<rect x="425" y="338" width="10" height="96" rx="2" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1"/>
+<text x="442" y="162.0" font-size="10" font-weight="400" fill="#9b9b9b" text-anchor="start">attempt 1</text>
+<text x="442" y="332.0" font-size="10" font-weight="400" fill="#9b9b9b" text-anchor="start">attempt 2</text>
+<path d="M156,180 L424,180" fill="none" stroke="#b39dff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-purple)"/>
+<circle cx="215.9" cy="168" r="8.5" fill="#9b9b9b" stroke="none" stroke-width="1.25"/>
+<text x="215.9" y="172.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">1</text>
+<text x="290" y="172.0" font-size="11" font-weight="600" fill="#f2f2f2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">run executeAction</text>
+<path d="M436,216 L694,216" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<circle cx="504.1" cy="204" r="8.5" fill="#9b9b9b" stroke="none" stroke-width="1.25"/>
+<text x="504.1" y="208.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">2</text>
+<text x="565" y="208.0" font-size="11" font-weight="600" fill="#f2f2f2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">events.insert</text>
+<path d="M694,252 L436,252" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<circle cx="471.1" cy="240" r="8.5" fill="#9b9b9b" stroke="none" stroke-width="1.25"/>
+<text x="471.1" y="244.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">3</text>
+<text x="565" y="244.0" font-size="11" font-weight="600" fill="#f2f2f2" text-anchor="middle">200 OK: event A created</text>
+<rect x="330" y="268" width="200" height="48" rx="13" fill="none" stroke="#ff7b7b" stroke-width="3" opacity="0.2" class="pulse" style="animation-delay:0s"/>
+<rect x="715" y="369" width="102" height="32" rx="9" fill="none" stroke="#ff7b7b" stroke-width="3" opacity="0.2" class="pulse" style="animation-delay:1.3s"/>
+<circle class="tok" r="4.5" fill="#9b9b9b" stroke="#1a1a1a" stroke-width="1.5" opacity="0"><animateMotion dur="3.2s" begin="0s" repeatCount="indefinite" path="M694,252 L436,252"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.88;1" dur="3.2s" begin="0s" repeatCount="indefinite"/></circle>
+<rect x="334" y="272" width="192" height="40" rx="9" fill="#3a1c1c" stroke="#ff7b7b" stroke-width="1.5"/>
+<text x="430" y="289.0" font-size="12" font-weight="800" fill="#ff7b7b" text-anchor="middle">4  Worker crashes</text>
+<text x="430" y="304.0" font-size="10.5" font-weight="400" fill="#d4d4d4" text-anchor="middle">before reporting the result</text>
+<path d="M156,350 L424,350" fill="none" stroke="#b39dff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-purple)"/>
+<circle cx="182.9" cy="338" r="8.5" fill="#9b9b9b" stroke="none" stroke-width="1.25"/>
+<text x="182.9" y="342.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">5</text>
+<text x="290" y="342.0" font-size="11" font-weight="600" fill="#f2f2f2" text-anchor="middle">timeout, retry the activity</text>
+<path d="M436,386 L694,386" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<circle cx="484.3" cy="374" r="8.5" fill="#9b9b9b" stroke="none" stroke-width="1.25"/>
+<text x="484.3" y="378.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">6</text>
+<text x="565" y="378.0" font-size="11" font-weight="600" fill="#f2f2f2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">events.insert again</text>
+<path d="M424,426 L156,426" fill="none" stroke="#9b9b9b" stroke-width="1.5" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-muted)"/>
+<circle cx="212.6" cy="414" r="8.5" fill="#9b9b9b" stroke="none" stroke-width="1.25"/>
+<text x="212.6" y="418.0" font-size="11" font-weight="700" fill="#1a1a1a" text-anchor="middle">7</text>
+<text x="290" y="418.0" font-size="11" font-weight="600" fill="#f2f2f2" text-anchor="middle">activity completed</text>
+<rect x="718" y="238" width="96" height="26" rx="6" fill="#16301f" stroke="#5ad98a" stroke-width="1.25"/>
+<text x="766" y="255.5" font-size="11" font-weight="700" fill="#5ad98a" text-anchor="middle">event A</text>
+<rect x="718" y="372" width="96" height="26" rx="6" fill="#16301f" stroke="#5ad98a" stroke-width="1.25"/>
+<text x="766" y="389.5" font-size="11" font-weight="700" fill="#5ad98a" text-anchor="middle">event B</text>
+<rect x="64.6" y="442.0" width="170.8" height="18.5" rx="9.25" fill="#272042"/>
+<text x="150.0" y="456" font-size="10.5" font-weight="600" fill="#b39dff" text-anchor="middle">history: one completed action</text>
+<rect x="638.5" y="442.0" width="123.1" height="18.5" rx="9.25" fill="#3a1c1c"/>
+<text x="700.0" y="456" font-size="10.5" font-weight="600" fill="#ff7b7b" text-anchor="middle">calendar: two events</text>
+<rect x="28" y="484" width="386" height="96" rx="10" fill="#3a1c1c" stroke="#ff7b7b" stroke-width="1.5"/>
+<text x="44" y="506.0" font-size="10.5" font-weight="700" fill="#ff7b7b" text-anchor="start" letter-spacing="0.8">WITHOUT THE FIX</text>
+<text x="44" y="530.0" font-size="14" font-weight="800" fill="#ff7b7b" text-anchor="start">Two events: A and B.</text>
+<text x="44" y="552.0" font-size="11" font-weight="400" fill="#f2f2f2" text-anchor="start">A test that reads the workflow history passes.</text>
+<rect x="432" y="484" width="400" height="96" rx="10" fill="#16301f" stroke="#5ad98a" stroke-width="1.5"/>
+<text x="448" y="506.0" font-size="10.5" font-weight="700" fill="#5ad98a" text-anchor="start" letter-spacing="0.8">D7 READS THE CALENDAR</text>
+<text x="448" y="528.0" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="start">Asserts exactly one external event.</text>
+<text x="448" y="548.0" font-size="11" font-weight="400" fill="#d4d4d4" text-anchor="start">Fix: a deterministic event id from workflow id</text>
+<text x="448" y="564.0" font-size="11" font-weight="400" fill="#d4d4d4" text-anchor="start">and action index, so the retry cannot add a second.</text>
+<text x="28" y="608.0" font-size="11" font-weight="800" fill="#f2f2f2" text-anchor="start">Durability suite</text>
+<rect x="144" y="591" width="61.6" height="24" rx="6" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="174.8" y="607.5" font-size="11" font-weight="800" fill="#9b9b9b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">D1</text>
+<rect x="213.6" y="591" width="61.6" height="24" rx="6" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="244.4" y="607.5" font-size="11" font-weight="800" fill="#9b9b9b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">D2</text>
+<rect x="283.2" y="591" width="61.6" height="24" rx="6" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="314" y="607.5" font-size="11" font-weight="800" fill="#9b9b9b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">D3</text>
+<rect x="352.79999999999995" y="591" width="61.6" height="24" rx="6" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="383.59999999999997" y="607.5" font-size="11" font-weight="800" fill="#9b9b9b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">D4</text>
+<rect x="422.4" y="591" width="61.6" height="24" rx="6" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="453.2" y="607.5" font-size="11" font-weight="800" fill="#9b9b9b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">D5</text>
+<rect x="492" y="591" width="61.6" height="24" rx="6" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="522.8" y="607.5" font-size="11" font-weight="800" fill="#9b9b9b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">D6</text>
+<rect x="561.5999999999999" y="591" width="61.6" height="24" rx="6" fill="#5ad98a" stroke="#5ad98a" stroke-width="1.25"/>
+<text x="592.3999999999999" y="607.5" font-size="11" font-weight="800" fill="#0b1220" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">D7</text>
+<rect x="631.1999999999999" y="591" width="61.6" height="24" rx="6" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="661.9999999999999" y="607.5" font-size="11" font-weight="800" fill="#9b9b9b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">D8</text>
+<rect x="700.8" y="591" width="61.6" height="24" rx="6" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="731.5999999999999" y="607.5" font-size="11" font-weight="800" fill="#9b9b9b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">D9</text>
+<rect x="770.4" y="591" width="61.6" height="24" rx="6" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="801.1999999999999" y="607.5" font-size="11" font-weight="800" fill="#9b9b9b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">D10</text>
+</svg>

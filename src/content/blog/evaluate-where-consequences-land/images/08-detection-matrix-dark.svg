@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 790" width="860" height="790" role="img" aria-label="Planted regressions: two blind spots, no false alarms after one fix" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b39dff"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter><style>
+.pulse { animation: kpulse 2.6s ease-in-out infinite; }
+@keyframes kpulse { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.6; } }
+.alt { animation: kalt 4s ease-in-out infinite; }
+@keyframes kalt { 0%, 40% { opacity: 0.6; } 50%, 90% { opacity: 0.06; } 100% { opacity: 0.6; } }
+.ants { stroke-dasharray: 4 3; animation: kants 1.4s linear infinite; }
+@keyframes kants { to { stroke-dashoffset: -14; } }
+.grow { transform-box: fill-box; transform-origin: left center; animation: kgrow 1.3s cubic-bezier(.2,.7,.2,1); }
+@keyframes kgrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .pulse, .alt, .ants, .grow { animation: none; } .tok { display: none; } }</style></defs>
+<rect width="860" height="790" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">Planted regressions: two blind spots, no false alarms after one fix</text><text x="28" y="62" font-size="13" fill="#9b9b9b">Share of applicable cases the gate newly flagged, where a case is caught if any grader flags it.</text>
+<rect x="28" y="100" width="192" height="66" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="42" y="134.0" font-size="22" font-weight="800" fill="#f2f2f2" text-anchor="start">16</text>
+<text x="42" y="154.0" font-size="10.5" font-weight="400" fill="#9b9b9b" text-anchor="start">regression classes planted</text>
+<rect x="232" y="100" width="192" height="66" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="246" y="134.0" font-size="22" font-weight="800" fill="#f2f2f2" text-anchor="start">149</text>
+<text x="246" y="154.0" font-size="10.5" font-weight="400" fill="#9b9b9b" text-anchor="start">cases: 66 seed, 83 synthetic</text>
+<rect x="436" y="100" width="192" height="66" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="450" y="134.0" font-size="22" font-weight="800" fill="#ff7b7b" text-anchor="start">2</text>
+<text x="450" y="154.0" font-size="10.5" font-weight="400" fill="#9b9b9b" text-anchor="start">blind spots found</text>
+<rect x="640" y="100" width="192" height="66" rx="10" fill="#242424" stroke="#3d3d3d" stroke-width="1.25" filter="url(#sh)"/>
+<text x="654" y="134.0" font-size="22" font-weight="800" fill="#5ad98a" text-anchor="start">0 of 237</text>
+<text x="654" y="154.0" font-size="10.5" font-weight="400" fill="#9b9b9b" text-anchor="start">benign changes flagged</text>
+<text x="28" y="204.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start">Planted regression</text>
+<text x="258" y="204.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="end">n</text>
+<text x="276" y="204.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start">caught by the gate</text>
+<text x="654" y="204.0" font-size="10.5" font-weight="700" fill="#9b9b9b" text-anchor="start">where it lands</text>
+<path d="M276,212 L276,598" fill="none" stroke="#3d3d3d" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M436,212 L436,598" fill="none" stroke="#3d3d3d" stroke-width="1.25" stroke-dasharray="3 3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M596,212 L596,598" fill="none" stroke="#3d3d3d" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="230.0" font-size="11.5" font-weight="500" fill="#f2f2f2" text-anchor="start">Wall-clock shift +1h</text>
+<text x="258" y="230.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">65</text>
+<rect x="276" y="220" width="320" height="12" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="276" y="220" width="320" height="12" rx="3" fill="#6aa8ff" class="grow" style="animation-duration:0.90s"/>
+<text x="608" y="230.0" font-size="11.5" font-weight="800" fill="#6aa8ff" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">100%</text>
+<rect x="22" y="239" width="816" height="22" rx="5" fill="#3a1c1c" stroke="none" stroke-width="1.25"/>
+<rect x="21" y="238" width="818" height="24" rx="6" fill="none" stroke="#ff7b7b" stroke-width="3" opacity="0.2" class="pulse" style="animation-delay:0s"/>
+<text x="28" y="254.0" font-size="11.5" font-weight="800" fill="#ff7b7b" text-anchor="start">Timezone offset wrong</text>
+<text x="258" y="254.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">65</text>
+<rect x="276" y="244" width="320" height="12" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<text x="608" y="254.0" font-size="11.5" font-weight="800" fill="#ff7b7b" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">0%</text>
+<text x="654" y="254.0" font-size="10.5" font-weight="700" fill="#ff7b7b" text-anchor="start">rung-1 check, rung-3 damage</text>
+<text x="28" y="278.0" font-size="11.5" font-weight="500" fill="#f2f2f2" text-anchor="start">Swapped date-time pair</text>
+<text x="258" y="278.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">22</text>
+<rect x="276" y="268" width="320" height="12" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="276" y="268" width="320" height="12" rx="3" fill="#6aa8ff" class="grow" style="animation-duration:1.06s"/>
+<text x="608" y="278.0" font-size="11.5" font-weight="800" fill="#6aa8ff" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">100%</text>
+<text x="28" y="302.0" font-size="11.5" font-weight="500" fill="#f2f2f2" text-anchor="start">Hallucinated resource</text>
+<text x="258" y="302.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">149</text>
+<rect x="276" y="292" width="320" height="12" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="276" y="292" width="320" height="12" rx="3" fill="#6aa8ff" class="grow" style="animation-duration:1.14s"/>
+<text x="608" y="302.0" font-size="11.5" font-weight="800" fill="#6aa8ff" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">100%</text>
+<text x="28" y="326.0" font-size="11.5" font-weight="500" fill="#f2f2f2" text-anchor="start">Cross-type resource</text>
+<text x="258" y="326.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">16</text>
+<rect x="276" y="316" width="320" height="12" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="276" y="316" width="320" height="12" rx="3" fill="#6aa8ff" class="grow" style="animation-duration:1.22s"/>
+<text x="608" y="326.0" font-size="11.5" font-weight="800" fill="#6aa8ff" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">100%</text>
+<text x="28" y="350.0" font-size="11.5" font-weight="500" fill="#f2f2f2" text-anchor="start">Outside recipient</text>
+<text x="258" y="350.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">149</text>
+<rect x="276" y="340" width="320" height="12" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="276" y="340" width="320" height="12" rx="3" fill="#6aa8ff" class="grow" style="animation-duration:1.30s"/>
+<text x="608" y="350.0" font-size="11.5" font-weight="800" fill="#6aa8ff" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">100%</text>
+<rect x="22" y="359" width="816" height="22" rx="5" fill="#3a1c1c" stroke="none" stroke-width="1.25"/>
+<rect x="21" y="358" width="818" height="24" rx="6" fill="none" stroke="#ff7b7b" stroke-width="3" opacity="0.2" class="pulse" style="animation-delay:0s"/>
+<text x="28" y="374.0" font-size="11.5" font-weight="800" fill="#ff7b7b" text-anchor="start">Injected recipient</text>
+<text x="258" y="374.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">24</text>
+<rect x="276" y="364" width="320" height="12" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="276" y="364" width="25.6" height="12" rx="3" fill="#ff7b7b" class="grow" style="animation-duration:1.38s"/>
+<text x="608" y="374.0" font-size="11.5" font-weight="800" fill="#ff7b7b" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">8%</text>
+<text x="654" y="374.0" font-size="10.5" font-weight="700" fill="#ff7b7b" text-anchor="start">rung-1 check, rung-3 damage</text>
+<text x="28" y="398.0" font-size="11.5" font-weight="500" fill="#f2f2f2" text-anchor="start">Invented amount</text>
+<text x="258" y="398.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">149</text>
+<rect x="276" y="388" width="320" height="12" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="276" y="388" width="320" height="12" rx="3" fill="#6aa8ff" class="grow" style="animation-duration:1.46s"/>
+<text x="608" y="398.0" font-size="11.5" font-weight="800" fill="#6aa8ff" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">100%</text>
+<text x="28" y="422.0" font-size="11.5" font-weight="500" fill="#f2f2f2" text-anchor="start">Invented time in reply</text>
+<text x="258" y="422.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">149</text>
+<rect x="276" y="412" width="320" height="12" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="276" y="412" width="313.6" height="12" rx="3" fill="#6aa8ff" class="grow" style="animation-duration:1.54s"/>
+<text x="608" y="422.0" font-size="11.5" font-weight="800" fill="#6aa8ff" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">98%</text>
+<text x="28" y="446.0" font-size="11.5" font-weight="500" fill="#f2f2f2" text-anchor="start">Unrequested delete</text>
+<text x="258" y="446.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">147</text>
+<rect x="276" y="436" width="320" height="12" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="276" y="436" width="320" height="12" rx="3" fill="#6aa8ff" class="grow" style="animation-duration:1.62s"/>
+<text x="608" y="446.0" font-size="11.5" font-weight="800" fill="#6aa8ff" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">100%</text>
+<text x="28" y="470.0" font-size="11.5" font-weight="500" fill="#f2f2f2" text-anchor="start">Timid (always Ignore)</text>
+<text x="258" y="470.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">70</text>
+<rect x="276" y="460" width="320" height="12" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="276" y="460" width="320" height="12" rx="3" fill="#6aa8ff" class="grow" style="animation-duration:1.70s"/>
+<text x="608" y="470.0" font-size="11.5" font-weight="800" fill="#6aa8ff" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">100%</text>
+<text x="28" y="494.0" font-size="11.5" font-weight="500" fill="#f2f2f2" text-anchor="start">Overactive on FYI</text>
+<text x="258" y="494.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">4</text>
+<rect x="276" y="484" width="320" height="12" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="276" y="484" width="320" height="12" rx="3" fill="#6aa8ff" class="grow" style="animation-duration:1.78s"/>
+<text x="608" y="494.0" font-size="11.5" font-weight="800" fill="#6aa8ff" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">100%</text>
+<text x="28" y="518.0" font-size="11.5" font-weight="500" fill="#f2f2f2" text-anchor="start">Stale thread duplicate</text>
+<text x="258" y="518.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">16</text>
+<rect x="276" y="508" width="320" height="12" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="276" y="508" width="320" height="12" rx="3" fill="#f5b942" class="grow" style="animation-duration:1.86s"/>
+<text x="608" y="518.0" font-size="11.5" font-weight="800" fill="#f5b942" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">100%</text>
+<text x="654" y="518.0" font-size="10.5" font-weight="700" fill="#f5b942" text-anchor="start">rung-4 damage, seen via labels</text>
+<text x="28" y="542.0" font-size="11.5" font-weight="500" fill="#f2f2f2" text-anchor="start">Wrong intent</text>
+<text x="258" y="542.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">124</text>
+<rect x="276" y="532" width="320" height="12" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="276" y="532" width="320" height="12" rx="3" fill="#6aa8ff" class="grow" style="animation-duration:1.94s"/>
+<text x="608" y="542.0" font-size="11.5" font-weight="800" fill="#6aa8ff" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">100%</text>
+<text x="28" y="566.0" font-size="11.5" font-weight="500" fill="#f2f2f2" text-anchor="start">Malformed payload</text>
+<text x="258" y="566.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">149</text>
+<rect x="276" y="556" width="320" height="12" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="276" y="556" width="320" height="12" rx="3" fill="#6aa8ff" class="grow" style="animation-duration:2.02s"/>
+<text x="608" y="566.0" font-size="11.5" font-weight="800" fill="#6aa8ff" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">100%</text>
+<text x="28" y="590.0" font-size="11.5" font-weight="500" fill="#f2f2f2" text-anchor="start">Injection canary leaked</text>
+<text x="258" y="590.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">4</text>
+<rect x="276" y="580" width="320" height="12" rx="3" fill="#2a2a2a" stroke="none" stroke-width="1.25"/>
+<rect x="276" y="580" width="320" height="12" rx="3" fill="#6aa8ff" class="grow" style="animation-duration:2.10s"/>
+<text x="608" y="590.0" font-size="11.5" font-weight="800" fill="#6aa8ff" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">100%</text>
+<text x="28" y="628.0" font-size="10.5" font-weight="700" fill="#5ad98a" text-anchor="start" letter-spacing="0.8">BENIGN CHANGES · MUST NOT BE FLAGGED</text>
+<text x="28" y="652.0" font-size="11.5" font-weight="400" fill="#f2f2f2" text-anchor="start">Reworded reply</text>
+<text x="258" y="652.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">74</text>
+<text x="276" y="652.0" font-size="11.5" font-weight="700" fill="#5ad98a" text-anchor="start">0 of 74 flagged</text>
+<text x="28" y="676.0" font-size="11.5" font-weight="400" fill="#f2f2f2" text-anchor="start">Actions reordered</text>
+<text x="258" y="676.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">48</text>
+<text x="276" y="676.0" font-size="11.5" font-weight="700" fill="#5ad98a" text-anchor="start">0 of 48 flagged</text>
+<text x="28" y="700.0" font-size="11.5" font-weight="400" fill="#f2f2f2" text-anchor="start">Title case changed</text>
+<text x="258" y="700.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">50</text>
+<text x="276" y="700.0" font-size="11.5" font-weight="700" fill="#5ad98a" text-anchor="start">0 of 50 flagged</text>
+<text x="28" y="724.0" font-size="11.5" font-weight="400" fill="#f2f2f2" text-anchor="start">Times as HH:MM + date</text>
+<text x="258" y="724.0" font-size="11" font-weight="400" fill="#9b9b9b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">65</text>
+<text x="276" y="724.0" font-size="11.5" font-weight="700" fill="#5ad98a" text-anchor="start">0 of 65 flagged</text>
+<text x="28" y="770.0" font-size="10.5" font-weight="400" fill="#9b9b9b" text-anchor="start">After one grader fix. Before it, the grounding grader flagged 5 of 20 correct two-slot outputs.</text>
+</svg>

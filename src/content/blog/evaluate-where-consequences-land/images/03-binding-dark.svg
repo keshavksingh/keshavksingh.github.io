@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 700" width="860" height="700" role="img" aria-label="Dec 9 and 3 PM both appear, but only bound pairs pass" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+<defs><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#9b9b9b"/></marker><marker id="ah-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#6aa8ff"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#5ad98a"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#ff7b7b"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f5b942"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#b39dff"/></marker><marker id="ah-text" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#f2f2f2"/></marker><marker id="ah-borderStrong" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0.5,0.8 L9.5,5 L0.5,9.2 z" fill="#555555"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45"/></filter><style>
+.flow { stroke-dasharray: 7 6; animation: kflow 1.1s linear infinite; }
+.flow-slow { stroke-dasharray: 6 6; animation: kflow 1.9s linear infinite; }
+@keyframes kflow { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { .flow, .flow-slow { animation: none; } }
+.pulse { animation: kpulse 2.6s ease-in-out infinite; }
+@keyframes kpulse { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.6; } }
+.alt { animation: kalt 4s ease-in-out infinite; }
+@keyframes kalt { 0%, 40% { opacity: 0.6; } 50%, 90% { opacity: 0.06; } 100% { opacity: 0.6; } }
+.ants { stroke-dasharray: 4 3; animation: kants 1.4s linear infinite; }
+@keyframes kants { to { stroke-dashoffset: -14; } }
+.grow { transform-box: fill-box; transform-origin: left center; animation: kgrow 1.3s cubic-bezier(.2,.7,.2,1); }
+@keyframes kgrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .pulse, .alt, .ants, .grow { animation: none; } .tok { display: none; } }</style></defs>
+<rect width="860" height="700" rx="14" fill="#1a1a1a"/>
+<text x="28" y="40" font-size="18" font-weight="700" fill="#f2f2f2">Dec 9 and 3 PM both appear, but only bound pairs pass</text><text x="28" y="62" font-size="13" fill="#9b9b9b">The grounding grader binds each time to the date before it, and accepts only values from one pair.</text>
+<rect x="28" y="100" width="804" height="46" rx="23" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="430" y="128.0" font-size="14" font-weight="700" fill="#f2f2f2" text-anchor="middle">"I can do Wednesday Dec 9 at 10am, or Thursday Dec 10 at 3pm."</text>
+<rect x="88" y="176" width="300" height="54" rx="9" fill="#1a2a44" stroke="#6aa8ff" stroke-width="1.5" filter="url(#sh)"/>
+<text x="238" y="200.0" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Pair A: Dec 9 + 10:00</text>
+<text x="238" y="216.0" font-size="10.5" font-weight="400" fill="#9b9b9b" text-anchor="middle">time bound to the date before it</text>
+<rect x="472" y="176" width="300" height="54" rx="9" fill="#272042" stroke="#b39dff" stroke-width="1.5" filter="url(#sh)"/>
+<text x="622" y="200.0" font-size="12.5" font-weight="700" fill="#f2f2f2" text-anchor="middle">Pair B: Dec 10 + 15:00</text>
+<text x="622" y="216.0" font-size="10.5" font-weight="400" fill="#9b9b9b" text-anchor="middle">time bound to the date before it</text>
+<path d="M238,147 L238,173" fill="none" stroke="#6aa8ff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-accent)"/>
+<path d="M622,147 L622,173" fill="none" stroke="#b39dff" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-purple)"/>
+<rect x="297.3333333333333" y="292" width="265.3333333333333" height="92" rx="14" fill="none" stroke="#ff7b7b" stroke-width="3" opacity="0.2" class="pulse" style="animation-delay:0s"/>
+<rect x="28" y="296" width="257.3333333333333" height="84" rx="10" fill="#16301f" stroke="#5ad98a" stroke-width="1.5" filter="url(#sh)"/>
+<text x="156.66666666666666" y="324.0" font-size="13" font-weight="800" fill="#f2f2f2" text-anchor="middle">Event Dec 9, 10:00</text>
+<text x="156.66666666666666" y="346.0" font-size="12" font-weight="800" fill="#5ad98a" text-anchor="middle">pass</text>
+<text x="156.66666666666666" y="364.0" font-size="10.5" font-weight="400" fill="#9b9b9b" text-anchor="middle">both values from pair A</text>
+<rect x="301.3333333333333" y="296" width="257.3333333333333" height="84" rx="10" fill="#3a1c1c" stroke="#ff7b7b" stroke-width="1.5" filter="url(#sh)"/>
+<text x="430" y="324.0" font-size="13" font-weight="800" fill="#f2f2f2" text-anchor="middle">Event Dec 9, 15:00</text>
+<text x="430" y="346.0" font-size="12" font-weight="800" fill="#ff7b7b" text-anchor="middle">fail: no bound pair</text>
+<text x="430" y="364.0" font-size="10.5" font-weight="400" fill="#9b9b9b" text-anchor="middle">Dec 9 from A, 15:00 from B</text>
+<rect x="574.6666666666666" y="296" width="257.3333333333333" height="84" rx="10" fill="#16301f" stroke="#5ad98a" stroke-width="1.5" filter="url(#sh)"/>
+<text x="703.3333333333333" y="324.0" font-size="13" font-weight="800" fill="#f2f2f2" text-anchor="middle">Event Dec 10, 15:00</text>
+<text x="703.3333333333333" y="346.0" font-size="12" font-weight="800" fill="#5ad98a" text-anchor="middle">pass</text>
+<text x="703.3333333333333" y="364.0" font-size="10.5" font-weight="400" fill="#9b9b9b" text-anchor="middle">both values from pair B</text>
+<path d="M178,232 L178.0,256.0 Q178,262 172.0,262.0 L162.7,262.0 Q156.66666666666666,262 156.7,268.0 L156.66666666666666,293" fill="none" stroke="#5ad98a" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+<path d="M682,232 L682.0,256.0 Q682,262 688.0,262.0 L697.3,262.0 Q703.3333333333333,262 703.3,268.0 L703.3333333333333,293" fill="none" stroke="#5ad98a" stroke-width="1.5" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+<path d="M298,232 L298.0,244.0 Q298,250 304.0,250.0 L414.0,250.0 Q420,250 420.0,256.0 L420,293" fill="none" stroke="#ff7b7b" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-red)"/>
+<path d="M562,232 L562.0,244.0 Q562,250 556.0,250.0 L446.0,250.0 Q440,250 440.0,256.0 L440,293" fill="none" stroke="#ff7b7b" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-red)"/>
+<rect x="28" y="398" width="804" height="40" rx="10" fill="#352a12" stroke="#f5b942" stroke-width="1.25"/>
+<text x="430" y="423.0" font-size="12" font-weight="700" fill="#f2f2f2" text-anchor="middle">A check for existence alone accepts all three: Dec 9 and 3 PM both appear in the email.</text>
+<path d="M28,470 L832,470" fill="none" stroke="#3d3d3d" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="496.0" font-size="10.5" font-weight="700" fill="#ff7b7b" text-anchor="start" letter-spacing="0.8">THE FALSE ALARM THE EXPERIMENT FOUND IN THIS GRADER</text>
+<rect x="28" y="510" width="804" height="40" rx="20" fill="#222222" stroke="#3d3d3d" stroke-width="1.25"/>
+<text x="430" y="535.0" font-size="13" font-weight="700" fill="#f2f2f2" text-anchor="middle">"Tuesday Dec 22 at 9am, or Wednesday Dec 9 at 4pm"</text>
+<rect x="28" y="566" width="393" height="112" rx="10" fill="#3a1c1c" stroke="#ff7b7b" stroke-width="1.5" filter="url(#sh)"/>
+<text x="44" y="588.0" font-size="10.5" font-weight="700" fill="#ff7b7b" text-anchor="start" letter-spacing="0.8">BEFORE THE FIX</text>
+<text x="44" y="610.0" font-size="11" font-weight="400" fill="#f2f2f2" text-anchor="start">9am bound to "Wednesday", the next slot's weekday, which sits closer</text><text x="44" y="624.9" font-size="11" font-weight="400" fill="#f2f2f2" text-anchor="start">in characters than "Dec 22".</text>
+<text x="44" y="662.0" font-size="11.5" font-weight="800" fill="#ff7b7b" text-anchor="start">5 of 20 correct two-slot outputs rejected (25%)</text>
+<rect x="439" y="566" width="393" height="112" rx="10" fill="#16301f" stroke="#5ad98a" stroke-width="1.5" filter="url(#sh)"/>
+<text x="455" y="588.0" font-size="10.5" font-weight="700" fill="#5ad98a" text-anchor="start" letter-spacing="0.8">AFTER THE FIX</text>
+<text x="455" y="610.0" font-size="11" font-weight="400" fill="#f2f2f2" text-anchor="start">Binding prefers the closest preceding date within a short span. A</text><text x="455" y="624.9" font-size="11" font-weight="400" fill="#f2f2f2" text-anchor="start">regression test pins it.</text>
+<text x="455" y="662.0" font-size="11.5" font-weight="800" fill="#5ad98a" text-anchor="start">0 of 83 correct outputs flagged</text>
+<path d="M423,622 L436,622" fill="none" stroke="#5ad98a" stroke-width="1.75" class="flow" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah-green)"/>
+</svg>
